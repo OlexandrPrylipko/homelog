@@ -71,6 +71,32 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .actions{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
 .actions .sp{flex:1}
 .btn{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--brand);color:#fff;font-weight:600;cursor:pointer}
+/* «Про додаток» — як у CarLOG */
+.about{padding:16px 16px 18px}
+.about-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.about-head img{width:48px;height:48px;border-radius:12px;flex:none}
+.about-head b{display:block;font-size:17px}.about-head small{display:block;color:var(--muted);font-size:13px}
+dl.kv{display:grid;grid-template-columns:auto minmax(0,1fr);margin:10px 0 0;font-size:15px}
+dl.kv dt{color:var(--muted);padding:12px 14px 12px 0;border-top:1px solid var(--line)}
+dl.kv dd{margin:0;padding:12px 0;border-top:1px solid var(--line);min-width:0}
+.about dl.kv>dt:last-of-type,.about dl.kv>dd:last-of-type{padding-bottom:0}
+.about dl.kv>dd:last-of-type .dev-l:last-child{padding-bottom:0}
+.ver-l{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;font:inherit;color:var(--accent);font-weight:600;cursor:pointer}
+.ver-l svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dev-l{display:flex;align-items:center;gap:8px;padding:2px 0;color:var(--accent);text-decoration:none;font-weight:600}
+.dev-l+.dev-l{margin-top:8px}
+.dev-l svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dev-l span{min-width:0;white-space:nowrap;font-size:14px;letter-spacing:-.1px}
+.ig-intro{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.45}
+.ig-go{width:100%;min-height:48px;justify-content:center}
+.ig-or{margin:10px 0 6px;color:var(--muted);font-size:13px;text-align:center}
+.ig-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ig-steps li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.ig-n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.ig-ic{flex:none;width:36px;height:36px;border-radius:10px;background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);display:grid;place-items:center}
+.ig-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ig-t{font-size:14.5px;line-height:1.35}
+.toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom,0px));z-index:60;transform:translateX(-50%);max-width:calc(100% - 32px);padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none;animation:up .2s ease}
 .clog{display:grid;gap:18px}
 .clog h4{margin:0 0 8px;font-size:16px}
 .clog h4 span{font-weight:500;color:var(--muted)}
@@ -80,7 +106,9 @@ body.lock{overflow:hidden}
 main{max-width:620px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) calc(120px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 /* порожні екрани: однакова сітка, щоб заголовок, текст і кнопка стояли на тих самих місцях на всіх вкладках */
 .empty{display:grid;grid-template-rows:auto 56px 68px auto;justify-items:center;align-items:start;text-align:center;row-gap:8px;padding-top:8px}
-.empty-img{width:100%;max-width:360px;aspect-ratio:900/742;height:auto;display:block}
+/* ілюстрація плавно підлаштовується під ширину й висоту екрана; --rest — висота всього, крім картинки */
+.empty{--rest:410px}
+.empty-img{width:clamp(200px,calc((100vh - var(--rest) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*1.213),760px);width:clamp(200px,calc((100svh - var(--rest) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*1.213),760px);max-width:100%;aspect-ratio:900/742;height:auto;display:block}
 .empty-img.wi-d{display:none}
 .empty-img.wi-l{mix-blend-mode:multiply}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .empty-img.wi-l{display:none}:root:not([data-theme=light]) .empty-img.wi-d{display:block}}
@@ -89,6 +117,26 @@ main{max-width:620px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-rig
 .empty p{margin:0;max-width:32ch;text-wrap:balance;color:var(--muted);font-size:15px;line-height:1.5}
 .empty .btn{margin-top:6px;width:220px;max-width:100%;justify-content:center;min-height:48px;padding:0 16px;font-size:16px;border-radius:14px}
 .empty .btn:active{transform:scale(.97)}
+/* форма «Додати житло» і список житла на «Домі» */
+.f{display:grid;gap:14px}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--muted)}
+.f input{font:inherit;font-size:16px;font-weight:400;color:var(--ink);width:100%;min-width:0;height:48px;padding:0 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.f input::placeholder{color:var(--muted);opacity:.75}
+.f input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.f [aria-invalid=true]{border-color:var(--err)}
+.f .err{font-size:13px;color:var(--err)}
+.f .btn{min-height:48px;font-size:16px;margin-top:4px}
+:root{--err:light-dark(#B3261E,#FF8A80)}
+.homes{display:grid;gap:10px}
+.homes h2{margin:0 0 4px;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.home-c{font:inherit;color:var(--ink);display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;text-align:left;cursor:pointer}
+.home-c:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.home-c.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.home-c svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.home-c span{flex:1;min-width:0;overflow-wrap:anywhere}
+.home-c b{display:block;font-size:16px;font-weight:600}
+.home-c small{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
+.homes .btn{min-height:48px;margin-top:4px}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;
   padding:8px max(8px,env(safe-area-inset-right,0px),calc((100% - 620px)/2)) max(env(safe-area-inset-bottom,0px),10px) max(8px,env(safe-area-inset-left,0px),calc((100% - 620px)/2));
   background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 24px color-mix(in srgb,var(--ink) 6%,transparent)}
@@ -106,10 +154,61 @@ main{max-width:620px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-rig
 .tabbar .tab-add:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
 .tabbar .tab-add::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--brand);opacity:0;pointer-events:none}
 .tabbar .tab-add.ping::after{animation:ping .5s ease-out}
+/* потягни вниз, щоб оновити — як у CarLOG */
+.ptr{position:fixed;left:50%;top:env(safe-area-inset-top,0px);z-index:15;width:40px;height:40px;margin-top:-44px;border-radius:50%;background:var(--surface);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.25);display:grid;place-items:center;opacity:0;transform:translate(-50%,0);transition:opacity .15s;pointer-events:none}
+.ptr.on{opacity:1}
+.ptr svg{width:22px;height:22px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ptr.ready svg{stroke:var(--accent)}
+.ptr.spin svg{animation:ptrspin .8s linear infinite;stroke:var(--accent)}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
 @keyframes ping{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.5)}}
 .tabbar .tab-add svg{transition:transform .2s ease}
 .tabbar .tab-add.ping svg{transform:rotate(90deg)}
 .tabbar .tab-add svg{width:32px;height:32px;stroke-width:2.6}
+.brand,.tab-lbl{display:none}
+/* планшет: ширша колонка й більший текст */
+@media (min-width:700px) and (max-width:999px){
+  main{max-width:824px;padding-inline:32px}
+  .empty h2{max-width:none;font-size:26px}
+  .empty p{max-width:46ch;font-size:17px}
+  .empty .btn{width:240px}
+  .homes{max-width:620px;margin-inline:auto}
+}
+/* ---------- десктоп: бічне меню, як у CarLOG ---------- */
+@media (min-width:1000px){
+  body{padding-left:232px}
+  .topbar-in{max-width:none;padding-inline:32px}
+  .tabbar{top:0;right:auto;width:232px;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:12px 14px 20px;border-top:0;border-right:1px solid var(--line);box-shadow:none;overflow-y:auto}
+  .brand{display:flex;align-items:center;gap:14px;padding:0 8px 12px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+  .brand img{width:72px;height:72px;border-radius:18px;flex:none}
+  .brand span{display:flex;flex-direction:column;line-height:1.15}
+  .brand b{font-size:22px}
+  .brand small{margin-top:3px;font-size:14px;font-weight:500;color:var(--muted)}
+  .tabbar button{display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 14px;border-radius:12px;font-size:15px;color:var(--ink);text-align:left}
+  .tabbar button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  .tabbar button.on{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}
+  .tabbar svg{width:22px;height:22px;flex:none}
+  .tabbar .tab-add{order:9;align-self:stretch;justify-content:center;gap:8px;width:auto;height:auto;min-height:46px;margin-top:auto;padding:0 16px;border-radius:12px;font-weight:700;box-shadow:none}
+  .tabbar .tab-add:hover{background:var(--brand);transform:none;box-shadow:none}
+  .tabbar .tab-add:active{transform:scale(.98);box-shadow:none}
+  .tabbar .tab-add:focus-visible{outline-offset:2px}
+  .tabbar .tab-add::after{display:none}
+  .tabbar .tab-add svg{width:20px;height:20px;stroke-width:2.4}
+  .tab-lbl{display:inline}
+  main{max-width:none;padding:24px 32px 40px}
+  /* ілюстрація велика, але весь екран вміщається без прокрутки */
+  .empty{grid-template-rows:auto 48px 60px auto;padding-top:0}
+  .empty{--rest:350px}
+  .empty h2{max-width:none;font-size:28px}
+  .empty p{max-width:52ch;font-size:17px}
+  .empty .btn{width:240px;min-height:50px}
+  .homes{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+  .homes h2{grid-column:1/-1;margin:0;font-size:24px}
+  .homes .btn{display:none}
+  .modal{padding-left:232px}
+  .toast{bottom:24px;margin-left:116px}
+  .ptr{margin-left:116px}
+}
 .upd-bar{position:fixed;left:12px;right:12px;bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 16px;border-radius:14px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.28);font-size:15px}
 .upd-bar button{flex:none;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;background:var(--brand);color:#fff;cursor:pointer}
 @media (min-width:700px){.upd-bar{left:auto;right:24px;width:380px}}
@@ -128,6 +227,7 @@ window.applyTheme(window.THEME());
 </div></header>
 <main>
   <section id="view-home" data-view="home">
+    <div class="homes" id="homes" hidden></div>
     <div class="empty">
       <img class="empty-img wi-l" src="img/empty-light.jpg" alt="" width="900" height="742">
       <img class="empty-img wi-d" src="img/empty-dark.jpg" alt="" width="900" height="742">
@@ -166,9 +266,10 @@ window.applyTheme(window.THEME());
 </main>
 <div id="modal" class="modal" hidden></div>
 <nav class="tabbar" aria-label="Розділи">
+  <div class="brand" aria-hidden="true"><img src="icons/icon-192.png?v=2" alt=""><span><b>HomeLOG</b><small id="brandVer"></small></span></div>
   <button type="button" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg><span>Дім</span></button>
   <button type="button" data-go="meters"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Лічильники</span></button>
-  <button type="button" class="tab-add" aria-label="Додати"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button type="button" class="tab-add" aria-label="Додати"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="tab-lbl">Додати житло</span></button>
   <button type="button" data-go="analytics"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="13" width="4" height="7" rx="1.6"/><rect x="10" y="9" width="4" height="11" rx="1.6"/><rect x="16" y="4.5" width="4" height="15.5" rx="1.6"/></svg><span>Аналітика</span></button>
   <button type="button" data-go="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Профіль</span></button>
 </nav>
@@ -217,8 +318,16 @@ window.applyTheme(window.THEME());
     {code:"light",name:"Світла",ico:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'},
     {code:"dark",name:"Чорна",ico:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'}];
   /* Версія — як у CarLOG: 0.x.y, історія змін тут і в README.md */
-  const APP_VER="0.1.3";
+  const APP_VER="0.2.0";
   const CHANGELOG=[
+    {v:"0.2.0",d:"22 грудня 2026",items:[
+      "Додавання житла: країна, місто або село, вулиця й номер будинку, квартира (необов’язково). Адреси поки зберігаються лише на цьому пристрої.",
+      "«Дім»: список «Моє житло». Нова адреса одразу активна й показується в хедері; щоб перемкнутися, натисніть на іншу картку.",
+      "Синя кнопка «+» на телефоні додає перше житло.",
+      "Десктоп: бічне меню з іконкою, версією та кнопкою «Додати житло».",
+      "Ілюстрації більші на планшетах і десктопі та підлаштовуються під розмір екрана.",
+      "Налаштування → «Про додаток»: версія, як встановити, контакти автора.",
+      "Потягніть екран униз, щоб оновити."]},
     {v:"0.1.3",d:"22 грудня 2026",items:["Заготовка адреси в хедері: коли з’явиться перше житло, замість назви екрана показується адреса — місто й вулиця з будинком (без країни й квартири).","Поки житла немає, на кнопках усіх порожніх екранів — «+ Додати житло». Після першої адреси на «Лічильниках» з’явиться «+ Додати лічильник», на «Аналітиці» — «Перейти до витрат»."]},
     {v:"0.1.2",d:"21 грудня 2026",items:["Порожні екрани для всіх вкладок — «Дім», «Лічильники», «Аналітика», «Профіль»: ілюстрація (окрема для світлої й чорної теми), заголовок, короткий опис і кнопка (поки без дії).","Заголовки, тексти й кнопки на порожніх екранах стоять на одних місцях — при перемиканні вкладок нічого не стрибає.","Кнопки на порожніх екранах однакового розміру; «+» лише на кнопках, що щось додають.","Хедер нижчий: по 5 px над і під кнопкою налаштувань."]},
     {v:"0.1.1",d:"21 грудня 2026",items:["Нова іконка застосунку: будиночок зі світлом, газом, водою та лічильником."]},
@@ -235,14 +344,143 @@ window.applyTheme(window.THEME());
   }
   const themeName=()=>({system:"Як у системі",light:"Світла",dark:"Чорна"})[window.THEME()];
   function settingsSheet(){
-    sheet("Налаштування",'<section class="card set-card"><button type="button" class="set-row" id="setTheme"><span>Тема</span><b>'+themeName()+'</b>'+CHEV+'</button><button type="button" class="set-row" id="setVer"><span>Версія</span><b>'+APP_VER+'</b>'+CHEV+'</button></section>',
-      el=>{el.querySelector("#setTheme").onclick=()=>themeSheet();el.querySelector("#setVer").onclick=()=>changelogSheet()});
+    sheet("Налаштування",'<section class="card set-card"><button type="button" class="set-row" id="setTheme"><span>Тема</span><b>'+themeName()+'</b>'+CHEV+'</button><button type="button" class="set-row" id="setAbout"><span>Про додаток</span><b></b>'+CHEV+'</button></section>',
+      el=>{el.querySelector("#setTheme").onclick=()=>themeSheet();el.querySelector("#setAbout").onclick=()=>aboutSheet()});
+  }
+
+  /* ---------- Про додаток — як у CarLOG ---------- */
+  const MAIL="olexandr.prylipko@gmail.com";
+  let deferredInstall=null;
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e});
+  addEventListener("appinstalled",()=>{deferredInstall=null});
+  function toast(t){document.querySelectorAll(".toast").forEach(x=>x.remove());const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)}
+  const SM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  function aboutSheet(){
+    const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+    sheet("Про додаток",'<section class="card about"><div class="about-head"><img src="icons/icon-192.png?v=2" alt=""><div><b>HomeLOG</b><small>Облік комунальних послуг: лічильники, тарифи й витрати</small></div></div>'+
+      '<dl class="kv"><dt>Версія</dt><dd><button type="button" class="ver-l" id="abVer">'+APP_VER+SM+'</button></dd>'+
+      (standalone?'':'<dt>Інсталяція</dt><dd><button type="button" class="ver-l" id="abInst">Як встановити'+SM+'</button></dd>')+
+      '<dt>Автор</dt><dd><a class="dev-l" href="https://t.me/oprylipko" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.2M21 4l-3.5 16-6.6-5.3M21 4L9 13.2v5.3l2.9-3.6"/></svg><span>@oprylipko</span></a>'+
+      '<a class="dev-l" href="mailto:'+MAIL+'" id="abMail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>olexandr.prylipko@<wbr>gmail.com</span></a></dd></dl></section>',
+      el=>{el.querySelector("#abVer").onclick=()=>changelogSheet();
+        el.querySelector("#abInst")?.addEventListener("click",installSheet);
+        el.querySelector("#abMail").onclick=e=>{e.preventDefault();(navigator.clipboard?.writeText(MAIL)||Promise.reject()).then(()=>toast("Email скопійовано — встав його в пошті"),()=>toast(MAIL))}});
+  }
+  /* Як встановити — інструкція під пристрій і браузер, як у CarLOG */
+  function devInfo(){const ua=navigator.userAgent||"";
+    const ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+    const inapp=/FBAN|FBAV|FB_IAB|Instagram|Line\/|Telegram|TikTok|musical_ly|LinkedInApp|Snapchat|GSA\//.test(ua);
+    const br=ios?(/CriOS/.test(ua)?"chrome":/FxiOS/.test(ua)?"firefox":/EdgiOS/.test(ua)?"edge":"safari")
+      :/SamsungBrowser/.test(ua)?"samsung":/Firefox\//.test(ua)?"firefox":/Edg\//.test(ua)?"edge":/OPR\//.test(ua)?"opera":/Chrome\//.test(ua)?"chrome":/Safari\//.test(ua)?"safari":"other";
+    return {os:ios?"ios":android?"android":"pc",br,inapp}}
+  const OI={
+    share:'<path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/>',
+    add:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>',
+    dotsV:'<circle cx="12" cy="5.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="18.5" r="1.3" fill="currentColor"/>',
+    dotsH:'<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>',
+    menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+    inst:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 7.5v6M9.5 11l2.5 2.5 2.5-2.5M8 20.5h8"/>',
+    ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/>',
+    dock:'<rect x="3" y="14" width="18" height="6" rx="2"/><rect x="6" y="4" width="5" height="5" rx="1.2"/><rect x="13" y="4" width="5" height="5" rx="1.2"/><path d="M8.5 17h.01M12 17h.01M15.5 17h.01"/>'};
+  const GUIDES={
+    "ios-safari":[["share","Натисни «Поділитися» на панелі Safari (в iOS 26 — спершу «⋯»)"],["add","Прокрути й обери «На початковий екран»"],["ok","Натисни «Додати» — HomeLOG з’явиться серед застосунків"]],
+    "ios-chrome":[["share","Натисни «Поділитися» праворуч в адресному рядку"],["add","Обери «Додати на початковий екран»"],["ok","Натисни «Додати» — HomeLOG з’явиться серед застосунків"]],
+    "ios-other":[["menu","Відкрий меню браузера й обери «Поділитися»"],["add","Обери «На початковий екран»"],["ok","Натисни «Додати»"]],
+    "ios-inapp":[["dotsH","Це вбудований браузер — відкрий його меню («⋯» або значок компаса)"],["web","Обери «Відкрити в Safari» або «Відкрити в браузері»"],["share","У Safari: «Поділитися» → «На початковий екран»"]],
+    "android-chrome":[["dotsV","Натисни меню ⋮ праворуч від адреси"],["inst","Обери «Встановити застосунок» або «Додати на головний екран»"],["ok","Підтверди «Встановити»"]],
+    "android-samsung":[["menu","Натисни меню ≡ на нижній панелі"],["add","Обери «Додати сторінку до» → «Головний екран»"],["ok","Підтверди «Додати»"]],
+    "android-other":[["dotsV","Відкрий меню браузера ⋮"],["inst","Обери «Встановити» або «Додати на головний екран»"],["ok","Підтверди встановлення"]],
+    "android-inapp":[["dotsV","Це вбудований браузер — відкрий його меню ⋮"],["web","Обери «Відкрити в Chrome» або «Відкрити в браузері»"],["inst","У Chrome: меню ⋮ → «Встановити застосунок»"]],
+    "pc-chrome":[["inst","Натисни значок встановлення праворуч в адресному рядку"],["dotsV","Або в меню браузера знайди «Встановити HomeLOG»"],["ok","Підтверди «Встановити» — відкриватиметься окремим вікном"]],
+    "mac-safari":[["share","Натисни «Поділитися» на панелі Safari (або меню «Файл»)"],["dock","Обери «Додати в Dock»"],["ok","Натисни «Додати» — HomeLOG з’явиться в Dock"]],
+    "pc-firefox":[["web","Firefox на комп’ютері не встановлює вебзастосунки"],["inst","Відкрий цю сторінку в Chrome, Edge або Safari й встанови звідти"],["ok","Або просто користуйся у вкладці — все працює так само"]]};
+  function guideKey(d=devInfo()){
+    if(d.os==="ios")return d.inapp?"ios-inapp":d.br==="safari"?"ios-safari":d.br==="chrome"?"ios-chrome":"ios-other";
+    if(d.os==="android")return d.inapp?"android-inapp":d.br==="samsung"?"android-samsung":d.br==="chrome"?"android-chrome":"android-other";
+    return d.br==="safari"?"mac-safari":d.br==="firefox"?"pc-firefox":"pc-chrome"}
+  function installSheet(){const k=guideKey();
+    sheet("Як встановити",'<p class="ig-intro">Встановлений HomeLOG відкривається як звичайний застосунок — з іконки, на весь екран і без адресного рядка.</p>'+
+      (deferredInstall&&!/^ios|mac-safari|pc-firefox/.test(k)?'<button type="button" class="btn ig-go" id="igGo">Встановити HomeLOG</button><p class="ig-or">або вручну:</p>':'')+
+      '<ol class="ig-steps">'+GUIDES[k].map(([ic,t],i)=>'<li><span class="ig-n">'+(i+1)+'</span><span class="ig-ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+OI[ic]+'</svg></span><span class="ig-t">'+esc(t)+'</span></li>').join("")+'</ol>',
+      el=>{el.querySelector("#igGo")?.addEventListener("click",()=>{deferredInstall?.prompt();deferredInstall?.userChoice?.then(r=>{if(r?.outcome==="accepted"){deferredInstall=null;toast("HomeLOG встановлено");close()}})})});
   }
   function themeSheet(){const now=window.THEME();
     sheet("Тема",'<div class="cur-list">'+THEMES.map(x=>'<button type="button" class="cur-opt theme-opt'+(x.code===now?' on':'')+'" data-code="'+x.code+'"><span class="cur-sym"><svg viewBox="0 0 24 24" aria-hidden="true">'+x.ico+'</svg></span><span>'+x.name+'</span></button>').join("")+'</div>',
       el=>{el.querySelectorAll(".theme-opt").forEach(b=>b.onclick=()=>{window.setTheme(b.dataset.code);el.querySelectorAll(".theme-opt").forEach(o=>o.classList.toggle("on",o===b))})});
   }
   document.getElementById("setBtn").addEventListener("click",settingsSheet);
+
+  /* ---------- Житло: {id, country, city, street, apt}; поки зберігається на пристрої ---------- */
+  const DESK=matchMedia("(min-width:1000px)");
+  const HOMES_KEY="homelog.homes",ACTIVE_KEY="homelog.activeHome";
+  const readLS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+  let homes=readLS(HOMES_KEY,[]),activeId=readLS(ACTIVE_KEY,null);
+  if(!Array.isArray(homes))homes=[];
+  function saveHomes(){try{localStorage.setItem(HOMES_KEY,JSON.stringify(homes));localStorage.setItem(ACTIVE_KEY,JSON.stringify(activeId));return true}catch(e){return false}}
+  const HOME_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>';
+  const OK_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  function renderHomes(){
+    const act=homes.find(h=>h.id===activeId)||homes[0]||null;activeId=act?act.id:null;
+    window.HOMELOG.setAddress(act);
+    add.setAttribute("aria-label",homes.length&&!DESK.matches?"Додати":"Додати житло");
+    const box=document.getElementById("homes");
+    box.hidden=!homes.length;document.querySelector("#view-home .empty").hidden=!!homes.length;
+    box.innerHTML='<h2>Моє житло</h2>'+homes.map(h=>{const on=homes.length>1&&h.id===activeId;
+      return '<button type="button" class="home-c'+(on?' on':'')+'" data-home="'+esc(h.id)+'" aria-pressed="'+(h.id===activeId)+'">'+HOME_IC+'<span><b>'+esc(h.street+(h.apt?', кв. '+h.apt:''))+'</b><small>'+esc(h.city+', '+h.country)+'</small></span>'+(on?OK_IC:'')+'</button>'}).join("")+
+      '<button type="button" class="btn ghost" id="homesAdd">+ Додати житло</button>';
+  }
+  document.getElementById("homes").addEventListener("click",e=>{
+    if(e.target.closest("#homesAdd"))return homeSheet();
+    const b=e.target.closest("[data-home]");if(b){activeId=b.dataset.home;saveHomes();renderHomes()}});
+  function homeSheet(){
+    const fld=(n,l,ph,max,err)=>'<label>'+l+'<input name="'+n+'" type="text" maxlength="'+max+'" placeholder="'+ph+'" autocomplete="off"'+(err?' aria-describedby="e-'+n+'"':'')+'>'+(err?'<span class="err" id="e-'+n+'" hidden>'+err+'</span>':'')+'</label>';
+    sheet("Додати житло",'<form class="f" id="homeForm" novalidate>'+
+      fld("country","Країна","Введіть країну",60,"Введіть країну")+
+      fld("city","Місто або село","Введіть назву населеного пункту",60,"Введіть назву населеного пункту")+
+      fld("street","Вулиця й номер будинку","Введіть вулицю й номер будинку",100,"Введіть вулицю й номер будинку")+
+      fld("apt","Квартира (необов’язково)","Введіть номер квартири",12,"")+
+      '<button type="submit" class="btn">Зберегти</button></form>',el=>{
+      const f=el.querySelector("#homeForm"),req=["country","city","street"];
+      const val=n=>f.elements[n].value.trim().replace(/\s+/g," ");
+      const mark=n=>{const bad=!val(n);f.elements[n].setAttribute("aria-invalid",bad);f.querySelector("#e-"+n).hidden=!bad;return bad};
+      f.addEventListener("input",e=>{if(e.target.getAttribute("aria-invalid")==="true")mark(e.target.name)});
+      f.addEventListener("submit",e=>{e.preventDefault();
+        const bad=req.filter(mark);if(bad.length){f.elements[bad[0]].focus();return}
+        const h={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),country:val("country"),city:val("city"),street:val("street"),apt:val("apt")};
+        homes.push(h);activeId=h.id;const ok=saveHomes();renderHomes();close();
+        try{history.replaceState(null,"","#home")}catch(e){}show("home");scrollTo(0,0);
+        toast(ok?"Житло додано":"Додано, але браузер не дає зберегти дані")});
+    });
+  }
+  ["addHome","addAddress","addMeter","goExpenses"].forEach(id=>document.getElementById(id).addEventListener("click",e=>{
+    /* «Додати лічильник» і «Перейти до витрат» поки без дії */
+    if(e.currentTarget.dataset.hasAddr&&homes.length)return;homeSheet()}));
+  /* центральний «+»: поки житла немає — «Додати житло»; далі поки без дії */
+  /* на десктопі це кнопка «+ Додати житло» в бічному меню — працює завжди */
+  add.addEventListener("click",()=>{if(!homes.length||DESK.matches)homeSheet()});
+  DESK.addEventListener("change",renderHomes);
+  document.getElementById("brandVer").textContent=APP_VER;
+  renderHomes();
+}
+
+/* ---------- потягни вниз, щоб оновити (як у CarLOG) ---------- */
+{
+  const ptr=document.createElement("div");ptr.className="ptr";ptr.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>';
+  document.body.append(ptr);
+  let y0=null,d=0;
+  const free=()=>!document.body.classList.contains("lock")&&(document.scrollingElement||document.documentElement).scrollTop<=0;
+  document.addEventListener("touchstart",e=>{y0=e.touches.length===1&&free()?e.touches[0].clientY:null;d=0},{passive:true});
+  document.addEventListener("touchmove",e=>{
+    if(y0==null)return;d=Math.max(0,(e.touches[0].clientY-y0)*.5);
+    if(d>4){ptr.classList.add("on");ptr.style.transform=`translate(-50%, ${Math.min(d,90)}px) rotate(${Math.min(d,90)*4}deg)`;ptr.classList.toggle("ready",d>64)}
+  },{passive:true});
+  document.addEventListener("touchend",()=>{
+    if(y0==null)return;y0=null;
+    if(d>64){ptr.classList.add("spin");ptr.style.transform="translate(-50%, 70px)";setTimeout(()=>{try{location.reload()}catch(e){ptr.classList.remove("on","spin","ready");ptr.style.transform=""}},250)}
+    else{ptr.classList.remove("on","ready");ptr.style.transform=""}
+    d=0;
+  });
 }
 </script>
 <script src="pwa.js"></script>
