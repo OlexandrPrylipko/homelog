@@ -7,7 +7,7 @@
   window.HOMELOG = true;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-  const BUILD = '202612211830', DAY = 24 * 3600e3, LK = 'homelog.updCheck';
+  const BUILD = '202612221020', DAY = 24 * 3600e3, LK = 'homelog.updCheck';
   window.HOMELOG_BUILD = BUILD;
   const busy = () => document.body.classList.contains('lock') || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
   const banner = () => {

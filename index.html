@@ -28,8 +28,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);-web
 
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--surface)}
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
-.topbar-in{display:flex;align-items:center;gap:12px;max-width:960px;margin-inline:auto;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.topbar h1{margin:0;flex:1;min-width:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.topbar-in{display:flex;align-items:center;gap:12px;max-width:960px;margin-inline:auto;padding-block:5px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.topbar-t{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;min-height:40px}
+.topbar h1{margin:0;font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* адреса активного житла: місто, вулиця й будинок — без країни й квартири */
+.hdr-addr{display:flex;align-items:center;gap:4px;margin-top:1px;font-size:13px;line-height:16px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.hdr-addr svg{flex:none;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hdr-addr span{overflow:hidden;text-overflow:ellipsis}
+/* коли є хоч одна адреса — замість назви екрана показуємо адресу */
+.topbar.has-addr h1{display:none}
+.topbar.has-addr .hdr-addr{margin:0;gap:6px;font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.topbar.has-addr .hdr-addr svg{width:20px;height:20px;color:var(--accent)}
 .set-btn{display:grid;place-items:center;width:40px;height:40px;flex:none;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:999px;cursor:pointer;color:var(--ink)}
 .set-btn:hover{border-color:var(--brand)}
 .set-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -68,6 +77,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .clog ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14.5px;line-height:1.45}
 .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
 body.lock{overflow:hidden}
+main{max-width:620px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) calc(120px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+/* порожні екрани: однакова сітка, щоб заголовок, текст і кнопка стояли на тих самих місцях на всіх вкладках */
+.empty{display:grid;grid-template-rows:auto 56px 68px auto;justify-items:center;align-items:start;text-align:center;row-gap:8px;padding-top:8px}
+.empty-img{width:100%;max-width:360px;aspect-ratio:900/742;height:auto;display:block}
+.empty-img.wi-d{display:none}
+.empty-img.wi-l{mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .empty-img.wi-l{display:none}:root:not([data-theme=light]) .empty-img.wi-d{display:block}}
+:root[data-theme=dark] .empty-img.wi-l{display:none}:root[data-theme=dark] .empty-img.wi-d{display:block}
+.empty h2{margin:0;align-self:end;font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em;text-wrap:balance;max-width:16ch}
+.empty p{margin:0;max-width:32ch;text-wrap:balance;color:var(--muted);font-size:15px;line-height:1.5}
+.empty .btn{margin-top:6px;width:220px;max-width:100%;justify-content:center;min-height:48px;padding:0 16px;font-size:16px;border-radius:14px}
+.empty .btn:active{transform:scale(.97)}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;
   padding:8px max(8px,env(safe-area-inset-right,0px),calc((100% - 620px)/2)) max(env(safe-area-inset-bottom,0px),10px) max(8px,env(safe-area-inset-left,0px),calc((100% - 620px)/2));
   background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 24px color-mix(in srgb,var(--ink) 6%,transparent)}
@@ -102,9 +123,47 @@ window.applyTheme(window.THEME());
 </script>
 </head>
 <body>
-<header class="topbar"><div class="topbar-in"><h1 id="view-title">Дім</h1>
+<header class="topbar"><div class="topbar-in"><div class="topbar-t"><h1 id="view-title">Дім</h1><div class="hdr-addr" id="hdrAddr" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span></span></div></div>
   <button type="button" class="set-btn" id="setBtn" aria-label="Налаштування"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div></header>
+<main>
+  <section id="view-home" data-view="home">
+    <div class="empty">
+      <img class="empty-img wi-l" src="img/empty-light.jpg" alt="" width="900" height="742">
+      <img class="empty-img wi-d" src="img/empty-dark.jpg" alt="" width="900" height="742">
+      <h2>Ваш дім поки порожній</h2>
+      <p>Додайте перше житло, щоб почати вести облік комунальних послуг та контролювати витрати.</p>
+      <button type="button" class="btn" id="addHome">+ Додати житло</button>
+    </div>
+  </section>
+  <section id="view-meters" data-view="meters" hidden>
+    <div class="empty">
+      <img class="empty-img wi-l" src="img/meters-light.jpg" alt="" width="900" height="742">
+      <img class="empty-img wi-d" src="img/meters-dark.jpg" alt="" width="900" height="742">
+      <h2>Час познайомитися з лічильниками</h2>
+      <p>Додай свої лічильники, щоб записувати показники та контролювати споживання ресурсів.</p>
+      <button type="button" class="btn" id="addMeter" data-has-addr="+ Додати лічильник">+ Додати житло</button>
+    </div>
+  </section>
+  <section id="view-analytics" data-view="analytics" hidden>
+    <div class="empty">
+      <img class="empty-img wi-l" src="img/analytics-light.jpg" alt="" width="900" height="742">
+      <img class="empty-img wi-d" src="img/analytics-dark.jpg" alt="" width="900" height="742">
+      <h2>Час поглянути на цифри</h2>
+      <p>Дізнавайся, скільки коштує утримання дому та як змінюються витрати з місяця в місяць.</p>
+      <button type="button" class="btn" id="goExpenses" data-has-addr="Перейти до витрат">+ Додати житло</button>
+    </div>
+  </section>
+  <section id="view-profile" data-view="profile" hidden>
+    <div class="empty">
+      <img class="empty-img wi-l" src="img/profile-light.jpg" alt="" width="900" height="742">
+      <img class="empty-img wi-d" src="img/profile-dark.jpg" alt="" width="900" height="742">
+      <h2>Налаштування твого дому</h2>
+      <p>Керуй адресами, налаштовуй тарифи на комунальні послуги та зберігай важливу інформацію в одному місці.</p>
+      <button type="button" class="btn" id="addAddress">+ Додати житло</button>
+    </div>
+  </section>
+</main>
 <div id="modal" class="modal" hidden></div>
 <nav class="tabbar" aria-label="Розділи">
   <button type="button" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg><span>Дім</span></button>
@@ -117,8 +176,26 @@ window.applyTheme(window.THEME());
 {
   const VIEWS=["home","meters","analytics","profile"];
   const TITLES={home:"Дім",meters:"Лічильники",analytics:"Аналітика",profile:"Профіль"};
+  /* Адреса в хедері замість назви екрана. Житло: {country, city, street, apt}. У хедері лише «місто, вулиця» (вулиця разом із номером будинку).
+     Форма «+ Додати адресу» викликатиме HOMELOG.setAddress(житло); null — прибрати. */
+  const ADDR_KEY="homelog.activeAddr";
+  const addrLine=a=>a?[a.city,a.street].map(x=>String(x||"").trim()).filter(Boolean).join(", "):"";
+  function renderAddr(a){
+    const line=addrLine(a),box=document.getElementById("hdrAddr");
+    box.hidden=!line;box.querySelector("span").textContent=line;box.title=line;
+    document.querySelector(".topbar").classList.toggle("has-addr",!!line);
+    /* поки житла немає — усі кнопки «+ Додати житло»; після першої адреси — власні дії вкладок */
+    document.querySelectorAll(".empty .btn[data-has-addr]").forEach(b=>b.textContent=line?b.dataset.hasAddr:"+ Додати житло");
+  }
+  function loadAddr(){try{return JSON.parse(localStorage.getItem(ADDR_KEY)||"null")}catch(e){return null}}
+  window.HOMELOG=Object.assign(window.HOMELOG||{},{
+    setAddress(a){try{a?localStorage.setItem(ADDR_KEY,JSON.stringify(a)):localStorage.removeItem(ADDR_KEY)}catch(e){}renderAddr(a)},
+    getAddress:loadAddr
+  });
+  renderAddr(loadAddr());
   const tabs=document.querySelectorAll(".tabbar [data-go]");
-  const show=v=>{document.getElementById("view-title").textContent=TITLES[v];tabs.forEach(b=>{const on=b.dataset.go===v;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")})};
+  const views=document.querySelectorAll("[data-view]");
+  const show=v=>{views.forEach(el=>el.hidden=el.dataset.view!==v);document.getElementById("view-title").textContent=TITLES[v];tabs.forEach(b=>{const on=b.dataset.go===v;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")})};
   const cur=()=>VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"home";
   tabs.forEach(b=>b.addEventListener("click",()=>{try{history.replaceState(null,"","#"+b.dataset.go)}catch(e){}show(b.dataset.go)}));
   addEventListener("hashchange",()=>show(cur()));
@@ -140,8 +217,10 @@ window.applyTheme(window.THEME());
     {code:"light",name:"Світла",ico:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'},
     {code:"dark",name:"Чорна",ico:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'}];
   /* Версія — як у CarLOG: 0.x.y, історія змін тут і в README.md */
-  const APP_VER="0.1.1";
+  const APP_VER="0.1.3";
   const CHANGELOG=[
+    {v:"0.1.3",d:"22 грудня 2026",items:["Заготовка адреси в хедері: коли з’явиться перше житло, замість назви екрана показується адреса — місто й вулиця з будинком (без країни й квартири).","Поки житла немає, на кнопках усіх порожніх екранів — «+ Додати житло». Після першої адреси на «Лічильниках» з’явиться «+ Додати лічильник», на «Аналітиці» — «Перейти до витрат»."]},
+    {v:"0.1.2",d:"21 грудня 2026",items:["Порожні екрани для всіх вкладок — «Дім», «Лічильники», «Аналітика», «Профіль»: ілюстрація (окрема для світлої й чорної теми), заголовок, короткий опис і кнопка (поки без дії).","Заголовки, тексти й кнопки на порожніх екранах стоять на одних місцях — при перемиканні вкладок нічого не стрибає.","Кнопки на порожніх екранах однакового розміру; «+» лише на кнопках, що щось додають.","Хедер нижчий: по 5 px над і під кнопкою налаштувань."]},
     {v:"0.1.1",d:"21 грудня 2026",items:["Нова іконка застосунку: будиночок зі світлом, газом, водою та лічильником."]},
     {v:"0.1.0",d:"21 грудня 2026",items:[
       "Каркас застосунку: хедер з назвою активного екрана і нижнє меню «Дім · Лічильники · + · Аналітика · Профіль».",
