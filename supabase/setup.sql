@@ -63,7 +63,8 @@ drop policy if exists "homelog households read" on public.homelog_households;
 drop policy if exists "homelog households insert" on public.homelog_households;
 drop policy if exists "homelog households update" on public.homelog_households;
 drop policy if exists "homelog households delete" on public.homelog_households;
-create policy "homelog households read" on public.homelog_households for select to authenticated using (public.homelog_can_read(id));
+-- owner = auth.uid() напряму: інакше щойно створений дім не проходить перевірку читання (insert … returning)
+create policy "homelog households read" on public.homelog_households for select to authenticated using (owner = auth.uid() or public.homelog_can_read(id));
 create policy "homelog households insert" on public.homelog_households for insert to authenticated with check (owner = auth.uid());
 create policy "homelog households update" on public.homelog_households for update to authenticated using (owner = auth.uid()) with check (owner = auth.uid());
 create policy "homelog households delete" on public.homelog_households for delete to authenticated using (owner = auth.uid());

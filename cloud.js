@@ -67,7 +67,9 @@
     if (error) throw error;
     const shared = data.find(h => h.owner !== user.id), own = data.find(h => h.owner === user.id);
     let hh = shared || own;   // дружина, якій відкрили доступ, бачить дім чоловіка
-    if (!hh) { const r = await sb.from('homelog_households').insert({ name: 'Дім' }).select('id,owner,name').single(); if (r.error) throw r.error; hh = r.data; }
+    if (!hh) {   // id задаємо самі й не просимо рядок назад — так створення дому не залежить від правила читання
+      const id = crypto.randomUUID(), r = await sb.from('homelog_households').insert({ id, name: 'Дім' }); if (r.error) throw r.error;
+      hh = { id, owner: user.id, name: 'Дім' }; }
     const prev = home && home.uid === user.id ? home.id : null;
     home = { id: hh.id, owner: hh.owner, role: hh.owner === user.id ? 'owner' : 'editor', uid: user.id, email: user.email || '' };
     if (prev !== home.id) { ls.del(BK); ls.del(SK); ls.del(UK); }   // інший дім — зливаємо дані пристрою з ним заново
@@ -180,7 +182,7 @@
 
   window.HLCloud = {
     ready,
-    state: () => ({ user: user ? { email: user.email || '' } : null, home, ...st }),
+    state: () => { const md = user && user.user_metadata || {}; return { user: user ? { email: user.email || '', name: md.full_name || md.name || '', avatar: md.avatar_url || md.picture || '' } : null, home, ...st }; },
     onChange(f) { subs.add(f); return () => subs.delete(f); },
     async signIn() {
       const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } } });

@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#F2F4F6;--surface:#FFFFFF;--ink:#17202A;--muted:#5C6773;--line:#D9DEE4;--accent:#1D4F7C;--brand:#1D4F7C;
   --body:"Inter",-apple-system,system-ui,"Segoe UI",sans-serif;color-scheme:light}
@@ -182,15 +183,24 @@ main{max-width:620px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-rig
 /* послуги: картки й форма */
 .svcs{display:grid;gap:10px}
 #tarProf{margin-top:28px}
-.acc-box{display:grid;gap:10px}.sync-h{margin:8px 0 0;font-size:16px}
-.sync-card{padding:4px 16px 14px;display:grid;margin:0}
-.sync-row{display:flex;align-items:center;gap:12px;padding:12px 0}.sync-row+.sync-row{border-top:1px solid var(--line)}
-.sync-row>svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.sync-row>span{flex:1;min-width:0;display:grid;gap:2px}.sync-row b{font-size:15.5px;overflow-wrap:anywhere}.sync-row small{font-size:13.5px;color:var(--muted);line-height:1.4}.sync-row small.err{color:var(--err)}
-.btn.google{background:var(--bg);color:var(--ink);border:1px solid var(--line);width:100%;margin-top:4px;gap:10px}.btn.google svg{width:20px;height:20px}
-.sync-out{justify-self:start;color:var(--err)!important;padding-top:6px}.danger-t{color:var(--err)!important}
-.sync-add{margin-top:6px;border-top:1px solid var(--line);padding-top:14px}.sync-add .btn{width:100%;margin:0}
-.sync-note{margin:0;font-size:14px;color:var(--muted)}
+.acc-box{display:grid;gap:12px}.acc-box .btn{width:100%;margin:0}
+.acc-p{margin:0 2px;font-size:14px;line-height:1.5;color:var(--muted)}
+.btn.google{background:var(--bg);color:var(--ink);border:1px solid var(--line);gap:10px}.btn.google svg{width:20px;height:20px;flex:none}
+.acc-card{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.acc-av{width:48px;height:48px;border-radius:50%;flex:none;object-fit:cover}.acc-av.sm{width:36px;height:36px;font-size:15px}
+.acc-ini{display:grid;place-items:center;background:var(--brand);color:#fff;font-weight:700;font-size:20px}
+.acc-who{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.acc-who b{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acc-who span{color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc-mem .acc-who b{font-size:15px}
+.acc-sync{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:14.5px}
+.acc-sync>span{flex:1;min-width:0}.acc-sync .lnk{flex:none}
+.acc-sync i{width:10px;height:10px;border-radius:50%;flex:none;background:#3fb27f;box-shadow:0 0 0 4px color-mix(in srgb,#3fb27f 22%,transparent)}
+.acc-sync[data-k=busy] i{background:#e0a43a;box-shadow:0 0 0 4px color-mix(in srgb,#e0a43a 22%,transparent)}
+.acc-sync[data-k=warn] i{background:#e26d6d;box-shadow:0 0 0 4px color-mix(in srgb,#e26d6d 22%,transparent)}
+.sync-h{margin:6px 2px 0;font-size:16px}
+.acc-list{border-radius:16px;background:var(--bg);border:1px solid var(--line);padding:0 14px}
+.acc-mem{display:flex;align-items:center;gap:12px;padding:12px 0}.acc-mem+.acc-mem{border-top:1px solid var(--line)}
+.sync-add{gap:10px}.danger-t{color:var(--err)!important}
 .mo-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 4px}.mo-h h2{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.01em}.mo-h span{font-size:14px;color:var(--muted)}
 .mo{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 12px;min-height:76px}
 .mo-i{flex:none;padding:0;background:none;border:0;cursor:pointer;border-radius:12px}
@@ -519,8 +529,9 @@ window.applyTheme(window.THEME());
     {code:"light",name:"Світла",ico:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'},
     {code:"dark",name:"Чорна",ico:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'}];
   /* Версія — як у CarLOG: 0.x.y, історія змін тут і в README.md */
-  const APP_VER="0.4.1";
+  const APP_VER="0.4.2";
   const CHANGELOG=[
+    {v:"0.4.2",d:"23 грудня 2026",items:["Вікно «Акаунт» як у CarLOG: аватарка й ім’я з Google, стан синхронізації з кольоровою позначкою, доступ родини окремими рядками, «Вийти з акаунта» внизу.","Виправлено помилку першого входу «new row violates row-level security policy» під час створення дому в хмарі."]},
     {v:"0.4.1",d:"23 грудня 2026",items:["Вхід через Google переїхав у Налаштування → «Акаунт», як у CarLOG: там же стан синхронізації, вихід і «Доступ родини».","«Тест: 1-ше число» лишився тільки в тестовій версії на claude.ai — у застосунку його більше немає."]},
     {v:"0.4.0",d:"23 грудня 2026",items:["Синхронізація: вхід через Google — житло, послуги, показники, оплати й фото лічильників зберігаються в хмарі (Supabase) і однакові на всіх пристроях. Без входу все працює, як раніше, лише на пристрої.","Доступ родини: у «Профілі» додай Google-пошту — людина увійде в HomeLOG і бачитиме й змінюватиме ті самі дані наживо.","Фото лічильника у формі показників: фото прив’язується до переданих показників, його видно в «Історії подач» і ним можна поділитися, наприклад з управляючою компанією.","Розпізнавання фото, як у CarLOG: Google Gemini з власним безкоштовним ключем (Налаштування → «Розпізнавання фото») сам вписує поточні показники.","Вибір лічильника: «Останні передані показники» цифрами, як одометр у CarLOG."]},
     {v:"0.3.0",d:"23 грудня 2026",items:["Послуги: світло, газ, вода, опалення, інтернет, сміття, ЖКГ, мобільний, інше. Розрахунок за лічильником (одно-, дво-, тризонний), фіксована або щомісяця різна сума.","Мобільний та інтернет — завжди фіксована сума; ЖКГ — завжди різна сума з вибором, за який місяць рахунок (зазвичай попередній).","Газ: доставка рахується за кожен спожитий м³ і після внесення показників показується окремою позицією.","«Дім» → «Майбутні платежі»: нова послуга чекає 1-го числа наступного місяця; з 1-го — «Потрібні показники» / «Потрібна сума» або «До сплати» із сумою. Під назвою — попередній → поточний показник і формула розрахунку.","Кнопка «Оплатити <сума>» позначає оплаченим усе за місяць; оплачене йде в «Історію оплат» на «Домі» (там же можна скасувати оплату).","Вкладка «Лічильники» тепер «Послуги»: картки лічильників (попередній, поточний, спожито, «Подати»), «Інші послуги» та «Історія подач» — лише показники, без сум.","Внесені показники можна видалити; список місяця сам оновлюється, коли повертаєшся в застосунок або настає новий місяць.","«Профіль» → «Діючі тарифи»: тарифи послуг з лічильником і доставка газу, їх можна змінити.","«Аналітика»: підказка, що цифри з’являться після першої оплати.","Налаштування → «Тест: 1-ше число» — перевірити, як виглядатиме 1-ше число наступного місяця.","Дрібні правки верстки: кнопки у вікнах, однакова ширина блоків на широкому екрані."]},
@@ -868,20 +879,23 @@ window.applyTheme(window.THEME());
   const GOOGLE_IC='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
   const CLOUD_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.6 4.5 4.5 0 0 0 7 18.5z"/></svg>';
   const USERS_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.1 2.8-5 5.5-5s4.9 1.9 5.5 5"/><circle cx="16.8" cy="9.5" r="2.5"/><path d="M15.8 14.3c2.3-.3 4.2 1.4 4.7 4.2"/></svg>';
-  const syncTxt=c=>{const t=c.last?new Date(c.last).toLocaleString("uk-UA",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
-    return c.status==="sync"?"Синхронізую…":c.status==="offline"?"Офлайн: зміни збережені на пристрої й підуть, щойно з’явиться інтернет":c.status==="error"?"Помилка синхронізації: "+c.error:t?"Усе синхронізовано · "+t:"Готую синхронізацію…"};
+  const syncTxt=c=>{const d=c.last?new Date(c.last):null,t=d?(d.toDateString()===new Date().toDateString()?d.toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"}):d.toLocaleString("uk-UA",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})):"";
+    return c.status==="sync"?"Синхронізую…":c.status==="offline"?"Немає мережі — зміни відправляться пізніше":c.status==="error"?"Не вдалося синхронізувати: "+c.error:t?"Усе збережено в хмарі · "+t:"Готую синхронізацію…"};
   let memCache=null;
   /* Налаштування → «Акаунт», як у CarLOG: вхід через Google, стан синхронізації, доступ родини */
   function accountSheet(){sheet("Акаунт",'<div id="accBox" class="acc-box"></div>',el=>{renderSync();back(settingsSheet)})}
   function renderSync(){const box=document.getElementById("accBox");if(!box)return;const C=window.HLCloud,c=C&&C.state();if(!C)return;
     let html='';
-    if(!c.user)html+='<section class="card sync-card"><div class="sync-row">'+CLOUD_IC+'<span><b>Дані на всіх пристроях</b><small>Увійди через Google — показники, фото й оплати збережуться в хмарі й будуть однакові на телефоні, комп’ютері та в дружини.</small></span></div><button type="button" class="btn google" id="syncIn">'+GOOGLE_IC+'Увійти через Google</button></section>';
-    else{html+='<section class="card sync-card"><div class="sync-row">'+CLOUD_IC+'<span><b>'+esc(c.user.email)+'</b><small class="'+(c.status==="error"?"err":"")+'">'+esc(syncTxt(c))+'</small></span><button type="button" class="lnk" id="syncNow">Оновити</button></div>'+
-        '<button type="button" class="lnk sync-out" id="syncOut">Вийти з акаунта</button></section>';
+    if(!c.user)html='<p class="acc-p">Увійди, щоб показники, фото й оплати зберігались у хмарі й були однакові на телефоні, комп’ютері та в родини. Усе, що вже є на цьому пристрої, перенесеться автоматично.</p><button type="button" class="btn google" id="syncIn">'+GOOGLE_IC+'<span>Увійти через Google</span></button>';
+    else{const u=c.user,nm=u.name||"",k=c.status==="error"||c.status==="offline"?"warn":c.status==="sync"?"busy":"ok";
+      html='<div class="acc-card">'+(u.avatar?'<img class="acc-av" src="'+esc(u.avatar)+'" alt="" referrerpolicy="no-referrer">':'<span class="acc-av acc-ini">'+esc((nm||u.email||"?").trim()[0].toUpperCase())+'</span>')+
+        '<div class="acc-who">'+(nm?'<b>'+esc(nm)+'</b>':'')+'<span>'+esc(u.email)+'</span></div></div>'+
+        '<div class="acc-sync" data-k="'+k+'"><i></i><span>'+esc(syncTxt(c))+'</span><button type="button" class="lnk" id="syncNow">Оновити</button></div>';
       if(c.home&&c.home.role==="owner"){const ms=memCache||[];
-        html+='<h4 class="sync-h">Доступ родини</h4><section class="card sync-card">'+(ms.length?ms.map(m=>'<div class="sync-row">'+USERS_IC+'<span><b>'+esc(m.email)+'</b><small>Бачить і змінює все</small></span><button type="button" class="lnk danger-t" data-unmem="'+esc(m.email)+'">Прибрати</button></div>').join(""):'<div class="sync-row">'+USERS_IC+'<span><b>Поки доступ лише в тебе</b><small>Додай Google-пошту дружини — вона увійде в HomeLOG і побачить те саме наживо.</small></span></div>')+
-          '<form class="f sync-add" id="memForm" novalidate><label>Google-пошта<input name="email" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name@gmail.com" aria-describedby="m-err"><span class="err" id="m-err" hidden></span></label><button type="submit" class="btn">Відкрити доступ</button></form></section>'}
-      else if(c.home)html+='<p class="sync-note">Ти в спільному домі: бачиш і змінюєш ті самі дані, що й власник.</p>'}
+        html+='<h4 class="sync-h">Доступ родини</h4>'+(ms.length?'<div class="acc-list">'+ms.map(m=>'<div class="acc-mem"><span class="acc-av acc-ini sm">'+esc(m.email[0].toUpperCase())+'</span><span class="acc-who"><b>'+esc(m.email)+'</b><span>Бачить і змінює все</span></span><button type="button" class="lnk danger-t" data-unmem="'+esc(m.email)+'">Прибрати</button></div>').join("")+'</div>':'<p class="acc-p">Додай Google-пошту дружини — вона увійде в HomeLOG і побачить те саме наживо.</p>')+
+          '<form class="f sync-add" id="memForm" novalidate><label>Google-пошта<input name="email" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name@gmail.com" aria-describedby="m-err"><span class="err" id="m-err" hidden></span></label><button type="submit" class="btn">Відкрити доступ</button></form>'}
+      else if(c.home)html+='<p class="acc-p">Ти в спільному домі: бачиш і змінюєш ті самі дані, що й власник.</p>';
+      html+='<p class="acc-p">Дані зберігаються в хмарі й оновлюються на всіх пристроях, де ти увійшов цим акаунтом. Фото лічильників також синхронізуються.</p><button type="button" class="btn del" id="syncOut">Вийти з акаунта</button>'}
     box.innerHTML=html;
     const q=x=>box.querySelector(x);
     if(q("#syncIn"))q("#syncIn").onclick=()=>C.signIn().catch(e=>toast("Не вдалося увійти: "+(e.message||e)));
