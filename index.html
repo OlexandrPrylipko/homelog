@@ -46,7 +46,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* вікна (як у CarLOG) */
 .modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--surface);color:var(--ink);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:20px 20px 0 0;
-  padding:18px max(18px,env(safe-area-inset-right,0px)) calc(30px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));animation:up .22s ease-out}
+  padding:18px max(18px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
 @media (min-width:700px){.modal{align-items:center}.sheet{border-radius:20px;padding-bottom:22px}}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-4px 0 14px}
@@ -125,14 +125,26 @@ main{max-width:620px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-rig
 .f input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .f [aria-invalid=true]{border-color:var(--err)}
 .f .err{font-size:13px;color:var(--err)}
-.f .btn{min-height:48px;font-size:16px;margin-top:4px}
+.f .btn{min-height:48px;font-size:16px;margin-top:6px}
 :root{--err:light-dark(#B3261E,#FF8A80)}
 .homes{display:grid;gap:10px}
 .homes h2{margin:0 0 4px;font-size:20px;line-height:1.25;letter-spacing:-.01em}
-.home-c{font:inherit;color:var(--ink);display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;text-align:left;cursor:pointer}
-.home-c:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.home-c{display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.home-m{font:inherit;color:var(--ink);display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:72px;padding:14px 4px 14px 16px;background:none;border:0;border-radius:16px;text-align:left;cursor:pointer}
+.home-e{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:8px;padding:0;background:none;border:0;border-radius:12px;cursor:pointer}
+.home-m:focus-visible,.home-e:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover){.home-e:hover{background:var(--bg)}}
+.home-c .home-e svg{width:22px;height:22px;stroke:var(--muted)}
+.btn.del{background:transparent;color:var(--err);border:1px solid var(--line)}
+.btn.danger{background:#B3261E;color:#fff}
+.f .btn.del{margin-top:-4px}
+.del-t{margin:0;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.del-t b{display:block}
+.del-t small{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+.del-a .btn{flex:1;min-height:48px;font-size:16px}
 .home-c.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
 .home-c svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.home-m svg:first-child{width:40px;height:40px;stroke-width:1.2}   /* на висоту двох рядків */
 .home-c span{flex:1;min-width:0;overflow-wrap:anywhere}
 .home-c b{display:block;font-size:16px;font-weight:600}
 .home-c small{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
@@ -165,6 +177,146 @@ main{max-width:620px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-rig
 .tabbar .tab-add svg{transition:transform .2s ease}
 .tabbar .tab-add.ping svg{transform:rotate(90deg)}
 .tabbar .tab-add svg{width:32px;height:32px;stroke-width:2.6}
+/* послуги: картки й форма */
+.svcs{display:grid;gap:10px}
+#tarProf{margin-top:28px}
+.mo-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 4px}.mo-h h2{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.01em}.mo-h span{font-size:14px;color:var(--muted)}
+.mo{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 12px;min-height:76px}
+.mo-i{flex:none;padding:0;background:none;border:0;cursor:pointer;border-radius:12px}
+.mo-i .svc-i{width:44px;height:44px}
+.mo-i svg{width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mo-t{flex:1;min-width:0;display:grid;gap:5px;justify-items:start}.mo-t b{font-size:16px;font-weight:600}
+.mo-st{font:inherit;font-size:13px;font-weight:600;line-height:1;padding:6px 10px;border-radius:999px;border:0;white-space:nowrap}
+.mo-st.warn{color:light-dark(#A15C07,#F5B85C);background:light-dark(#FDF1DE,#2A1E0B)}
+.mo-st.due{color:light-dark(#B3261E,#FF8A80);background:light-dark(#FCE8E7,#2B1110)}
+.mo-a:has(.mo-need){max-width:none}
+.mo-need{cursor:pointer;padding:9px 12px;font-size:13.5px}.mo-need:active{transform:scale(.96)}
+.test-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:620px;margin:0 auto 14px;padding:8px 8px 8px 14px;border-radius:12px;font-size:14px;font-weight:600;color:light-dark(#A15C07,#F5B85C);background:light-dark(#FDF1DE,#2A1E0B)}
+.test-bar button{font:inherit;font-size:13px;color:inherit;padding:6px 10px;border:1px solid currentColor;border-radius:9px;background:none;cursor:pointer}
+.mo-pay.on{background:light-dark(#18794E,#1F8A5B);border-color:transparent}.mo-pay.on svg{stroke:#fff}
+.mo-n{font-size:13.5px;line-height:1.4;color:var(--muted);text-wrap:balance}
+/* картка «Потрібні показники»: іконка по центру обох рядків; фраза під назвою */
+.mo:has(.mo-full){display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;row-gap:3px;align-items:center}
+.mo:has(.mo-full)>.mo-i{grid-row:1;grid-column:1;align-self:start}
+.mo:has(.mo-full)>.mo-t{grid-row:1;grid-column:2;align-self:start}
+.mo:has(.mo-full)>.mo-a{grid-row:1;grid-column:3;align-self:start;max-width:none}
+.mo-full{grid-row:2;grid-column:2/4;align-self:start;margin-top:-26px;text-wrap:wrap}
+/* картки з поясненням: іконка зверху, назва на рівні іконки, текст під назвою */
+.mo.mo-top{align-items:flex-start}
+.mo-top .mo-t b{display:block;line-height:1.2;margin-top:-2px}
+.mo-top .mo-t{gap:4px}
+.mo-top>.mo-a{align-self:flex-start}
+/* плашка «Потрібні показники» — праворуч, в одному рядку з назвою */
+.mo:has(.mo-need)>.mo-a{grid-row:1;grid-column:3;align-self:start;justify-items:end;margin-top:-4px}
+.mo-need svg{display:none}
+.mo-sum{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;font-variant-numeric:tabular-nums;text-decoration:underline dotted;text-underline-offset:4px;text-decoration-color:var(--muted)}
+.hist-h,.sv-h{margin-top:18px!important}.sv-h:first-child{margin-top:0!important}
+.hist{padding:2px 16px;display:grid}
+div.hist-r{cursor:default}
+.hist-r{font:inherit;color:var(--ink);display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;background:none;border:0;text-align:left;cursor:pointer}
+.hist-r+.hist-r{border-top:1px solid var(--line)}
+.hist-r>svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hist-n{flex:1;min-width:0}.hist-n b{display:block;font-size:16px;font-weight:600}.hist-n small{display:block;margin-top:2px;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hist-v{flex:none;display:grid;justify-items:end;gap:2px}.hist-v b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.hist-v small{font-size:13px;color:var(--muted);white-space:nowrap}
+.mo-payall{min-height:52px;font-size:16px;border-radius:14px}
+.mo.mo-fx{grid-template-columns:auto minmax(0,1fr) auto auto}
+.mo-fx>.mo-a{grid-row:1/3;grid-column:3;align-self:start;justify-items:end;gap:6px;margin-top:-2px}
+.mo-fx>.mo-pay{grid-row:1/3;grid-column:4;align-self:center}
+.mo-fx>.mo-full{grid-column:2}
+.mo-fx:not(:has(.mo-pay))>.mo-a{grid-column:3/5}
+.mo-fx .mo-st{padding:5px 10px;font-size:13px;line-height:1.1}
+/* картка «Потрібні показники» натискається вся — відкриває введення */
+.mo-tap{cursor:pointer;transition:border-color .15s,transform .1s}.mo-tap:hover{border-color:var(--accent)}.mo-tap:active{transform:scale(.99)}
+.mo-tap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mo:has(.mo-full) .mo-need{padding:5px 10px;font-size:13px;line-height:1.1}
+.mo-st.ok{color:light-dark(#18794E,#5FD3A0);background:light-dark(#E3F4EA,#0C2419);cursor:pointer}
+.mo-a{flex:none;display:grid;justify-items:end;gap:3px;text-align:right;max-width:40%}
+.mo-a b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mo-a small{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mo-go{flex:none;font:inherit;font-size:14px;font-weight:600;color:var(--accent);min-height:40px;padding:0 14px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:0;border-radius:12px;cursor:pointer}
+.mo-pay{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.mo-pay svg{width:20px;height:20px;fill:none;stroke:light-dark(#18794E,#5FD3A0);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mo-go:active,.mo-pay:active{transform:scale(.95)}
+.mc{padding:16px;display:grid;gap:14px}
+.mc-h{display:flex;align-items:center;gap:12px}
+.mc-h .svc-i svg{width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mc-t{flex:1;min-width:0}.mc-t b{display:block;font-size:17px;font-weight:600}.mc-t small{display:block;margin-top:2px;font-size:13.5px;color:var(--muted)}
+.mc-go{flex:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink);min-height:40px;padding:0 16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.mc-go:hover{border-color:var(--accent)}.mc-go:active{transform:scale(.97)}
+.mc-v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mc-v>div{display:grid;gap:4px;justify-items:center;text-align:center;padding:12px 4px;background:var(--bg);border-radius:14px;min-width:0}
+.mc-v small{font-size:13px;color:var(--muted)}
+.mc-v b{max-width:100%;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-u b{color:var(--accent)}
+.mc-v b i{font-style:normal;font-size:12.5px;font-weight:600}
+.tar-card{padding:4px 16px;display:grid}
+.tar-row{font:inherit;color:var(--ink);display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 0;background:none;border:0;text-align:left;cursor:pointer}
+.tar-row+.tar-row{border-top:1px solid var(--line)}
+.tar-row>svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tar-n{flex:1;min-width:0;font-size:16px}
+.tar-n small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.tar-row b{flex:none;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (min-width:1000px){#tarProf .tar-card{grid-column:1/-1;max-width:620px}}
+.tar-hint{margin:-4px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
+.svcs h2{margin:0 0 4px;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.svcs>.btn{min-height:48px;margin-top:4px}
+.svc-m{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:72px;padding:14px 4px 14px 16px}
+.svc-i{flex:none!important;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--accent) 13%,transparent)}
+.f .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.f fieldset{margin:0;padding:0;border:0;min-width:0}
+.f legend{padding:0;margin-bottom:6px;font-size:14px;font-weight:500;color:var(--muted)}
+.f .tile,.f .seg label{position:relative;display:grid;place-items:center;align-content:center;gap:5px;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.2;text-align:center;cursor:pointer}
+.f .tile{min-height:70px}
+.f .tile svg{width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.f .seg{display:flex;gap:8px}
+.f .seg label{flex:1;min-height:46px;font-size:14px}
+.f .tile input,.f .seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+.f .tile:has(:checked),.f .seg label:has(:checked){border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);font-weight:600}
+.f .tile:has(:focus-visible),.f .seg label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+@media (min-width:700px) and (max-width:999px){.svcs{max-width:620px;margin-inline:auto}}
+@media (min-width:1000px){.svcs{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}.svcs h2{grid-column:1/-1;margin:0;font-size:24px}.svcs>.btn{grid-column:1/-1;justify-self:start;min-width:240px}.svcs>.mo-h,.svcs>section.hist{grid-column:1/-1}.svcs>.mo-h h2{font-size:24px}
+  /* «Дім»: усе однакової ширини — картки, кнопка, історія, тестова смужка */
+  #svcHome,#svcMeters{grid-template-columns:1fr}#svcHome>.btn,#svcMeters>.btn{justify-self:stretch}.test-bar{max-width:none}}
+.f .tile{font-family:inherit;font-weight:500}
+.f .tile.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);font-weight:600}
+.f .tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* зони лічильника: рядок на зону, дві колонки полів */
+.zt{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;font-size:14px;font-weight:500}
+.zt.one{grid-template-columns:auto minmax(0,1fr)}
+.zt .zh{align-self:end;font-size:13px;line-height:1.25;color:var(--muted)}
+.f .zt input{padding:0 10px}
+.zt+.err{display:block;margin-top:6px}
+/* показники */
+button.svc-m{font:inherit;color:var(--ink);background:none;border:0;border-radius:16px;text-align:left;cursor:pointer}
+button.svc-m:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.picks{display:grid;gap:10px}
+.picks .home-c{background:var(--bg)}
+.picks .svc-m{padding-right:16px}
+.cat small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--muted)}
+.calc{margin:0;padding:4px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+.calc div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;color:var(--muted)}
+.calc div+div{border-top:1px solid var(--line)}
+.calc b{color:var(--ink);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.calc .tot{color:var(--ink);font-weight:600}
+.calc .tot b{font-size:18px;font-weight:700}
+.sheet-b+h3{flex:1;min-width:0}
+.cat{display:flex;align-items:center;gap:12px}
+.cat svg{width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cat b{flex:1;min-width:0;font-size:17px}
+.cat button{font:inherit;font-size:15px;font-weight:600;color:var(--accent);background:none;border:0;border-radius:10px;min-height:44px;padding:0 6px;cursor:pointer}
+.cat button:focus-visible{outline:2px solid var(--accent)}
+#svcMore{display:flex;flex-direction:column}
+#svcMore>[type=submit]{margin-top:0}
+#svcMore>.sv-gap{flex:1 0 0;margin-top:-8px}   /* розпірка: кнопки нижче полів і притиснуті донизу вікна */
+/* свайп між вкладками */
+body{touch-action:pan-y pinch-zoom}
+main{overflow-x:clip}
+/* власний фон екрана: інакше під час руху multiply не бачить фону сторінки й навколо картинки з’являється білий прямокутник */
+[data-view]{background:var(--bg);isolation:isolate}
+.in-r{animation:inR .22s ease-out}
+.in-l{animation:inL .22s ease-out}
+@keyframes inR{from{transform:translateX(45%);opacity:0}}
+@keyframes inL{from{transform:translateX(-45%);opacity:0}}
 .brand,.tab-lbl{display:none}
 /* планшет: ширша колонка й більший текст */
 @media (min-width:700px) and (max-width:999px){
@@ -227,7 +379,6 @@ window.applyTheme(window.THEME());
 </div></header>
 <main>
   <section id="view-home" data-view="home">
-    <div class="homes" id="homes" hidden></div>
     <div class="empty">
       <img class="empty-img wi-l" src="img/empty-light.jpg" alt="" width="900" height="742">
       <img class="empty-img wi-d" src="img/empty-dark.jpg" alt="" width="900" height="742">
@@ -235,14 +386,24 @@ window.applyTheme(window.THEME());
       <p>Додайте перше житло, щоб почати вести облік комунальних послуг та контролювати витрати.</p>
       <button type="button" class="btn" id="addHome">+ Додати житло</button>
     </div>
+    <div class="svcs" id="svcHome" hidden></div>
+    <!-- житло є, послуг ще немає -->
+    <div class="empty" id="noSvc" hidden>
+      <img class="empty-img wi-l" src="img/services-light.jpg" alt="" width="900" height="742">
+      <img class="empty-img wi-d" src="img/services-dark.jpg" alt="" width="900" height="742">
+      <h2>Оселя готова, додамо послуги?</h2>
+      <p>Додайте світло, газ, воду чи інтернет, щоб бачити всі платежі за місяць в одному місці.</p>
+      <button type="button" class="btn" id="addSvc">+ Додати послугу</button>
+    </div>
   </section>
   <section id="view-meters" data-view="meters" hidden>
+    <div class="svcs" id="svcMeters" hidden></div>
     <div class="empty">
       <img class="empty-img wi-l" src="img/meters-light.jpg" alt="" width="900" height="742">
       <img class="empty-img wi-d" src="img/meters-dark.jpg" alt="" width="900" height="742">
       <h2>Час познайомитися з лічильниками</h2>
       <p>Додай свої лічильники, щоб записувати показники та контролювати споживання ресурсів.</p>
-      <button type="button" class="btn" id="addMeter" data-has-addr="+ Додати лічильник">+ Додати житло</button>
+      <button type="button" class="btn" id="addMeter" data-has-addr="+ Додати послугу">+ Додати житло</button>
     </div>
   </section>
   <section id="view-analytics" data-view="analytics" hidden>
@@ -250,11 +411,13 @@ window.applyTheme(window.THEME());
       <img class="empty-img wi-l" src="img/analytics-light.jpg" alt="" width="900" height="742">
       <img class="empty-img wi-d" src="img/analytics-dark.jpg" alt="" width="900" height="742">
       <h2>Час поглянути на цифри</h2>
-      <p>Дізнавайся, скільки коштує утримання дому та як змінюються витрати з місяця в місяць.</p>
-      <button type="button" class="btn" id="goExpenses" data-has-addr="Перейти до витрат">+ Додати житло</button>
+      <p id="anP">Дізнавайся, скільки коштує утримання дому та як змінюються витрати з місяця в місяць.</p>
+      <button type="button" class="btn" id="goExpenses" data-has-addr="+ Додати послугу">+ Додати житло</button>
     </div>
   </section>
   <section id="view-profile" data-view="profile" hidden>
+    <div class="homes" hidden></div>
+    <div class="svcs" id="tarProf" hidden></div>
     <div class="empty">
       <img class="empty-img wi-l" src="img/profile-light.jpg" alt="" width="900" height="742">
       <img class="empty-img wi-d" src="img/profile-dark.jpg" alt="" width="900" height="742">
@@ -268,7 +431,7 @@ window.applyTheme(window.THEME());
 <nav class="tabbar" aria-label="Розділи">
   <div class="brand" aria-hidden="true"><img src="icons/icon-192.png?v=2" alt=""><span><b>HomeLOG</b><small id="brandVer"></small></span></div>
   <button type="button" data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg><span>Дім</span></button>
-  <button type="button" data-go="meters"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Лічильники</span></button>
+  <button type="button" data-go="meters"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Послуги</span></button>
   <button type="button" class="tab-add" aria-label="Додати"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="tab-lbl">Додати житло</span></button>
   <button type="button" data-go="analytics"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="13" width="4" height="7" rx="1.6"/><rect x="10" y="9" width="4" height="11" rx="1.6"/><rect x="16" y="4.5" width="4" height="15.5" rx="1.6"/></svg><span>Аналітика</span></button>
   <button type="button" data-go="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Профіль</span></button>
@@ -276,7 +439,7 @@ window.applyTheme(window.THEME());
 <script>
 {
   const VIEWS=["home","meters","analytics","profile"];
-  const TITLES={home:"Дім",meters:"Лічильники",analytics:"Аналітика",profile:"Профіль"};
+  const TITLES={home:"Дім",meters:"Послуги",analytics:"Аналітика",profile:"Профіль"};
   /* Адреса в хедері замість назви екрана. Житло: {country, city, street, apt}. У хедері лише «місто, вулиця» (вулиця разом із номером будинку).
      Форма «+ Додати адресу» викликатиме HOMELOG.setAddress(житло); null — прибрати. */
   const ADDR_KEY="homelog.activeAddr";
@@ -318,8 +481,9 @@ window.applyTheme(window.THEME());
     {code:"light",name:"Світла",ico:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'},
     {code:"dark",name:"Чорна",ico:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'}];
   /* Версія — як у CarLOG: 0.x.y, історія змін тут і в README.md */
-  const APP_VER="0.2.0";
+  const APP_VER="0.3.0";
   const CHANGELOG=[
+    {v:"0.3.0",d:"23 грудня 2026",items:["Послуги: світло, газ, вода, опалення, інтернет, сміття, ЖКГ, мобільний, інше. Розрахунок за лічильником (одно-, дво-, тризонний), фіксована або щомісяця різна сума.","Мобільний та інтернет — завжди фіксована сума; ЖКГ — завжди різна сума з вибором, за який місяць рахунок (зазвичай попередній).","Газ: доставка рахується за кожен спожитий м³ і після внесення показників показується окремою позицією.","«Дім» → «Майбутні платежі»: нова послуга чекає 1-го числа наступного місяця; з 1-го — «Потрібні показники» / «Потрібна сума» або «До сплати» із сумою. Під назвою — попередній → поточний показник і формула розрахунку.","Кнопка «Оплатити <сума>» позначає оплаченим усе за місяць; оплачене йде в «Історію оплат» на «Домі» (там же можна скасувати оплату).","Вкладка «Лічильники» тепер «Послуги»: картки лічильників (попередній, поточний, спожито, «Подати»), «Інші послуги» та «Історія подач» — лише показники, без сум.","Внесені показники можна видалити; список місяця сам оновлюється, коли повертаєшся в застосунок або настає новий місяць.","«Профіль» → «Діючі тарифи»: тарифи послуг з лічильником і доставка газу, їх можна змінити.","«Аналітика»: підказка, що цифри з’являться після першої оплати.","Налаштування → «Тест: 1-ше число» — перевірити, як виглядатиме 1-ше число наступного місяця.","Дрібні правки верстки: кнопки у вікнах, однакова ширина блоків на широкому екрані."]},
     {v:"0.2.0",d:"22 грудня 2026",items:[
       "Додавання житла: країна, місто або село, вулиця й номер будинку, квартира (необов’язково). Адреси поки зберігаються лише на цьому пристрої.",
       "«Дім»: список «Моє житло». Нова адреса одразу активна й показується в хедері; щоб перемкнутися, натисніть на іншу картку.",
@@ -344,8 +508,11 @@ window.applyTheme(window.THEME());
   }
   const themeName=()=>({system:"Як у системі",light:"Світла",dark:"Чорна"})[window.THEME()];
   function settingsSheet(){
-    sheet("Налаштування",'<section class="card set-card"><button type="button" class="set-row" id="setTheme"><span>Тема</span><b>'+themeName()+'</b>'+CHEV+'</button><button type="button" class="set-row" id="setAbout"><span>Про додаток</span><b></b>'+CHEV+'</button></section>',
-      el=>{el.querySelector("#setTheme").onclick=()=>themeSheet();el.querySelector("#setAbout").onclick=()=>aboutSheet()});
+    sheet("Налаштування",'<section class="card set-card"><button type="button" class="set-row" id="setTheme"><span>Тема</span><b>'+themeName()+'</b>'+CHEV+'</button><button type="button" class="set-row" id="setAbout"><span>Про додаток</span><b></b>'+CHEV+'</button></section>'+
+      '<section class="card set-card" style="margin-top:14px"><button type="button" class="set-row" id="setTest"><span>Тест: 1-ше число</span><b>'+(localStorage.getItem("homelog.testDate")?"Увімкнено":"Вимкнено")+'</b>'+CHEV+'</button></section>',
+      el=>{el.querySelector("#setTheme").onclick=()=>themeSheet();el.querySelector("#setAbout").onclick=()=>aboutSheet();
+        /* тестовий режим: застосунок думає, що вже 1-ше число наступного місяця */
+        el.querySelector("#setTest").onclick=()=>{try{if(localStorage.getItem("homelog.testDate"))localStorage.removeItem("homelog.testDate");else{const d=new Date();localStorage.setItem("homelog.testDate",new Date(d.getFullYear(),d.getMonth()+1,1,9).toISOString())}}catch(e){}location.reload()}});
   }
 
   /* ---------- Про додаток — як у CarLOG ---------- */
@@ -418,49 +585,457 @@ window.applyTheme(window.THEME());
   let homes=readLS(HOMES_KEY,[]),activeId=readLS(ACTIVE_KEY,null);
   if(!Array.isArray(homes))homes=[];
   function saveHomes(){try{localStorage.setItem(HOMES_KEY,JSON.stringify(homes));localStorage.setItem(ACTIVE_KEY,JSON.stringify(activeId));return true}catch(e){return false}}
-  const HOME_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>';
+  const HOME_IC='<svg viewBox="3 3 18 18" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>';
   const OK_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const EDIT_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19 4 20z"/><path d="M14.5 6l3.5 3.5"/></svg>';
   function renderHomes(){
     const act=homes.find(h=>h.id===activeId)||homes[0]||null;activeId=act?act.id:null;
     window.HOMELOG.setAddress(act);
     add.setAttribute("aria-label",homes.length&&!DESK.matches?"Додати":"Додати житло");
-    const box=document.getElementById("homes");
-    box.hidden=!homes.length;document.querySelector("#view-home .empty").hidden=!!homes.length;
-    box.innerHTML='<h2>Моє житло</h2>'+homes.map(h=>{const on=homes.length>1&&h.id===activeId;
-      return '<button type="button" class="home-c'+(on?' on':'')+'" data-home="'+esc(h.id)+'" aria-pressed="'+(h.id===activeId)+'">'+HOME_IC+'<span><b>'+esc(h.street+(h.apt?', кв. '+h.apt:''))+'</b><small>'+esc(h.city+', '+h.country)+'</small></span>'+(on?OK_IC:'')+'</button>'}).join("")+
-      '<button type="button" class="btn ghost" id="homesAdd">+ Додати житло</button>';
+    /* список житла — у «Профілі»; «Дім» із житлом показує «Додати послугу» */
+    document.querySelector("#view-home .empty").hidden=!!homes.length;renderSvcs();
+    const html='<h2>Моє житло</h2>'+homes.map(h=>{const on=homes.length>1&&h.id===activeId;
+      return '<div class="home-c'+(on?' on':'')+'"><button type="button" class="home-m" data-home="'+esc(h.id)+'" aria-pressed="'+(h.id===activeId)+'">'+HOME_IC+'<span><b>'+esc(h.country+', '+h.city)+'</b><small>'+esc(h.street+(h.apt?', кв. '+h.apt:''))+'</small></span>'+(on?OK_IC:'')+'</button><button type="button" class="home-e" data-edit="'+esc(h.id)+'" aria-label="Редагувати: '+esc(h.city+', '+h.street)+'">'+EDIT_IC+'</button></div>'}).join("")+
+      '<button type="button" class="btn ghost" data-add>+ Додати житло</button>';
+    document.querySelectorAll(".homes").forEach(box=>{box.hidden=!homes.length;box.parentElement.querySelector(".empty").hidden=!!homes.length;box.innerHTML=html});
   }
-  document.getElementById("homes").addEventListener("click",e=>{
-    if(e.target.closest("#homesAdd"))return homeSheet();
-    const b=e.target.closest("[data-home]");if(b){activeId=b.dataset.home;saveHomes();renderHomes()}});
-  function homeSheet(){
+  document.querySelectorAll(".homes").forEach(bx=>bx.addEventListener("click",e=>{
+    if(e.target.closest("[data-add]"))return homeSheet();
+    const ed=e.target.closest("[data-edit]");if(ed)return homeSheet(homes.find(h=>h.id===ed.dataset.edit));
+    const b=e.target.closest("[data-home]");if(b){activeId=b.dataset.home;saveHomes();renderHomes()}}));
+  /* видалення — лише після підтвердження */
+  function delHomeSheet(h){
+    sheet("Видалити житло?",'<p class="del-t"><b>'+esc(h.country+', '+h.city)+'</b>'+esc(h.street+(h.apt?', кв. '+h.apt:''))+'<small>'+(svcs.some(s=>s.homeId===h.id)?'Послуги цього житла теж видаляться. ':'')+'Скасувати видалення не можна.</small></p><div class="actions del-a"><button type="button" class="btn ghost" data-x="cancel">Залишити</button><button type="button" class="btn danger" id="delYes">Видалити</button></div>',el=>{
+      el.querySelector("#delYes").onclick=()=>{homes=homes.filter(x=>x.id!==h.id);svcs=svcs.filter(s=>s.homeId!==h.id);dropReads();saveSvcs();if(activeId===h.id)activeId=homes[0]?.id??null;
+        const ok=saveHomes();renderHomes();close();toast(ok?"Житло видалено":"Браузер не дає зберегти зміни")}});
+  }
+  /* без аргументу — додати, з житлом — редагувати */
+  function homeSheet(cur){
     const fld=(n,l,ph,max,err)=>'<label>'+l+'<input name="'+n+'" type="text" maxlength="'+max+'" placeholder="'+ph+'" autocomplete="off"'+(err?' aria-describedby="e-'+n+'"':'')+'>'+(err?'<span class="err" id="e-'+n+'" hidden>'+err+'</span>':'')+'</label>';
-    sheet("Додати житло",'<form class="f" id="homeForm" novalidate>'+
+    sheet(cur?"Редагувати житло":"Додати житло",'<form class="f" id="homeForm" novalidate>'+
       fld("country","Країна","Введіть країну",60,"Введіть країну")+
       fld("city","Місто або село","Введіть назву населеного пункту",60,"Введіть назву населеного пункту")+
       fld("street","Вулиця й номер будинку","Введіть вулицю й номер будинку",100,"Введіть вулицю й номер будинку")+
       fld("apt","Квартира (необов’язково)","Введіть номер квартири",12,"")+
-      '<button type="submit" class="btn">Зберегти</button></form>',el=>{
+      '<button type="submit" class="btn">Зберегти</button>'+(cur?'<button type="button" class="btn del" id="homeDel">Видалити житло</button>':'')+'</form>',el=>{
       const f=el.querySelector("#homeForm"),req=["country","city","street"];
+      if(cur){["country","city","street","apt"].forEach(n=>f.elements[n].value=cur[n]||"");el.querySelector("#homeDel").onclick=()=>delHomeSheet(cur)}
       const val=n=>f.elements[n].value.trim().replace(/\s+/g," ");
       const mark=n=>{const bad=!val(n);f.elements[n].setAttribute("aria-invalid",bad);f.querySelector("#e-"+n).hidden=!bad;return bad};
       f.addEventListener("input",e=>{if(e.target.getAttribute("aria-invalid")==="true")mark(e.target.name)});
       f.addEventListener("submit",e=>{e.preventDefault();
         const bad=req.filter(mark);if(bad.length){f.elements[bad[0]].focus();return}
+        if(cur){Object.assign(cur,{country:val("country"),city:val("city"),street:val("street"),apt:val("apt")});
+          const ok=saveHomes();renderHomes();close();toast(ok?"Зміни збережено":"Браузер не дає зберегти зміни");return}
         const h={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),country:val("country"),city:val("city"),street:val("street"),apt:val("apt")};
         homes.push(h);activeId=h.id;const ok=saveHomes();renderHomes();close();
-        try{history.replaceState(null,"","#home")}catch(e){}show("home");scrollTo(0,0);
+        /* після додавання з будь-якої вкладки — «Профіль» зі списком житла */
+        try{history.replaceState(null,"","#profile")}catch(e){}show("profile");scrollTo(0,0);
         toast(ok?"Житло додано":"Додано, але браузер не дає зберегти дані")});
     });
   }
+  /* ---------- Послуги: {id, homeId, type, name, mode: meter|fixed, tariff, delivery, amount}; поки зберігаються на пристрої ---------- */
+  const SVC_KEY="homelog.services";
+  let svcs=readLS(SVC_KEY,[]);if(!Array.isArray(svcs))svcs=[];
+  function saveSvcs(){try{localStorage.setItem(SVC_KEY,JSON.stringify(svcs));return true}catch(e){return false}}
+  /* Показники: {id, svcId, month:"2026-12", date, prev, cur, tariff, delivery, sum}; один запис на послугу за місяць.
+     Тариф і доставка записуються разом із показником, щоб новий тариф не міняв старі суми */
+  const READ_KEY="homelog.readings";
+  /* оплати: {"<послуга>|<місяць>": дата} — окремо від показників */
+  const PAID_KEY="homelog.paid";let paidMap=(()=>{try{return JSON.parse(localStorage.getItem(PAID_KEY))||{}}catch(e){return{}}})();
+  const isPaid=(s,ym)=>!!paidMap[s.id+"|"+ym];
+  /* «Різна сума»: суми по місяцях {"<послуга>|<місяць>": сума} */
+  const AMT_KEY="homelog.amounts";let amtMap=(()=>{try{return JSON.parse(localStorage.getItem(AMT_KEY))||{}}catch(e){return{}}})();
+  /* значення: число (старі записи) або {sum, for} — for: за який місяць рахунок (зазвичай попередній) */
+  const amtVal=k=>{const v=amtMap[k];return v==null?null:typeof v==="object"?v.sum:v};
+  const amtFor=k=>{const v=amtMap[k];return v&&typeof v==="object"?v.for:null};
+  const prevYm=ym=>{const y=+ym.slice(0,4),m=+ym.slice(5);return m===1?(y-1)+"-12":y+"-"+String(m-1).padStart(2,"0")};
+  function setAmt(s,ym,v,forYm){v==null?delete amtMap[s.id+"|"+ym]:amtMap[s.id+"|"+ym]={sum:v,for:forYm||prevYm(ym)};try{localStorage.setItem(AMT_KEY,JSON.stringify(amtMap));return true}catch(e){return false}}
+  /* місяць, коли послугу додали: з id (у ньому час створення). До сплати вона з 1-го числа наступного місяця */
+  const addedYm=s=>{const t=parseInt(String(s.id).slice(0,8),36);if(!(t>1.6e12&&t<2.2e12))return null;const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+  const MON_GEN=["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+  function setPaid(s,ym,on){if(!s)return;on?paidMap[s.id+"|"+ym]=new Date().toISOString():delete paidMap[s.id+"|"+ym];try{localStorage.setItem(PAID_KEY,JSON.stringify(paidMap))}catch(e){}}
+  let reads=readLS(READ_KEY,[]);if(!Array.isArray(reads))reads=[];
+  function saveReads(){try{localStorage.setItem(READ_KEY,JSON.stringify(reads));return true}catch(e){return false}}
+  const dropReads=()=>{reads=reads.filter(r=>svcs.some(s=>s.id===r.svcId));saveReads()};
+  const readsOf=s=>reads.filter(r=>r.svcId===s.id).sort((a,b)=>a.month<b.month?-1:1);
+  const TEST_DATE=(()=>{try{return localStorage.getItem("homelog.testDate")}catch(e){return null}})();
+  const nowYm=()=>{const d=TEST_DATE?new Date(TEST_DATE):new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+  const MON=["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"];
+  const monName=ym=>MON[+ym.slice(5)-1]+" "+ym.slice(0,4);
+  const money=(n,c)=>Number(n).toLocaleString("uk-UA",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+c;
+  const diff=(a,b)=>Math.round((b-a)*1e6)/1e6;
+  const unitOf=s=>(SVC[s.type]||SVC.other).unit||"од.";
+  const metersOf=()=>svcs.filter(s=>s.homeId===activeId&&s.mode==="meter");
+  /* Зони (лише світло). Послуга: zones 1|2|3, tariff — один на всі зони, zk — зонні коефіцієнти, zs — показники останньої оплати. Запис: z — [{prev,cur,tariff}] */
+  const ZN={2:["День","Ніч"],3:["День (пік)","Напівпік","Ніч"]};
+  const zonesOf=s=>s.type==="light"&&s.zones>1?s.zones:1;
+  /* вартість = спожите в зоні × тариф × коефіцієнт зони (побутові споживачі, Україна) */
+  const ZK={2:[1,.5],3:[1.5,1,.4]};
+  const coefOf=s=>zonesOf(s)>1?s.zk||ZK[s.zones]:[1];
+  const tariffsOf=s=>coefOf(s).map(k=>Math.round(s.tariff*k*1e6)/1e6);
+  const startsOf=s=>zonesOf(s)>1?s.zs||[]:[s.start];
+  const partsOf=r=>r.z||[{prev:r.prev,cur:r.cur,tariff:r.tariff}];
+  const useOf=r=>Math.round(partsOf(r).reduce((a,p)=>a+p.cur-p.prev,0)*1e6)/1e6;
+  const startTxt=s=>{const a=startsOf(s);return a.length&&a.every(x=>x!=null)?a.map(fmt).join(" / ")+" "+unitOf(s):""};
+  const zoneTxt=s=>["",""," · двозонний"," · тризонний"][zonesOf(s)];
+  /* синя «+»: один лічильник — одразу форма, кілька — вибір, жодного — додати послугу */
+  function readStart(){const m=metersOf();if(!m.length)svcSheet();else if(m.length===1)readSheet(m[0]);else meterPick()}
+  function meterPick(){
+    sheet("Куди ввести показники?",'<div class="picks">'+metersOf().map(s=>{const l=readsOf(s).pop();
+      return '<div class="home-c"><button type="button" class="svc-m" data-m="'+esc(s.id)+'"><span class="svc-i">'+svcIc(s.type)+'</span><span><b>'+esc(svcName(s))+'</b><small>'+(l?monName(l.month)+": "+partsOf(l).map(p=>fmt(p.cur)).join(" / ")+" "+unitOf(s):startTxt(s)?"Остання оплата: "+startTxt(s):"Показників ще немає")+'</small></span></button></div>'}).join("")+'</div>',el=>{
+      el.querySelector(".picks").onclick=e=>{const b=e.target.closest("[data-m]");if(b){readSheet(svcs.find(s=>s.id===b.dataset.m),true);still()}}});
+  }
+  function readSheet(s,many){
+    const h=homes.find(x=>x.id===s.homeId),c=curOf(h),u=unitOf(s),ym=nowYm(),all=readsOf(s);
+    const Z=zonesOf(s),K=coefOf(s),T=tariffsOf(s),S0=startsOf(s),ZI=[...Array(Z).keys()],same=r=>r&&partsOf(r).length===Z?partsOf(r):null;
+    const old=all.find(r=>r.month===ym),last=all.filter(r=>r.month<ym).pop();   /* за цей місяць уже є — виправляємо його */
+    const fld=(n,l,ph)=>'<label>'+l+', '+u+'<input name="'+n+'" type="text" inputmode="decimal" maxlength="14" placeholder="'+ph+'" autocomplete="off" aria-describedby="r-'+n+'"><span class="err" id="r-'+n+'" hidden></span></label>';
+    sheet("Ввести показники",'<form class="f" id="readForm" novalidate><div class="cat"><span class="svc-i">'+svcIc(s.type)+'</span><b>'+esc(svcName(s))+'<small>'+monName(ym)+'</small></b></div>'+
+      (Z===1?fld("p0","Попередні показники","Введіть попередні показники")+fld("c0","Поточні показники","Введіть поточні показники"):
+        '<div><div class="zt"><span></span><span class="zh">Попередні, '+u+'</span><span class="zh">Поточні, '+u+'</span>'+ZI.map(i=>'<span>'+ZN[Z][i]+'</span>'+[["p","попередні"],["c","поточні"]].map(([k,l])=>'<input name="'+k+i+'" type="text" inputmode="decimal" maxlength="14" placeholder="Введіть" autocomplete="off" aria-label="'+ZN[Z][i]+', '+l+' показники" aria-describedby="r-z">').join("")).join("")+'</div><span class="err" id="r-z" hidden></span></div>')+
+      '<div class="calc" aria-live="polite"><div>Спожито<b id="cUse"></b></div>'+ZI.map(i=>'<div><span id="cL'+i+'">За тарифом '+fmt(T[i])+' '+c+'</span><b id="cT'+i+'"></b></div>').join("")+(s.delivery?'<div><span id="cDL">Доставка: '+fmt(s.delivery)+' '+c+' за 1 '+u+'</span><b id="cD"></b></div>':'')+'<div class="tot">До сплати<b id="cSum"></b></div></div>'+
+      '<button type="submit" class="btn">Зберегти</button>'+(old?'<button type="button" class="btn del" id="readDel">Видалити показники</button>':'')+'</form>',el=>{
+      const f=el.querySelector("#readForm"),F=n=>f.elements[n],q=x=>f.querySelector(x),show2=v=>String(v).replace(".",",");
+      const oldP=same(old),lastP=same(last);
+      ZI.forEach(i=>{const p=oldP?oldP[i].prev:lastP?lastP[i].cur:S0[i];if(p!=null)F("p"+i).value=show2(p);if(oldP)F("c"+i).value=show2(oldP[i].cur)});
+      const part=i=>{const a=num(F("p"+i).value),b=num(F("c"+i).value);return b>=a?{prev:a,cur:b,tariff:T[i],tar:Math.round(diff(a,b)*T[i]*100)/100}:null};
+      const calc=()=>{const ps=ZI.map(part);if(ps.includes(null))return null;return{ps,use:useOf({z:ps}),sum:Math.round((ps.reduce((a,p)=>a+diff(p.prev,p.cur)*p.tariff,0)+useOf({z:ps})*(s.delivery||0))*100+1e-6)/100}};   /* доставка — за кожен спожитий кубометр */
+      const draw=()=>{const r=calc();q("#cUse").textContent=r?fmt(r.use)+" "+u:"—";ZI.forEach(i=>{const p=part(i);q("#cT"+i).textContent=p?money(p.tar,c):"—";if(Z>1)q("#cL"+i).textContent=ZN[Z][i]+": "+(p?fmt(diff(p.prev,p.cur))+" × ":"")+fmt(s.tariff)+" × "+fmt(K[i])});q("#cSum").textContent=r?money(r.sum,c):"—";
+        if(s.delivery){q("#cD").textContent=r?money(Math.round(r.use*s.delivery*100)/100,c):"—";q("#cDL").textContent="Доставка: "+(r?fmt(r.use)+" × ":"")+fmt(s.delivery)+" "+c+(r?"":" за 1 "+u)}};
+      let tried=false;
+      /* повертає перше поле з помилкою; для зон помилка одна під таблицею */
+      const validate=()=>{let first=null,text="";
+        ZI.forEach(i=>["p","c"].forEach(k=>{const el=F(k+i),raw=el.value.trim(),v=num(raw);
+          const m=!raw?"Введіть "+(k==="p"?"попередні":"поточні")+" показники":isNaN(v)?"Введіть число, наприклад 1250":k==="c"&&v<num(F("p"+i).value)?"Поточні показники менші за попередні":"";
+          m?el.setAttribute("aria-invalid","true"):el.removeAttribute("aria-invalid");
+          if(Z===1){const x=q("#r-"+k+i);x.textContent=m;x.hidden=!m}
+          if(m&&!first){first=el;text=(ZN[Z]||[])[i]+": "+m[0].toLowerCase()+m.slice(1)}}));
+        if(Z>1){q("#r-z").textContent=text;q("#r-z").hidden=!text}return first};
+      f.addEventListener("input",()=>{draw();if(tried)validate()});
+      f.addEventListener("submit",e=>{e.preventDefault();tried=true;const bad=validate();if(bad){bad.focus();return}
+        const r=calc(),d={svcId:s.id,month:ym,date:new Date().toISOString(),prev:Z===1?r.ps[0].prev:null,cur:Z===1?r.ps[0].cur:null,z:Z===1?null:r.ps,tariff:T[0],delivery:s.delivery||0,sum:r.sum};
+        if(old)Object.assign(old,d);else reads.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),...d});
+        const ok=saveReads();renderSvcs();close();try{history.replaceState(null,"","#meters")}catch(e){}show("meters");scrollTo(0,0);
+        toast(ok?"Показники збережено":"Браузер не дає зберегти дані")});
+      draw();if(many)back(meterPick);
+      if(old)q("#readDel").onclick=()=>delReadSheet(s,old);
+    });
+  }
+  /* unit — одиниця лічильника; без unit послуга буває лише з фіксованою сумою; meter — лічильник за замовчуванням; only — лише за лічильником */
+  const SVC={
+    light:{n:"Світло",unit:"кВт·год",meter:1,only:1,i:'<path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3z"/>'},
+    gas:{n:"Газ",unit:"м³",meter:1,only:1,i:'<path d="M12 3c.6 3.2 5.5 5.6 5.5 10.6A5.6 5.6 0 0 1 12 19.5a5.6 5.6 0 0 1-5.5-5.9c0-2.2 1.2-3.7 2.3-4.8.3 1.3.9 2 1.7 2.4C10.2 8 10.6 5 12 3z"/>'},
+    water:{n:"Вода",unit:"м³",meter:1,only:1,i:'<path d="M12 3.5s6 6.4 6 10.7a6 6 0 0 1-12 0C6 9.900 12 3.500 12 3.500z"/>'},
+    heat:{n:"Опалення",unit:"Гкал",i:'<path d="M6 6v12M10 6v12M14 6v12M18 6v12"/><path d="M4 8.500h16M4 15.500h16"/>'},
+    net:{n:"Інтернет",i:'<path d="M3.500 9.500a12 12 0 0 1 17 0M6.500 12.800a7.800 7.800 0 0 1 11 0M9.400 16a3.700 3.700 0 0 1 5.200 0"/><path d="M12 19.200h.01"/>'},
+    trash:{n:"Сміття",i:'<path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l1 13h9l1-13M10.500 11v5.500M13.500 11v5.500"/>'},
+    house:{n:"ЖКГ",i:'<path d="M5 21V4h9v17M14 10h5v11M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/>'},
+    mob:{n:"Мобільний",i:'<rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 17.800h2"/>'},
+    other:{n:"Інше",unit:"од.",i:'<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/>'}};
+  const svcIc=t=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(SVC[t]||SVC.other).i+'</svg>';
+  /* валюта житла: за країною; для інших країн — вибір у формі (home.cur) */
+  const autoCur=h=>/^\s*(укр|ukr)/i.test(h.country)?"₴":/^\s*(к[іи]пр|cypr)/i.test(h.country)?"€":null;
+  const curOf=h=>autoCur(h)||h.cur||"€";
+  const num=v=>{const s=String(v).replace(/\s/g,"").replace(",",".");return /^\d+(\.\d+)?$/.test(s)?+s:NaN};
+  const fmt=n=>Number(n).toLocaleString("uk-UA",{maximumFractionDigits:5});
+  /* мобільний: «Оператор · Абонент», нижче «Мобільний · сума» */
+  const mobTitle=s=>s.type==="mob"?[s.operator,s.person||s.name].filter(Boolean).join(" · "):"";
+  const svcName=s=>mobTitle(s)||s.name||(SVC[s.type]||SVC.other).n;
+  const svcInfo=(s,c)=>s.mode==="var"?((mobTitle(s)||s.type==="net"&&s.name?SVC[s.type].n+" · ":"")+"щомісяця різна сума"):s.mode==="meter"?fmt(s.tariff)+" "+c+" / "+((SVC[s.type]||SVC.other).unit||"од.")+zoneTxt(s)+(s.delivery?" · доставка "+fmt(s.delivery)+" "+c+" / "+((SVC[s.type]||SVC.other).unit||"од."):""):(mobTitle(s)||s.type==="net"&&s.name?SVC[s.type].n+" · ":"")+fmt(s.amount)+" "+c+" на місяць";
+  function renderSvcs(){
+    const h=homes.find(x=>x.id===activeId),all=h?svcs.filter(s=>s.homeId===h.id):[],met=all.filter(s=>s.mode==="meter");
+    /* на «Лічильниках» картка показує останні показники, натискання — ввести нові */
+    const lastInfo=s=>{const r=readsOf(s).pop(),c=curOf(h);const go=p=>fmt(p.prev)+' → '+fmt(p.cur),ps=r?partsOf(r):[];return r?'<small>'+monName(r.month)+(ps.length>1?'</small>'+ps.map((p,i)=>'<small>'+ZN[ps.length][i]+': '+go(p)+'</small>').join(""):': '+go(ps[0])+'</small>')+'<small>'+fmt(useOf(r))+' '+unitOf(s)+' · '+money(r.sum,c)+'</small>':(startTxt(s)?'<small>Остання оплата: '+startTxt(s)+'</small>':'')+'<small>Натисніть, щоб ввести показники</small>'};
+    const body=(s,m)=>(m?'<button type="button" class="svc-m" data-read="'+esc(s.id)+'">':'<div class="svc-m">')+'<span class="svc-i">'+svcIc(s.type)+'</span><span><b>'+esc(svcName(s))+'</b>'+(m?lastInfo(s):'<small>'+esc(svcInfo(s,curOf(h)))+'</small>')+'</span>'+(m?'</button>':'</div>');
+    const list=(t,a,m)=>'<h2>'+t+'</h2>'+a.map(s=>'<div class="home-c">'+body(s,m)+'<button type="button" class="home-e" data-svc="'+esc(s.id)+'" aria-label="Редагувати: '+esc(svcName(s))+'">'+EDIT_IC+'</button></div>').join("")+'<button type="button" class="btn ghost" data-addsvc>+ Додати послугу</button>';
+    const put=(id,t,a,m)=>{const b=document.getElementById(id);b.hidden=!a.length;b.innerHTML=a.length?list(t,a,m):""};
+    /* «Дім»: послуги за поточний місяць — з першого числа кожна послуга чекає показників або оплати */
+    const hb=document.getElementById("svcHome");hb.hidden=!all.length;
+    if(all.length){const ym=nowYm(),c=curOf(h),n=all.length,m10=n%10,m100=n%100;
+      const word=m10===1&&m100!==11?"послуга":m10>=2&&m10<=4&&(m100<12||m100>14)?"послуги":"послуг";
+      const sumTxt=v=>Number(v).toLocaleString("uk-UA",{maximumFractionDigits:2})+" "+c;
+      const dues=[];   /* неоплачені суми цього місяця — для кнопки «Оплатити» */
+      hb.innerHTML='<div class="mo-h"><h2>Майбутні платежі</h2><span>'+n+' '+word+'</span></div>'+all.map(s=>{
+        const meter=s.mode==="meter",fresh=(addedYm(s)||"0")>=ym;
+        /* картка «Рахунок сформується 1 <наступного місяця>» — для нових послуг і для вже оплачених цього місяця */
+        const nextCard=()=>{const nx=+ym.slice(5)%12;return '<div class="card mo mo-top"><button type="button" class="mo-i" data-svc="'+esc(s.id)+'" aria-label="Редагувати: '+esc(svcName(s))+'"><span class="svc-i">'+svcIc(s.type)+'</span></button><div class="mo-t"><b>'+esc((SVC[s.type]||SVC.other).n)+'</b></div>'+'<small class="mo-n mo-full">'+((mobTitle(s)||s.name)?esc(mobTitle(s)||s.name)+'<br>':'')+'Рахунок сформується 1 '+MON_GEN[nx]+(meter?' після внесення показників':s.mode==="var"?' після внесення суми':'')+'</small></div>'}
+        if(fresh)return nextCard();
+        const vr=s.mode==="var",va=vr?amtVal(s.id+"|"+ym):null,r=meter?readsOf(s).find(x=>x.month===ym):null,need=(meter&&!r)||(vr&&va==null),amt=meter?(r?r.sum:null):vr?va:s.amount,paid=!need&&isPaid(s,ym);
+        /* формула з тарифами, збереженими разом із показниками */
+        const fx=r?(()=>{const ps=partsOf(r),u=unitOf(s),d=r.delivery||0,cc=" "+c;
+          if(ps.length>1)return ps.map((p,i)=>ZN[ps.length][i]+": "+fmt(diff(p.prev,p.cur))+" × "+fmt(p.tariff)).join(" + ")+(d?" + "+fmt(useOf(r))+" × "+fmt(d):"")+cc;
+          const q=fmt(useOf(r))+" "+u+" × ";return d?q+"("+fmt(ps[0].tariff)+" + "+fmt(d)+")"+cc:q+fmt(ps[0].tariff)+cc})():"";
+        /* попередній → поточний — їх вводять у банкінгу при оплаті */
+        const rdTxt=r?partsOf(r).map((p,i,a)=>(a.length>1?ZN[a.length][i]+' ':'')+String(p.prev)+' → '+String(p.cur)).join(' · ')+'<br>':'';
+        const st=fx?'<small class="mo-n">'+fx+'</small>':need?'':paid?'<button type="button" class="mo-st ok" data-unpay="'+esc(s.id)+'" aria-label="Оплачено — натисніть, щоб скасувати">Оплачено</button>':'<span class="mo-st due">До сплати</span>';
+        const sub=mobTitle(s)||s.name||"";
+        const act=need?'':paid?(fx?'<button type="button" class="mo-pay on" data-unpay="'+esc(s.id)+'" aria-label="Оплачено — натисніть, щоб скасувати">'+OK_IC+'</button>':''):'<button type="button" class="mo-pay" data-pay="'+esc(s.id)+'" aria-label="Позначити оплаченим: '+esc(svcName(s))+'">'+OK_IC+'</button>';
+        /* показники внесено: праворуч у рядку з назвою — «До сплати» (або «Оплачено»), під нею сума; формула — під назвою */
+        /* картка з внесеними показниками: праворуч «До сплати»/«Оплачено» і сума; газ із доставкою — двома картками */
+        const fxCard=(pid,title,formula,sum,pd,ed)=>pd?'':(dues.push({pid,sum}),'')+'<div class="card mo mo-top mo-fx"><button type="button" class="mo-i" data-svc="'+esc(s.id)+'" aria-label="Редагувати: '+esc(svcName(s))+'"><span class="svc-i">'+svcIc(s.type)+'</span></button><div class="mo-t"><b>'+esc(title)+'</b></div>'+
+          '<div class="mo-a">'+(pd?'<button type="button" class="mo-st ok" data-unpay="'+esc(pid)+'" aria-label="Оплачено — натисніть, щоб скасувати">Оплачено</button>':'<span class="mo-st due">До сплати</span>')+(ed?'<button type="button" class="mo-sum" data-amt="'+esc(s.id)+'" aria-label="Змінити суму">'+sumTxt(sum)+'</button>':'<b>'+sumTxt(sum)+'</b>')+'</div>'+'<small class="mo-n mo-full">'+formula+'</small></div>';
+        if(fx&&s.type==="gas"&&r.delivery){const use=useOf(r),ds=Math.round(use*r.delivery*100)/100,gs=Math.round((r.sum-ds)*100)/100,dId=s.id+"~d",n0=(SVC.gas.n);
+          if(paid&&paidMap[dId+"|"+ym])return nextCard();
+          return fxCard(s.id,n0,rdTxt+fmt(use)+" "+unitOf(s)+" × "+fmt(partsOf(r)[0].tariff)+" "+c,gs,paid)+fxCard(dId,n0+" доставка",rdTxt+fmt(use)+" "+unitOf(s)+" × "+fmt(r.delivery)+" "+c,ds,!!paidMap[dId+"|"+ym])}
+        if(paid)return nextCard();   /* оплачене — в «Історію подач», а тут знову чекаємо 1-го числа */
+        if(fx)return fxCard(s.id,(SVC[s.type]||SVC.other).n,rdTxt+fx,amt,paid);
+        /* фіксована плата — так само: «До сплати» праворуч у рядку з назвою, сума під нею, провайдер під назвою; без галочок */
+        if(!need&&amt!=null)return fxCard(s.id,(SVC[s.type]||SVC.other).n,vr?(sub?esc(sub)+'<br>':'')+'Рахунок за '+monName(amtFor(s.id+"|"+ym)||ym).toLowerCase():esc(sub),amt,false,vr);
+        return '<div class="card mo'+(need?' mo-top mo-tap" '+(vr?'data-amt':'data-read')+'="'+esc(s.id)+'" role="button" tabindex="0" aria-label="'+(vr?'Внести суму':'Внести показники')+': '+esc(svcName(s))+'':'')+'"><button type="button" class="mo-i" data-svc="'+esc(s.id)+'" aria-label="Редагувати: '+esc(svcName(s))+'"><span class="svc-i">'+svcIc(s.type)+'</span></button><div class="mo-t"><b>'+esc((SVC[s.type]||SVC.other).n)+'</b>'+st+'</div><div class="mo-a">'+(need?'<button type="button" class="mo-st warn mo-need" '+(vr?'data-amt':'data-read')+'="'+esc(s.id)+'" aria-label="'+(vr?'Внести суму':'Внести показники')+': '+esc(svcName(s))+'">'+(vr?'Потрібна сума':'Потрібні показники')+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>':amt!=null?'<b>'+sumTxt(amt)+'</b>':'')+(sub&&!need?'<small>'+esc(sub)+'</small>':'')+'</div>'+act+(need?'<small class="mo-n mo-full">'+(sub?esc(sub)+'<br>':'')+'Рахунок сформується після внесення '+(vr?'суми':'показників')+'</small>':'')+'</div>'}).join("");
+      /* лічильник у заголовку — скільки карток-позицій (газ і доставка — дві) */
+      {const k=hb.querySelectorAll(".mo").length,k10=k%10,k100=k%100;hb.querySelector(".mo-h span").textContent=k?k+" "+(k10===1&&k100!==11?"послуга":k10>=2&&k10<=4&&(k100<12||k100>14)?"послуги":"послуг"):"";}
+      const due=Math.round(dues.reduce((a,d)=>a+d.sum,0)*100)/100;
+      /* є що оплатити — внизу «Оплатити»; усе оплачено або сум ще немає — «Додати послугу» */
+      hb.insertAdjacentHTML("beforeend",dues.length?'<button type="button" class="btn mo-payall" data-payall="'+esc(dues.map(d=>d.pid).join(","))+'">Оплатити '+sumTxt(due)+'</button>':'<button type="button" class="btn ghost" data-addsvc>+ Додати послугу</button>');
+      hb.insertAdjacentHTML("beforeend",histHtml(h,all))}
+    else hb.innerHTML="";
+    /* «Лічильники»: картка з датою останніх показників, кнопкою «Подати» і трьома плитками — попередній, поточний, спожито */
+    /* вкладка «Послуги»: «Послуги з лічильниками», «Інші послуги» (фіксована плата), «Історія подач» */
+    const mb=document.getElementById("svcMeters"),fix=all.filter(s=>s.mode!=="meter");mb.hidden=!all.length;
+    const fixHtml=fix.length?'<h2 class="sv-h">Інші послуги</h2><section class="card hist">'+fix.map(s=>'<button type="button" class="hist-r" data-svc="'+esc(s.id)+'" aria-label="Редагувати: '+esc(svcName(s))+'">'+svcIc(s.type)+'<span class="hist-n"><b>'+esc((SVC[s.type]||SVC.other).n)+'</b>'+((mobTitle(s)||s.name)?'<small>'+esc(mobTitle(s)||s.name)+'</small>':'')+'</span><span class="hist-v">'+(s.mode==="var"?'<b>Різна</b><small>щомісяця</small>':'<b>'+Number(s.amount).toLocaleString("uk-UA",{maximumFractionDigits:2})+' '+curOf(h)+'</b><small>на місяць</small>')+'</span></button>').join("")+'</section>':'';
+    mb.innerHTML=!all.length?"":(met.length?'<h2>Послуги з лічильниками</h2>':'')+met.map(s=>{const r=readsOf(s).pop(),u=unitOf(s),ps=r?partsOf(r):null,j=a=>a.map(fmt).join(" / ");
+      const upd=r?(r.date?"Оновлено "+new Date(r.date).toLocaleDateString("uk-UA",{day:"2-digit",month:"2-digit",year:"numeric"}):monName(r.month)):"Показників ще немає";
+      const prev=ps?j(ps.map(p=>p.prev)):(startTxt(s)?j(startsOf(s)):"—"),now=ps?j(ps.map(p=>p.cur)):"—",use=r?"+"+fmt(useOf(r))+' <i>'+u+'</i>':"—";
+      return '<section class="card mc"><div class="mc-h"><span class="svc-i">'+svcIc(s.type)+'</span><span class="mc-t"><b>'+esc(svcName(s))+'</b><small>'+upd+(zonesOf(s)>1?' · '+ZN[zonesOf(s)].join(" / "):'')+'</small></span><button type="button" class="mc-go" data-read="'+esc(s.id)+'">Подати</button></div>'+
+        '<div class="mc-v"><div><small>Попередній</small><b>'+prev+'</b></div><div><small>Поточний</small><b>'+now+'</b></div><div class="mc-u"><small>Спожито</small><b>'+use+'</b></div></div></section>'}).join("")+fixHtml+'<button type="button" class="btn ghost" data-addsvc>+ Додати послугу</button>'+readHist(all);
+    document.getElementById("noSvc").hidden=!h||!!all.length;
+    if(h&&!DESK.matches)add.setAttribute("aria-label",met.length?"Ввести показники":"Додати послугу");
+    document.querySelector("#view-meters .empty").hidden=!!all.length;
+    /* «Аналітика»: послуги вже є — підказка, що цифри з’являться після першої оплати; кнопку ховаємо */
+    {const ap=document.getElementById("anP"),ab=document.getElementById("goExpenses");ap.dataset.t??=ap.textContent;
+      ap.textContent=all.length?"Статистика, графіки та порівняння витрат з’являться після першої оплати послуг.":ap.dataset.t;ab.hidden=!!all.length}
+    /* «Профіль» → «Діючі тарифи»: лише послуги з лічильником активного житла; немає таких — блоку немає */
+    const tp=document.getElementById("tarProf");tp.hidden=!met.length;
+    const c=h?curOf(h):"",extra=s=>zonesOf(s)>1?(zonesOf(s)===2?"двозонний":"тризонний"):"";
+    tp.innerHTML=met.length?'<h2>Діючі тарифи</h2><section class="card tar-card">'+met.map(s=>'<button type="button" class="tar-row" data-tar="'+esc(s.id)+'" aria-label="Змінити тариф: '+esc(svcName(s))+'">'+svcIc(s.type)+'<span class="tar-n">'+esc(svcName(s))+(extra(s)?'<small>'+esc(extra(s))+'</small>':'')+'</span><b>'+fmt(s.tariff)+' '+c+' / '+unitOf(s)+'</b></button>'+
+      /* доставка газу — окремим рядком */
+      (s.type==="gas"&&s.delivery?'<button type="button" class="tar-row" data-tar="'+esc(s.id)+'" aria-label="Змінити доставку: '+esc(svcName(s))+'">'+svcIc(s.type)+'<span class="tar-n">'+esc(svcName(s))+' доставка</span><b>'+fmt(s.delivery)+' '+c+' / '+unitOf(s)+'</b></button>':'')).join("")+'</section>':"";
+  }
+  if(TEST_DATE){const d=new Date(TEST_DATE),b=document.createElement("div");b.className="test-bar";
+    b.innerHTML='<span>Тест: '+d.getDate()+' '+MON_GEN[d.getMonth()]+' '+d.getFullYear()+'</span><button type="button">Вимкнути</button>';
+    b.querySelector("button").onclick=()=>{try{localStorage.removeItem("homelog.testDate")}catch(e){}location.reload()};document.querySelector("main").prepend(b)}
+  /* «Історія подач»: оплачені показники (газ — коли оплачені і газ, і доставка) та оплати фіксованих послуг, нові зверху */
+  const dmy=iso=>new Date(iso).toLocaleDateString("uk-UA",{day:"2-digit",month:"2-digit",year:"numeric"});
+  function histHtml(h,all){const c=curOf(h),rows=[];
+    all.forEach(s=>{if(s.mode==="meter")readsOf(s).forEach(r=>{if(!isPaid(s,r.month)||(s.type==="gas"&&r.delivery&&!paidMap[s.id+"~d|"+r.month]))return;
+        rows.push({t:r.date||r.month,s,key:r.month,sum:r.sum,sub:(r.date?dmy(r.date):monName(r.month))+" · "+partsOf(r).map(p=>p.prev+" → "+p.cur).join(" / "),use:"+"+fmt(useOf(r))+" "+unitOf(s)})});
+      else Object.keys(paidMap).forEach(k=>{const [id,m]=k.split("|");if(id===s.id)rows.push({t:paidMap[k],s,key:m,sum:s.mode==="var"?(amtVal(k)??0):s.amount,sub:dmy(paidMap[k])+" · за "+monName((s.mode==="var"&&amtFor(k))||m).toLowerCase(),use:""})})});
+    if(!rows.length)return "";rows.sort((a,b)=>a.t<b.t?1:-1);
+    return '<h2 class="hist-h">Історія оплат</h2><section class="card hist">'+rows.map(x=>'<button type="button" class="hist-r" data-hist="'+esc(x.s.id)+'|'+esc(x.key)+'">'+svcIc(x.s.type)+'<span class="hist-n"><b>'+esc(svcName(x.s))+'</b><small>'+esc(x.sub)+'</small></span><span class="hist-v"><b>'+Number(x.sum).toLocaleString("uk-UA",{maximumFractionDigits:2})+' '+c+'</b>'+(x.use?'<small>'+x.use+'</small>':'')+'</span></button>').join("")+'</section>'}
+  /* «Послуги» → «Історія подач»: усі внесені показники, без сум — дата, попередній → поточний, спожито */
+  function readHist(all){const rows=[];
+    all.filter(s=>s.mode==="meter").forEach(s=>readsOf(s).forEach(r=>rows.push({t:r.date||r.month,s,r})));
+    if(!rows.length)return "";rows.sort((a,b)=>a.t<b.t?1:-1);
+    return '<h2 class="hist-h">Історія подач</h2><section class="card hist">'+rows.map(({s,r})=>'<div class="hist-r">'+svcIc(s.type)+'<span class="hist-n"><b>'+esc(svcName(s))+'</b><small>'+(r.date?dmy(r.date):monName(r.month))+' · '+partsOf(r).map((p,i,a)=>(a.length>1?ZN[a.length][i]+' ':'')+p.prev+' → '+p.cur).join(' · ')+'</small></span><span class="hist-v"><b>+'+fmt(useOf(r))+'</b><small>'+unitOf(s)+'</small></span></div>').join("")+'</section>'}
+  /* натиснув на рядок історії — можна скасувати оплату, і позиція повернеться в «До сплати» */
+  document.getElementById("svcHome").addEventListener("click",e=>{const b=e.target.closest("[data-hist]");if(!b)return;const [id,m]=b.dataset.hist.split("|"),s=svcs.find(x=>x.id===id);if(!s)return;
+    sheet("Скасувати оплату?",'<p class="del-t"><b>'+esc(svcName(s))+' · '+monName(m)+'</b><small>Позиція повернеться в «До сплати» на «Домі».</small></p><div class="actions del-a"><button type="button" class="btn ghost" data-x="cancel">Залишити</button><button type="button" class="btn danger" id="unYes">Скасувати оплату</button></div>',el=>{
+      el.querySelector("#unYes").onclick=()=>{setPaid(s,m,false);setPaid({id:s.id+"~d"},m,false);renderSvcs();close();toast("Оплату скасовано")}})});
+  /* повернення в застосунок або новий день — перерахувати «Послуги за місяць» (настало 1-ше — нові статуси) */
+  {let seenYm=nowYm();const refresh=()=>{if(document.hidden)return;if(M.hidden)renderSvcs();seenYm=nowYm()};
+    document.addEventListener("visibilitychange",refresh);addEventListener("focus",refresh);
+    setInterval(()=>{if(!document.hidden&&nowYm()!==seenYm)refresh()},60000)}
+  document.getElementById("tarProf").addEventListener("click",e=>{const b=e.target.closest("[data-tar]");if(b)tarSheet(svcs.find(s=>s.id===b.dataset.tar))});
+  /* зміна тарифу: нові показники рахуються за новим тарифом, уже внесені місяці не перераховуються */
+  function tarSheet(s){if(!s)return;
+    const h=homes.find(x=>x.id===s.homeId),c=curOf(h),u=unitOf(s),gas=s.type==="gas",Z=zonesOf(s);
+    const fl=(n,l,ph,v)=>'<label>'+l+'<input name="'+n+'" type="text" inputmode="decimal" maxlength="12" placeholder="'+ph+'" autocomplete="off" value="'+(v==null?"":esc(String(v).replace(".",",")))+'" aria-describedby="t-'+n+'"><span class="err" id="t-'+n+'" hidden></span></label>';
+    sheet("Тариф: "+svcName(s),'<form class="f" id="tarForm" novalidate>'+
+      fl("tariff","Тариф, "+c+" за 1 "+u,"Введіть тариф",s.tariff)+
+      (Z>1?'<p class="tar-hint">'+(Z===2?"Двозонний":"Тризонний")+' лічильник: тарифи зон рахуються від цього тарифу за коефіцієнтами — '+coefOf(s).map((k,i)=>ZN[Z][i]+" ×"+fmt(k)).join(", ")+'.</p>':'')+
+      (gas?fl("delivery","Доставка, "+c+" за 1 "+u,"Введіть тариф доставки",s.delivery):'')+
+      '<p class="tar-hint">Новий тариф діятиме для наступних показників. Уже внесені місяці не зміняться.</p>'+
+      '<button type="submit" class="btn">Зберегти</button></form>',el=>{
+      const f=el.querySelector("#tarForm"),F=n=>f.elements[n];
+      const bad=(n,m)=>{const e=f.querySelector("#t-"+n);e.textContent=m;e.hidden=!m;m?F(n).setAttribute("aria-invalid","true"):F(n).removeAttribute("aria-invalid");return !!m};
+      f.addEventListener("input",e=>{if(e.target.name)bad(e.target.name,"")});
+      f.addEventListener("submit",e=>{e.preventDefault();
+        const t=num(F("tariff").value);let first=null;
+        if(bad("tariff",!F("tariff").value.trim()?"Введіть тариф":!(t>0)?"Введіть число більше нуля":""))first=F("tariff");
+        let d=null;if(gas){const raw=F("delivery").value.trim();d=raw?num(raw):null;if(bad("delivery",raw&&isNaN(d)?"Введіть число, наприклад 1,788":"")&&!first)first=F("delivery")}
+        if(first){first.focus();return}
+        s.tariff=t;if(gas)s.delivery=d;
+        const ok=saveSvcs();renderSvcs();close();toast(ok?"Тариф оновлено":"Браузер не дає зберегти зміни")});
+    });
+  }
+  document.querySelectorAll(".svcs").forEach(b=>b.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".mo-tap")){e.preventDefault();e.target.click()}}));
+  document.querySelectorAll(".svcs").forEach(b=>b.addEventListener("click",e=>{
+    if(e.target.closest("[data-addsvc]"))return svcSheet();
+    const am=e.target.closest("[data-amt]");if(am){const s=svcs.find(x=>x.id===am.dataset.amt);if(s)amtSheet(s);return}
+    const pa=e.target.closest("[data-payall]");if(pa){pa.dataset.payall.split(",").forEach(id=>setPaid(svcs.find(x=>x.id===id)||{id},nowYm(),true));if(navigator.vibrate)navigator.vibrate([20,40,20]);renderSvcs();toast("Усе за місяць оплачено");return}
+    const py=e.target.closest("[data-pay],[data-unpay]");if(py){const pid=py.dataset.pay||py.dataset.unpay,s=svcs.find(x=>x.id===pid)||{id:pid},on=!!py.dataset.pay;   /* "<id>~d" — доставка газу окремо */setPaid(s,nowYm(),on);if(on&&navigator.vibrate)navigator.vibrate(15);renderSvcs();toast(on?"Оплату позначено":"Повернуто в «До сплати»");return}
+    const rd=e.target.closest("[data-read]");if(rd)return readSheet(svcs.find(s=>s.id===rd.dataset.read));
+    const x=e.target.closest("[data-svc]");if(x)svcSheet(svcs.find(s=>s.id===x.dataset.svc))}));
+  /* видалити внесені показники за місяць — після підтвердження */
+  function delReadSheet(s,r){
+    const c=curOf(homes.find(x=>x.id===s.homeId)),ps=partsOf(r);
+    sheet("Видалити показники?",'<p class="del-t"><b>'+esc(svcName(s))+' · '+monName(r.month)+'</b>'+ps.map(p=>fmt(p.prev)+' → '+fmt(p.cur)).join(" / ")+' '+unitOf(s)+' · '+money(r.sum,c)+'<small>Послуга знову чекатиме показників за цей місяць. Скасувати видалення не можна.</small></p><div class="actions del-a"><button type="button" class="btn ghost" data-x="cancel">Залишити</button><button type="button" class="btn danger" id="delYes">Видалити</button></div>',el=>{
+      el.querySelector("#delYes").onclick=()=>{reads=reads.filter(x=>x!==r);setPaid(s,r.month,false);setPaid({id:s.id+"~d"},r.month,false);const ok=saveReads();renderSvcs();close();toast(ok?"Показники видалено":"Браузер не дає зберегти зміни")}});
+  }
+  /* «Різна сума»: ввести суму за поточний місяць */
+  function amtSheet(s){const h=homes.find(x=>x.id===s.homeId),c=curOf(h),ym=nowYm(),k=s.id+"|"+ym,old=amtVal(k),oldFor=amtFor(k)||prevYm(ym),pm=prevYm(ym);
+    sheet("Сума за місяць",'<form class="f" id="amtForm" novalidate><div class="cat"><span class="svc-i">'+svcIc(s.type)+'</span><b>'+esc(svcName(s))+'</b></div>'+
+      '<fieldset><legend>За який місяць рахунок</legend><div class="seg">'+[pm,ym].map(m=>'<label><input type="radio" name="for" value="'+m+'"'+(m===oldFor?' checked':'')+'>'+monName(m)+'</label>').join("")+'</div></fieldset>'+
+      '<label>Сума, '+c+'<input name="amt" type="text" inputmode="decimal" maxlength="12" placeholder="Введіть суму з рахунку" autocomplete="off" aria-describedby="a-err"'+(old!=null?' value="'+String(old).replace(".",",")+'"':'')+'><span class="err" id="a-err" hidden></span></label>'+
+      '<button type="submit" class="btn">Зберегти</button>'+(old!=null?'<button type="button" class="btn del" id="amtDel">Видалити суму</button>':'')+'</form>',el=>{
+      const f=el.querySelector("#amtForm"),i=f.elements.amt,er=f.querySelector("#a-err");
+      i.addEventListener("input",()=>{er.hidden=true;i.removeAttribute("aria-invalid")});
+      f.addEventListener("submit",e=>{e.preventDefault();const raw=i.value.trim(),v=num(raw),m=!raw?"Введіть суму":!(v>0)?"Введіть число більше нуля, наприклад 1468,54":"";
+        if(m){er.textContent=m;er.hidden=false;i.setAttribute("aria-invalid","true");i.focus();return}
+        const ok=setAmt(s,ym,v,f.elements.for.value);renderSvcs();close();toast(ok?"Суму збережено":"Браузер не дає зберегти дані")});
+      if(old!=null)f.querySelector("#amtDel").onclick=()=>{setAmt(s,ym,null);setPaid(s,ym,false);renderSvcs();close();toast("Суму видалено")}});
+  }
+  function delSvcSheet(s){
+    const h=homes.find(x=>x.id===s.homeId);
+    sheet("Видалити послугу?",'<p class="del-t"><b>'+esc(svcName(s))+'</b>'+esc(svcInfo(s,curOf(h)))+'<small>'+(readsOf(s).length?'Усі її показники теж видаляться. ':'')+'Скасувати видалення не можна.</small></p><div class="actions del-a"><button type="button" class="btn ghost" data-x="cancel">Залишити</button><button type="button" class="btn danger" id="delYes">Видалити</button></div>',el=>{
+      el.querySelector("#delYes").onclick=()=>{svcs=svcs.filter(x=>x.id!==s.id);dropReads();const ok=saveSvcs();renderSvcs();close();toast(ok?"Послугу видалено":"Браузер не дає зберегти зміни")}});
+  }
+  /* крок 1 — категорія; крок 2 — окрема форма (svcSheet) */
+  const still=()=>{M.querySelector(".sheet").style.animation="none"};
+  /* стрілка «Назад» ліворуч від заголовка вікна */
+  const back=fn=>{const b=document.createElement("button");b.type="button";b.className="sheet-x sheet-b";b.setAttribute("aria-label","Назад");b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500" stroke-linejoin="round"/></svg>';b.onclick=()=>{fn();still()};M.querySelector(".sheet-head").prepend(b)};
+  function pickSheet(cur,draft){
+    const now=draft?.type||cur?.type;
+    sheet("Оберіть послугу",'<div class="f"><div class="tiles">'+Object.keys(SVC).map(k=>'<button type="button" class="tile'+(k===now?' on':'')+'" data-type="'+k+'">'+svcIc(k)+'<span>'+SVC[k].n+'</span></button>').join("")+'</div></div>',el=>{
+      el.querySelector(".tiles").onclick=e=>{const b=e.target.closest("[data-type]");if(b){svcSheet(cur,b.dataset.type,draft);still()}}});
+    if(cur)back(()=>svcSheet(cur,now,draft));
+  }
+  function svcSheet(cur,type,draft){
+    const h=homes.find(x=>x.id===(cur?cur.homeId:activeId));if(!h)return homeSheet();
+    type=type||cur?.type;if(!type)return pickSheet();
+    /* та сама категорія — все введене лишається; інша — лише назва */
+    /* світло, газ, вода: показники, за якими була остання оплата; коли вже є місячні записи — не потрібні */
+    const lastR=cur?readsOf(cur).pop():null,needStart=z=>!!SVC[type].only&&!(lastR&&partsOf(lastR).length===z);
+    const src=draft?.type===type?draft:!draft&&cur?.type===type?cur:{name:(draft||cur||{}).name};
+    const fld=(n,l,ph,max,dec)=>'<label id="w-'+n+'"><span data-l>'+l+'</span><input name="'+n+'" type="text" maxlength="'+max+'" placeholder="'+ph+'" autocomplete="off"'+(dec?' inputmode="decimal"':'')+' aria-describedby="e-'+n+'"><span class="err" id="e-'+n+'" hidden></span></label>';
+    const seg=(n,a)=>'<div class="seg">'+a.map(([v,t])=>'<label><input type="radio" name="'+n+'" value="'+v+'">'+t+'</label>').join("")+'</div>';
+    sheet(cur?"Редагувати послугу":"Додати послугу",'<form class="f" id="svcForm" novalidate>'+
+      '<input type="hidden" name="type" value="'+type+'"><div class="cat"><span class="svc-i">'+svcIc(type)+'</span><b>'+SVC[type].n+'</b>'+'</div>'+
+      '<div class="f" id="svcMore" hidden>'+
+      fld("name","Назва","Введіть назву послуги",40)+
+      fld("operator","Мобільний оператор","Введіть мобільного оператора",40)+
+      fld("person","Абонент","Введіть ім’я, кому поповнюєте",40)+
+      '<fieldset id="w-mode"><legend>Як рахується</legend>'+seg("mode",[["meter","За лічильником"],["fixed","Фіксована сума"],["var","Різна сума"]])+'</fieldset>'+
+      '<fieldset id="w-cur"><legend>Валюта житла</legend>'+seg("cur",[["€","€ євро"],["₴","₴ гривня"],["$","$ долар"]])+'</fieldset>'+
+      '<fieldset id="w-zones"><legend>Лічильник</legend>'+seg("zones",[["1","Однозонний"],["2","Двозонний"],["3","Тризонний"]])+'</fieldset>'+
+      fld("tariff","Тариф","Введіть тариф",12,1)+
+      '<div id="w-zt"><div class="zt"><span></span><span class="zh" id="zhT"></span><span class="zh" data-zs>Остання оплата, кВт·год</span>'+[0,1,2].map(i=>'<span data-z="'+i+'" data-zn></span><input data-z="'+i+'" name="zk'+i+'" type="text" inputmode="decimal" maxlength="12" placeholder="Введіть" autocomplete="off" aria-describedby="e-zt"><input data-z="'+i+'" data-zs name="zs'+i+'" type="text" inputmode="decimal" maxlength="14" placeholder="Введіть" autocomplete="off" aria-describedby="e-zt">').join("")+'</div><span class="err" id="e-zt" hidden></span></div>'+
+      fld("delivery","Доставка","Введіть тариф доставки",12,1)+fld("start","Показники останньої оплати","Введіть показники",14,1)+fld("amount","Сума","Введіть суму",12,1)+
+      '<div class="sv-gap" aria-hidden="true"></div><button type="submit" class="btn">Зберегти</button>'+(cur?'<button type="button" class="btn del" id="svcDel">Видалити послугу</button>':'')+'</div></form>',el=>{
+      const f=el.querySelector("#svcForm"),q=s=>f.querySelector(s),F=n=>f.elements[n];
+      const vis=(n,on)=>q("#w-"+n).hidden=!on,lab=(n,t)=>q("#w-"+n+" [data-l]").textContent=t;
+      const cleanup=n=>{F(n).removeAttribute("aria-invalid");q("#e-"+n).hidden=true};
+      const zNow=()=>type==="light"?+F("zones").value||1:1;
+      /* дво- й тризонний: одна помилка під таблицею, повертає перше хибне поле */
+      const checkZ=()=>{const z=zNow(),ns=needStart(z);let first=null,text="";
+        for(let i=0;i<z;i++)["zk",...(ns?["zs"]:[])].forEach(k=>{const el=F(k+i),raw=el.value.trim(),v=num(raw);
+          const m=!raw?(k==="zk"?"введіть коефіцієнт":"введіть показники останньої оплати"):isNaN(v)?"введіть число":k==="zk"&&!(v>0)?"коефіцієнт має бути більше нуля":"";
+          m?el.setAttribute("aria-invalid","true"):el.removeAttribute("aria-invalid");if(m&&!first){first=el;text=ZN[z][i]+": "+m}});
+        q("#e-zt").textContent=text;q("#e-zt").hidden=!text;return first};
+      function sync(){
+        const t=F("type").value,S=SVC[t],c=autoCur(h)||F("cur").value;q("#svcMore").hidden=!S;if(!S)return;
+        /* «Різна сума» — щомісяця вводиш суму сам (ЖКГ тощо); «За лічильником» — лише де є одиниці */
+        if(S.only)F("mode").value="meter";else if(t==="mob"||t==="net")F("mode").value="fixed";   /* мобільний та інтернет — завжди фіксована сума */
+        else if(t==="house")F("mode").value="var";   /* ЖКГ — завжди різна сума */
+        else if(!S.unit&&F("mode").value==="meter")F("mode").value="fixed";
+        q('#w-mode input[value="meter"]').closest("label").hidden=!S.unit;
+        const m=F("mode").value==="meter";
+        lab("name",t==="other"?"Назва":(t==="net"?"Провайдер":"Назва")+" (необов’язково)");
+        F("name").placeholder=t==="net"?"Введіть провайдера":t==="house"?"Введіть назву підприємства":"Введіть назву послуги";
+        vis("name",t!=="mob");vis("operator",t==="mob");vis("person",t==="mob");
+        vis("mode",!S.only&&!["mob","net","house"].includes(t));vis("cur",!autoCur(h));const z=zNow(),ns=needStart(z);vis("zones",t==="light");vis("zt",z>1);vis("tariff",m);
+        q("#zhT").textContent="Коефіцієнт";q(".zt").classList.toggle("one",!ns);
+        f.querySelectorAll(".zt>[data-z],.zt>[data-zs]").forEach(x=>{const i=x.dataset.z;x.hidden=(i!=null&&+i>=z)||("zs" in x.dataset&&!ns);
+          if(z>1&&i<z){const n=ZN[z][i];if("zn" in x.dataset)x.textContent=n;else x.setAttribute("aria-label",n+("zs" in x.dataset?", показники останньої оплати":", зонний коефіцієнт"))}});vis("delivery",m&&t==="gas");vis("start",ns&&z===1);lab("start","Показники останньої оплати, "+S.unit);vis("amount",F("mode").value==="fixed");
+        lab("tariff","Тариф, "+c+" за "+(S.unit==="од."?"одиницю":"1 "+S.unit));lab("delivery","Доставка, "+c+" за 1 "+S.unit);lab("amount","Сума, "+c+" на місяць");
+      }
+      F("cur").value=curOf(h);
+      F("name").value=src.name||"";F("operator").value=src.operator||"";F("person").value=src.person||(type==="mob"&&src.name)||"";
+      ["tariff","delivery","start","amount"].forEach(n=>F(n).value=src[n]==null?"":String(src[n]).replace(".",","));
+      const cm=v=>v==null?"":String(v).replace(".",",");
+      [0,1,2].forEach(i=>F("zs"+i).value=cm(src.zs?.[i]));
+      /* коефіцієнти: збережені для цього виду лічильника або типові */
+      const setK=()=>{const z=zNow(),a=(src.zones===z&&src.zk)||ZK[z]||[];[0,1,2].forEach(i=>F("zk"+i).value=cm(a[i]))};
+      if(cur)q("#svcDel").onclick=()=>delSvcSheet(cur);
+      const toPick=()=>{const d={type};["name","operator","person","mode","tariff","delivery","start","amount"].forEach(n=>d[n]=F(n).value);d.zones=zNow();["zk","zs"].forEach(k=>d[k]=[0,1,2].map(i=>F(k+i).value));pickSheet(cur,d);still()};
+      if(!cur)back(toPick);   /* у редагуванні вид послуги не міняється */
+      /* вікно завжди по висоті полів; на телефоні плавно росте й зменшується при перемиканні */
+      const glide=fn=>{const a=el.offsetHeight;fn();const d=el.offsetHeight-a;
+        if(d&&innerWidth<700&&el.animate&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+          /* вікно стоїть на місці — рухається лише його верхній край, тож кнопка «Зберегти» не смикається */
+          const bg=getComputedStyle(el).backgroundColor,o={duration:220,easing:"cubic-bezier(.2,.7,.3,1)"};
+          if(d>0)el.animate([{clipPath:"inset("+d+"px 0 0 0 round 20px 20px 0 0)"},{clipPath:"inset(0 0 0 0 round 20px 20px 0 0)"}],o);
+          else el.animate([{boxShadow:"0 "+d+"px 0 0 "+bg},{boxShadow:"0 0 0 0 "+bg}],o)}};
+      F("zones").value=String(src.zones||1);setK();
+      F("mode").value=src.mode||(SVC[type].meter?"meter":"fixed");
+      sync();
+      f.addEventListener("change",e=>{
+        if(e.target.name==="zones")setK();
+        if(e.target.type==="radio"){["name","tariff","delivery","start","amount"].forEach(cleanup);q("#e-zt").hidden=true;f.querySelectorAll(".zt input").forEach(x=>x.removeAttribute("aria-invalid"));glide(sync)}});
+      const check=n=>{
+        const raw=F(n).value.trim(),v=num(raw);let m="";
+        if(n==="name")m=F("type").value==="other"&&!raw?"Введіть назву послуги":"";
+        else if(n==="operator")m=raw?"":"Введіть мобільного оператора";
+        else if(n==="person")m=raw?"":"Введіть ім’я, кому поповнюєте";
+        else if(n==="start")m=!raw?"Введіть показники, за якими була остання оплата":isNaN(v)?"Введіть число, наприклад 1250":"";
+        else if(n==="delivery")m=!raw?"Введіть тариф доставки":isNaN(v)?"Введіть число, наприклад 1,788":"";   /* 0 — можна */
+        else m=!raw?(n==="tariff"?"Введіть тариф":"Введіть суму"):!(v>0)?"Введіть число більше нуля":"";
+        q("#e-"+n).textContent=m;q("#e-"+n).hidden=!m;m?F(n).setAttribute("aria-invalid","true"):F(n).removeAttribute("aria-invalid");return !!m};
+      f.addEventListener("input",e=>{if(e.target.getAttribute("aria-invalid")==="true"){const n=e.target.name;/^z[ks]\d/.test(n)?checkZ():check(n)}});
+      f.addEventListener("submit",e=>{e.preventDefault();
+        const t=type,z=zNow(),ns=needStart(z),zv=k=>[0,1,2].slice(0,z).map(i=>num(F(k+i).value));
+        const m=F("mode").value==="meter",mob=t==="mob",txt=n=>F(n).value.trim().replace(/\s+/g," "),bad=[...(mob?["operator","person"]:["name"]),...(m?["tariff",...(t==="gas"?["delivery"]:[]),...(ns&&z===1?["start"]:[])]:F("mode").value==="fixed"?["amount"]:[])].filter(check),zb=z>1?checkZ():null;
+        if(bad.length||zb){(bad.length?F(bad[0]):zb).focus();return}
+        const d={homeId:h.id,type:t,name:mob?"":txt("name"),operator:mob?txt("operator"):null,person:mob?txt("person"):null,mode:m?"meter":F("mode").value==="var"?"var":"fixed",zones:z,zk:z>1?zv("zk"):null,zs:z>1?(ns?zv("zs"):cur?.zs??null):null,start:ns&&z===1?num(F("start").value):cur?.start??null,tariff:m?num(F("tariff").value):null,delivery:m&&t==="gas"&&F("delivery").value.trim()?num(F("delivery").value):null,amount:F("mode").value==="fixed"?num(F("amount").value):null};
+        if(!autoCur(h)){h.cur=F("cur").value;saveHomes()}
+        if(cur)Object.assign(cur,d);else svcs.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),...d});
+        const ok=saveSvcs();renderSvcs();close();
+        if(!cur){const to=m&&!document.getElementById("view-meters").hidden?"meters":"home";try{history.replaceState(null,"","#"+to)}catch(e){}show(to)}
+        toast(!ok?"Браузер не дає зберегти дані":cur?"Зміни збережено":"Послугу додано")});
+    });
+  }
+
   ["addHome","addAddress","addMeter","goExpenses"].forEach(id=>document.getElementById(id).addEventListener("click",e=>{
-    /* «Додати лічильник» і «Перейти до витрат» поки без дії */
-    if(e.currentTarget.dataset.hasAddr&&homes.length)return;homeSheet()}));
+    if(e.currentTarget.dataset.hasAddr&&homes.length)return svcSheet();homeSheet()}));
+  document.getElementById("addSvc").addEventListener("click",()=>svcSheet());
   /* центральний «+»: поки житла немає — «Додати житло»; далі поки без дії */
   /* на десктопі це кнопка «+ Додати житло» в бічному меню — працює завжди */
-  add.addEventListener("click",()=>{if(!homes.length||DESK.matches)homeSheet()});
+  /* на телефоні: немає житла — житло, немає лічильників — послуга, є лічильник — показники */
+  add.addEventListener("click",()=>{if(!homes.length||DESK.matches)homeSheet();else readStart()});
   DESK.addEventListener("change",renderHomes);
   document.getElementById("brandVer").textContent=APP_VER;
+
+  /* ---------- свайп між вкладками (телефон і планшет з нижнім меню) ---------- */
+  {
+    let s=null;const EDGE=24;   /* від самого краю — системний жест «назад», не чіпаємо */
+    const reset=()=>{if(s?.el){const el=s.el;el.style.transition="transform .2s ease,opacity .2s ease";el.style.transform=el.style.opacity="";setTimeout(()=>el.style.transition="",220)}s=null;document.body.classList.remove("swiping")};
+    document.addEventListener("touchstart",e=>{
+      if(s){reset();return}
+      const t=e.touches[0];
+      if(e.touches.length!==1||DESK.matches||!M.hidden||e.target.closest(".tabbar,.upd-bar")||t.clientX<EDGE||t.clientX>innerWidth-EDGE)return;
+      s={x:t.clientX,y:t.clientY,t:Date.now(),dx:0,el:null};
+    },{passive:true});
+    document.addEventListener("touchmove",e=>{
+      if(!s)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
+      if(!s.el){
+        if(Math.abs(dx)<10&&Math.abs(dy)<10)return;
+        if(Math.abs(dx)<Math.abs(dy)*1.3){s=null;return}   /* це прокрутка */
+        s.i=[...views].findIndex(v=>!v.hidden);s.el=views[s.i];s.el.classList.remove("in-r","in-l");document.body.classList.add("swiping");
+      }
+      s.dx=dx;const has=views[s.i+(dx<0?1:-1)];
+      s.el.style.transform="translateX("+dx*(has?1:.2)+"px)";s.el.style.opacity=has?Math.max(.3,1-Math.abs(dx)/innerWidth):1;
+    },{passive:true});
+    document.addEventListener("touchend",()=>{
+      if(!s?.el){s=null;return}
+      const {el,dx,i}=s,fast=Math.abs(dx)>30&&Math.abs(dx)/(Date.now()-s.t)>.45,next=views[i+(dx<0?1:-1)];
+      if(!next||!(fast||Math.abs(dx)>Math.min(110,innerWidth*.25)))return reset();
+      s=null;document.body.classList.remove("swiping");el.style.transform=el.style.opacity="";
+      const v=next.dataset.view;try{history.replaceState(null,"","#"+v)}catch(e){}show(v);scrollTo(0,0);
+      const c=dx<0?"in-r":"in-l";next.classList.add(c);setTimeout(()=>next.classList.remove(c),260);
+    });
+    document.addEventListener("touchcancel",reset);
+  }
   renderHomes();
 }
 
@@ -472,7 +1047,9 @@ window.applyTheme(window.THEME());
   const free=()=>!document.body.classList.contains("lock")&&(document.scrollingElement||document.documentElement).scrollTop<=0;
   document.addEventListener("touchstart",e=>{y0=e.touches.length===1&&free()?e.touches[0].clientY:null;d=0},{passive:true});
   document.addEventListener("touchmove",e=>{
-    if(y0==null)return;d=Math.max(0,(e.touches[0].clientY-y0)*.5);
+    if(y0==null)return;
+    if(document.body.classList.contains("swiping")){y0=null;d=0;ptr.classList.remove("on","ready");ptr.style.transform="";return}   /* йде свайп убік */
+    d=Math.max(0,(e.touches[0].clientY-y0)*.5);
     if(d>4){ptr.classList.add("on");ptr.style.transform=`translate(-50%, ${Math.min(d,90)}px) rotate(${Math.min(d,90)*4}deg)`;ptr.classList.toggle("ready",d>64)}
   },{passive:true});
   document.addEventListener("touchend",()=>{
