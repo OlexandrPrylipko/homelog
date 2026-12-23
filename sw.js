@@ -1,6 +1,6 @@
 /* HomeLOG service worker: офлайн-оболонка. Мережа першою (оновлення приходять одразу), кеш — якщо офлайн або мережа не відповіла за 3 с. */
-const CACHE = 'homelog-202612231225';   // міняється з кожним релізом разом з BUILD у pwa.js і version.json
-const SHELL = ['./', 'index.html', 'pwa.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'img/empty-light.jpg', 'img/empty-dark.jpg', 'img/meters-light.jpg', 'img/meters-dark.jpg', 'img/analytics-light.jpg', 'img/analytics-dark.jpg', 'img/profile-light.jpg', 'img/profile-dark.jpg', 'img/services-light.jpg', 'img/services-dark.jpg'];
+const CACHE = 'homelog-202612231300';   // міняється з кожним релізом разом з BUILD у pwa.js і version.json
+const SHELL = ['./', 'index.html', 'pwa.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'img/empty-light.jpg', 'img/empty-dark.jpg', 'img/meters-light.jpg', 'img/meters-dark.jpg', 'img/analytics-light.jpg', 'img/analytics-dark.jpg', 'img/profile-light.jpg', 'img/profile-dark.jpg', 'img/services-light.jpg', 'img/services-dark.jpg', 'supabase.js', 'cloud.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('homelog-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

@@ -15,6 +15,7 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#F2F4F6;--surface:#FFFFFF;--ink:#17202A;--muted:#5C6773;--line:#D9DEE4;--accent:#1D4F7C;--brand:#1D4F7C;
   --body:"Inter",-apple-system,system-ui,"Segoe UI",sans-serif;color-scheme:light}
@@ -145,7 +146,7 @@ main{max-width:620px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-rig
 .home-c.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
 .home-c svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .home-m svg:first-child{width:40px;height:40px;stroke-width:1.2}   /* на висоту двох рядків */
-.home-c span{flex:1;min-width:0;overflow-wrap:anywhere}
+.home-c span{flex:1;min-width:0;overflow-wrap:anywhere}.home-c .odo span{flex:none;min-width:0;overflow-wrap:normal}
 .home-c b{display:block;font-size:16px;font-weight:600}
 .home-c small{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
 .homes .btn{min-height:48px;margin-top:4px}
@@ -180,6 +181,15 @@ main{max-width:620px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-rig
 /* послуги: картки й форма */
 .svcs{display:grid;gap:10px}
 #tarProf{margin-top:28px}
+#syncProf{margin-top:28px}#syncProf>h2,#syncProf .sync-h{grid-column:1/-1}.sync-h{margin-top:14px}
+.sync-card{grid-column:1/-1;max-width:620px;padding:4px 16px 14px;display:grid}
+.sync-row{display:flex;align-items:center;gap:12px;padding:12px 0}.sync-row+.sync-row{border-top:1px solid var(--line)}
+.sync-row>svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sync-row>span{flex:1;min-width:0;display:grid;gap:2px}.sync-row b{font-size:15.5px;overflow-wrap:anywhere}.sync-row small{font-size:13.5px;color:var(--muted);line-height:1.4}.sync-row small.err{color:var(--err)}
+.btn.google{background:var(--bg);color:var(--ink);border:1px solid var(--line);width:100%;margin-top:4px;gap:10px}.btn.google svg{width:20px;height:20px}
+.sync-out{justify-self:start;color:var(--err)!important;padding-top:6px}.danger-t{color:var(--err)!important}
+.sync-add{margin-top:6px;border-top:1px solid var(--line);padding-top:14px}.sync-add .btn{width:100%;margin:0}
+.sync-note{grid-column:1/-1;margin:4px 0 0;font-size:14px;color:var(--muted)}
 .mo-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 4px}.mo-h h2{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.01em}.mo-h span{font-size:14px;color:var(--muted)}
 .mo{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 12px;min-height:76px}
 .mo-i{flex:none;padding:0;background:none;border:0;cursor:pointer;border-radius:12px}
@@ -209,12 +219,39 @@ main{max-width:620px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-rig
 /* плашка «Потрібні показники» — праворуч, в одному рядку з назвою */
 .mo:has(.mo-need)>.mo-a{grid-row:1;grid-column:3;align-self:start;justify-items:end;margin-top:-4px}
 .mo-need svg{display:none}
+.odo{display:flex;align-items:center;flex-wrap:wrap;gap:3px;margin-top:6px}
+.odo .dg{display:inline-grid;place-items:center;flex:none;width:22px!important;min-width:0;padding:0;height:30px;border-radius:6px;background:linear-gradient(#0b1416,#1d2a2d 50%,#0b1416);color:#f4f4ee;font:700 18px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;box-shadow:inset 0 2px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.4)}
+.odo .dg.lead{color:#6f7b7e}
+.odo-g{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:3px;flex:none;width:auto!important}.odo:has(em){row-gap:5px;column-gap:10px}.odo em{min-width:34px}
+:root[data-theme="dark"] .odo .dg{box-shadow:inset 0 0 0 1px #2c3538,inset 0 2px 0 rgba(255,255,255,.08)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .odo .dg{box-shadow:inset 0 0 0 1px #2c3538,inset 0 2px 0 rgba(255,255,255,.08)}}
+.odo i{font-style:normal;font-weight:600;font-size:14px;color:var(--muted);margin-left:6px}
+.odo em{flex:none;white-space:nowrap;font-style:normal;font-size:12.5px;color:var(--muted);margin-right:2px}
 .mo-sum{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;font-variant-numeric:tabular-nums;text-decoration:underline dotted;text-underline-offset:4px;text-decoration-color:var(--muted)}
 .hist-h,.sv-h{margin-top:18px!important}.sv-h:first-child{margin-top:0!important}
 .hist{padding:2px 16px;display:grid}
-div.hist-r{cursor:default}
+div.hist-r{cursor:default}.hist-r[data-rd]{cursor:pointer}
 .hist-r{font:inherit;color:var(--ink);display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;background:none;border:0;text-align:left;cursor:pointer}
 .hist-r+.hist-r{border-top:1px solid var(--line)}
+.hist-ph{display:inline-flex;vertical-align:-2px;margin-left:6px}.hist-ph svg{width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linejoin:round}
+.ph-add{font:inherit;color:var(--ink);display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:12px;border:1px dashed var(--line);background:var(--bg);text-align:left;cursor:pointer}
+.ph-ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid!important;place-items:center;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.ph-ic svg{width:26px;height:26px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round}
+.ph{display:grid;gap:8px}
+.ai-lock{font:inherit;color:var(--ink);display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px 10px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:none;cursor:pointer}
+.ai-lock-ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.ai-lock-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ai-lock>svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ai-lock-t{flex:1;display:grid;gap:2px;min-width:0}.ai-lock-t b{font-size:14.5px;line-height:1.3}.ai-lock-t small{font-size:12.5px;color:var(--muted);line-height:1.3}
+.ai-info{display:grid;gap:12px;padding:14px;margin:0}.ai-row b{display:block;font-size:14px;margin-bottom:3px}.ai-row p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.ai-steps{margin:0;padding-left:20px;font-size:14.5px;line-height:1.6}.ai-steps a{color:var(--accent);font-weight:600}
+.ph-add>span:not(.ph-ic),.ph-on>span{display:flex;flex-direction:column;gap:2px;min-width:0}.ph-add small,.ph-on small{color:var(--muted);font-size:13.5px}
+.ph-on{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.ph-on img{width:64px;height:64px;flex:none;object-fit:cover;border-radius:8px;background:var(--line)}
+.ph-btns{display:flex;gap:16px;margin-top:4px}
+.lnk{font:inherit;font-size:14.5px;font-weight:600;color:var(--accent);background:none;border:0;padding:4px 0;cursor:pointer}
+.rv{display:flex;flex-direction:column;gap:14px}.rv-ph{border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--line);min-height:64px;display:grid;place-items:center}
+.rv-ph small{color:var(--muted);padding:18px}.rv-ph img{display:block;width:100%;max-height:52vh;object-fit:contain}
+.rv-a{display:flex;flex-direction:column;gap:8px}.rv-a .btn{width:100%;margin:0}
 .hist-r>svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hist-n{flex:1;min-width:0}.hist-n b{display:block;font-size:16px;font-weight:600}.hist-n small{display:block;margin-top:2px;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .hist-v{flex:none;display:grid;justify-items:end;gap:2px}.hist-v b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.hist-v small{font-size:13px;color:var(--muted);white-space:nowrap}
@@ -425,6 +462,7 @@ window.applyTheme(window.THEME());
       <p>Керуй адресами, налаштовуй тарифи на комунальні послуги та зберігай важливу інформацію в одному місці.</p>
       <button type="button" class="btn" id="addAddress">+ Додати житло</button>
     </div>
+    <div class="svcs" id="syncProf"></div>
   </section>
 </main>
 <div id="modal" class="modal" hidden></div>
@@ -474,15 +512,16 @@ window.applyTheme(window.THEME());
   const XIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   function sheet(title,html,onMount){M.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="'+title+'"><div class="sheet-head"><h3>'+title+'</h3><button type="button" class="sheet-x" data-x="cancel" aria-label="Закрити">'+XIC+'</button></div>'+html+'</div>';M.hidden=false;document.body.classList.add("lock");
     M.onclick=e=>{if(e.target===M||e.target.closest("[data-x=cancel]"))close()};onMount&&onMount(M.querySelector(".sheet"))}
-  function close(){M.hidden=true;M.innerHTML="";document.body.classList.remove("lock")}
+  function close(){M.hidden=true;M.innerHTML="";document.body.classList.remove("lock");if(window.HL_pending)window.HL_reload()}
   addEventListener("keydown",e=>{if(e.key==="Escape"&&!M.hidden)close()});
   const THEMES=[
     {code:"system",name:"Як у системі",ico:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'},
     {code:"light",name:"Світла",ico:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'},
     {code:"dark",name:"Чорна",ico:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'}];
   /* Версія — як у CarLOG: 0.x.y, історія змін тут і в README.md */
-  const APP_VER="0.3.0";
+  const APP_VER="0.4.0";
   const CHANGELOG=[
+    {v:"0.4.0",d:"23 грудня 2026",items:["Синхронізація: вхід через Google — житло, послуги, показники, оплати й фото лічильників зберігаються в хмарі (Supabase) і однакові на всіх пристроях. Без входу все працює, як раніше, лише на пристрої.","Доступ родини: у «Профілі» додай Google-пошту — людина увійде в HomeLOG і бачитиме й змінюватиме ті самі дані наживо.","Фото лічильника у формі показників: фото прив’язується до переданих показників, його видно в «Історії подач» і ним можна поділитися, наприклад з управляючою компанією.","Розпізнавання фото, як у CarLOG: Google Gemini з власним безкоштовним ключем (Налаштування → «Розпізнавання фото») сам вписує поточні показники.","Вибір лічильника: «Останні передані показники» цифрами, як одометр у CarLOG."]},
     {v:"0.3.0",d:"23 грудня 2026",items:["Послуги: світло, газ, вода, опалення, інтернет, сміття, ЖКГ, мобільний, інше. Розрахунок за лічильником (одно-, дво-, тризонний), фіксована або щомісяця різна сума.","Мобільний та інтернет — завжди фіксована сума; ЖКГ — завжди різна сума з вибором, за який місяць рахунок (зазвичай попередній).","Газ: доставка рахується за кожен спожитий м³ і після внесення показників показується окремою позицією.","«Дім» → «Майбутні платежі»: нова послуга чекає 1-го числа наступного місяця; з 1-го — «Потрібні показники» / «Потрібна сума» або «До сплати» із сумою. Під назвою — попередній → поточний показник і формула розрахунку.","Кнопка «Оплатити <сума>» позначає оплаченим усе за місяць; оплачене йде в «Історію оплат» на «Домі» (там же можна скасувати оплату).","Вкладка «Лічильники» тепер «Послуги»: картки лічильників (попередній, поточний, спожито, «Подати»), «Інші послуги» та «Історія подач» — лише показники, без сум.","Внесені показники можна видалити; список місяця сам оновлюється, коли повертаєшся в застосунок або настає новий місяць.","«Профіль» → «Діючі тарифи»: тарифи послуг з лічильником і доставка газу, їх можна змінити.","«Аналітика»: підказка, що цифри з’являться після першої оплати.","Налаштування → «Тест: 1-ше число» — перевірити, як виглядатиме 1-ше число наступного місяця.","Дрібні правки верстки: кнопки у вікнах, однакова ширина блоків на широкому екрані."]},
     {v:"0.2.0",d:"22 грудня 2026",items:[
       "Додавання житла: країна, місто або село, вулиця й номер будинку, квартира (необов’язково). Адреси поки зберігаються лише на цьому пристрої.",
@@ -508,9 +547,9 @@ window.applyTheme(window.THEME());
   }
   const themeName=()=>({system:"Як у системі",light:"Світла",dark:"Чорна"})[window.THEME()];
   function settingsSheet(){
-    sheet("Налаштування",'<section class="card set-card"><button type="button" class="set-row" id="setTheme"><span>Тема</span><b>'+themeName()+'</b>'+CHEV+'</button><button type="button" class="set-row" id="setAbout"><span>Про додаток</span><b></b>'+CHEV+'</button></section>'+
+    sheet("Налаштування",'<section class="card set-card"><button type="button" class="set-row" id="setTheme"><span>Тема</span><b>'+themeName()+'</b>'+CHEV+'</button><button type="button" class="set-row" id="setAi"><span>Розпізнавання фото</span><b>'+(gemKey()?"Увімкнено":"Вимкнено")+'</b>'+CHEV+'</button><button type="button" class="set-row" id="setAbout"><span>Про додаток</span><b></b>'+CHEV+'</button></section>'+
       '<section class="card set-card" style="margin-top:14px"><button type="button" class="set-row" id="setTest"><span>Тест: 1-ше число</span><b>'+(localStorage.getItem("homelog.testDate")?"Увімкнено":"Вимкнено")+'</b>'+CHEV+'</button></section>',
-      el=>{el.querySelector("#setTheme").onclick=()=>themeSheet();el.querySelector("#setAbout").onclick=()=>aboutSheet();
+      el=>{el.querySelector("#setTheme").onclick=()=>themeSheet();el.querySelector("#setAbout").onclick=()=>aboutSheet();el.querySelector("#setAi").onclick=()=>aiSheet(settingsSheet);
         /* тестовий режим: застосунок думає, що вже 1-ше число наступного місяця */
         el.querySelector("#setTest").onclick=()=>{try{if(localStorage.getItem("homelog.testDate"))localStorage.removeItem("homelog.testDate");else{const d=new Date();localStorage.setItem("homelog.testDate",new Date(d.getFullYear(),d.getMonth()+1,1,9).toISOString())}}catch(e){}location.reload()}});
   }
@@ -683,15 +722,66 @@ window.applyTheme(window.THEME());
   function readStart(){const m=metersOf();if(!m.length)svcSheet();else if(m.length===1)readSheet(m[0]);else meterPick()}
   function meterPick(){
     sheet("Куди ввести показники?",'<div class="picks">'+metersOf().map(s=>{const l=readsOf(s).pop();
-      return '<div class="home-c"><button type="button" class="svc-m" data-m="'+esc(s.id)+'"><span class="svc-i">'+svcIc(s.type)+'</span><span><b>'+esc(svcName(s))+'</b><small>'+(l?monName(l.month)+": "+partsOf(l).map(p=>fmt(p.cur)).join(" / ")+" "+unitOf(s):startTxt(s)?"Остання оплата: "+startTxt(s):"Показників ще немає")+'</small></span></button></div>'}).join("")+'</div>',el=>{
+      return '<div class="home-c"><button type="button" class="svc-m" data-m="'+esc(s.id)+'"><span class="svc-i">'+svcIc(s.type)+'</span><span><b>'+esc(svcName(s))+'</b><small>'+((l||startsOf(s).every(x=>x!=null))?"Останні передані показники":"Показників ще немає")+'</small>'+((l||startsOf(s).every(x=>x!=null))?'<span class="odo">'+(l?partsOf(l).map(p=>p.cur):startsOf(s)).map((v,i,a)=>'<span class="odo-g">'+(a.length>1?'<em>'+ZN[a.length][i]+'</em>':'')+odoDigits(v)+'</span>').join("")+'<i>'+unitOf(s)+'</i></span>':'')+'</span></button></div>'}).join("")+'</div>',el=>{
       el.querySelector(".picks").onclick=e=>{const b=e.target.closest("[data-m]");if(b){readSheet(svcs.find(s=>s.id===b.dataset.m),true);still()}}});
   }
+  /* ---- фото лічильника: зберігаються на пристрої (IndexedDB), запис показників тримає лише id фото ---- */
+  const PH=(()=>{let dbp=null;const open=()=>dbp||(dbp=new Promise((ok,no)=>{try{const r=indexedDB.open("homelog-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}));
+    const tx=(mode,fn)=>open().then(db=>new Promise((ok,no)=>{const t=db.transaction("p",mode),st=t.objectStore("p"),q=fn(st);t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)}));
+    return{put:(id,b)=>tx("readwrite",st=>st.put(b,id)),get:id=>tx("readonly",st=>st.get(id)),del:id=>tx("readwrite",st=>st.delete(id))}})();
+  /* стиснути фото до 1600 px (JPEG) — і для збереження, і для AI */
+  async function shrink(file){try{const bm=await createImageBitmap(file,{imageOrientation:"from-image"}),k=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement("canvas");
+    c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+    return await new Promise(ok=>c.toBlob(b=>ok(b||file),"image/jpeg",.82))}catch(e){return file}}
+  /* AI, як у CarLOG: Google Gemini з власним ключем (працює і в застосунку), а в claude.ai без ключа — Claude */
+  const GKEY="homelog.geminiKey",gemKey=()=>{try{return localStorage.getItem(GKEY)||""}catch(e){return""}};
+  let CL=null;(async()=>{try{const s=window.claude?await window.claude.use("sample"):null;if(!s)return;const l=await s.limits().catch(()=>null);if(l&&l.images)CL=s}catch(e){}})();
+  const aiOn=()=>!!(gemKey()||CL);
+  const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(blob)});
+  async function gemini(key,prompt,blob){
+    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},
+      body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt},{inline_data:{mime_type:blob.type||"image/jpeg",data:await b64(blob)}}]}],generationConfig:{responseMimeType:"application/json",temperature:0.1}})});
+    if(!r.ok){const e=new Error("gemini "+r.status);e.code=r.status===429?"rate":(r.status===400||r.status===401||r.status===403)?"key":"gemini";throw e}
+    const j=await r.json(),t=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(p=>p.text||"").join("");
+    return JSON.parse(t.replace(/^```(?:json)?\s*|\s*```$/g,""))}
+  /* є ключ — Gemini; якщо мережу до Google заблоковано (напр. у claude.ai), а Claude доступний — Claude */
+  async function aiJson(prompt,blob){const k=gemKey();
+    if(k){try{return await gemini(k,prompt,blob)}catch(e){if(!(e instanceof TypeError)||!CL)throw e}}
+    if(!CL)throw Object.assign(new Error("no ai"),{code:"off"});return CL.json(prompt,{images:[blob],modelTier:"default"})}
+  async function aiRead(blob,s){const Z=zonesOf(s),kind={light:"electricity meter (kWh)",gas:"gas meter (m³)",water:"water meter (m³)",heat:"heat meter (Gcal)"}[s.type]||"utility meter";
+    const v=await aiJson("You read utility meter photos. This photo shows a "+kind+(Z>1?" with "+Z+" tariff zones ("+ZN[Z].join(", ")+"); return one value per zone in that order (T1 = day, T2 = night)":"")+
+      ". Read the current counter value. Return ONLY the whole-number part: ignore digits after a decimal point and digits shown in red or in a separately coloured last window. If you cannot read it confidently, return an empty list. Reply as JSON only: {\"values\":[number,...]}",blob);
+    const a=v&&Array.isArray(v.values)?v.values.map(Number).filter(x=>isFinite(x)&&x>=0):[];return a.length===Z?a:null}
+  const KEY_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4"/><path d="M10.4 12.6L20 3M16.5 6.5l3 3M14 9l2.5 2.5"/></svg>';
+  /* ключ Gemini — як у CarLOG */
+  function aiSheet(ret){const k=gemKey();
+    sheet("Розпізнавання фото",'<form class="f" id="aiForm" novalidate><section class="card ai-info"><div class="ai-row"><b>Як це працює</b><p>Фотографуєш лічильник — Google Gemini читає цифри й вписує поточні показники. Тобі лишається перевірити й зберегти.</p></div>'+
+      '<div class="ai-row"><b>Навіщо ключ</b><p>HomeLOG безкоштовний і не має власного платного ШІ-сервера, тож кожен підключає свій ключ Google. Він безкоштовний, і його ліміту з запасом вистачає для домашніх лічильників.</p></div>'+
+      '<div class="ai-row"><b>Приватність</b><p>Ключ зберігається лише на цьому пристрої. Фото йдуть напряму в Google, повз будь-які інші сервери. На безкоштовному тарифі Google може використовувати запити для покращення своїх моделей.</p></div></section>'+
+      '<ol class="ai-steps"><li>Відкрий <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a> і увійди Google-акаунтом</li><li>Натисни «Create API key»</li><li>Скопіюй ключ і встав нижче</li></ol>'+
+      '<label>Ключ Gemini API<input name="key" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="AIza…" value="'+esc(k)+'" aria-describedby="k-err"><span class="err" id="k-err" hidden></span></label>'+
+      '<button type="submit" class="btn">Зберегти</button>'+(k?'<button type="button" class="btn del" id="aiOff">Вимкнути розпізнавання</button>':'')+'</form>',el=>{
+      const f=el.querySelector("#aiForm"),i=f.elements.key,er=f.querySelector("#k-err"),sb=f.querySelector("[type=submit]");
+      const bad=m=>{er.textContent=m;er.hidden=false;i.setAttribute("aria-invalid","true");i.focus();sb.textContent="Зберегти";sb.disabled=false};
+      i.addEventListener("input",()=>{er.hidden=true;i.removeAttribute("aria-invalid")});
+      const off=f.querySelector("#aiOff");if(off)off.onclick=()=>{try{localStorage.removeItem(GKEY)}catch(e){}toast("Розпізнавання вимкнено");ret?ret():close()};
+      f.addEventListener("submit",async e=>{e.preventDefault();const v=i.value.replace(/[\s\u200b-\u200d\ufeff"'«»]/g,"");
+        if(v.length<20)return bad("Схоже, ключ неповний — скопіюй його ще раз");
+        sb.textContent="Перевіряю…";sb.disabled=true;
+        try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1",{headers:{"x-goog-api-key":v}});
+          if(r.status===400||r.status===401||r.status===403)return bad("Google не прийняв цей ключ — перевір, що скопіював його повністю")}catch(err){}
+        try{localStorage.setItem(GKEY,v)}catch(err){return bad("Браузер не дає зберегти ключ")}
+        toast("Розпізнавання увімкнено");ret?ret():close()});
+      if(ret)back(ret)})}
+  const CAM_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.2l1.6-2.5h6.4L16.8 8H20v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>';
   function readSheet(s,many){
     const h=homes.find(x=>x.id===s.homeId),c=curOf(h),u=unitOf(s),ym=nowYm(),all=readsOf(s);
     const Z=zonesOf(s),K=coefOf(s),T=tariffsOf(s),S0=startsOf(s),ZI=[...Array(Z).keys()],same=r=>r&&partsOf(r).length===Z?partsOf(r):null;
     const old=all.find(r=>r.month===ym),last=all.filter(r=>r.month<ym).pop();   /* за цей місяць уже є — виправляємо його */
     const fld=(n,l,ph)=>'<label>'+l+', '+u+'<input name="'+n+'" type="text" inputmode="decimal" maxlength="14" placeholder="'+ph+'" autocomplete="off" aria-describedby="r-'+n+'"><span class="err" id="r-'+n+'" hidden></span></label>';
     sheet("Ввести показники",'<form class="f" id="readForm" novalidate><div class="cat"><span class="svc-i">'+svcIc(s.type)+'</span><b>'+esc(svcName(s))+'<small>'+monName(ym)+'</small></b></div>'+
+      '<div class="ph" id="phBox"><input type="file" accept="image/*" id="phIn" hidden><button type="button" class="ph-add" id="phAdd"><span class="ph-ic">'+CAM_IC+'</span><span><b>Фото лічильника</b><small id="phHint">'+(aiOn()?'AI зчитає показники з фото':'Збережеться разом із показниками')+'</small></span></button><div class="ph-on" id="phOn" hidden><img id="phImg" alt="Фото лічильника"><span><small id="phMsg" aria-live="polite"></small><span class="ph-btns"><button type="button" class="lnk" id="phRe">Замінити</button><button type="button" class="lnk" id="phRm">Прибрати</button></span></span></div>'+(aiOn()?'':'<button type="button" class="ai-lock" id="aiLock"><span class="ai-lock-ic">'+KEY_IC+'</span><span class="ai-lock-t"><b>Додай ключ, щоб AI зчитував цифри</b><small>Безкоштовний ключ Google Gemini — налаштування за хвилину</small></span>'+CHEV+'</button>')+'</div>'+
+      
       (Z===1?fld("p0","Попередні показники","Введіть попередні показники")+fld("c0","Поточні показники","Введіть поточні показники"):
         '<div><div class="zt"><span></span><span class="zh">Попередні, '+u+'</span><span class="zh">Поточні, '+u+'</span>'+ZI.map(i=>'<span>'+ZN[Z][i]+'</span>'+[["p","попередні"],["c","поточні"]].map(([k,l])=>'<input name="'+k+i+'" type="text" inputmode="decimal" maxlength="14" placeholder="Введіть" autocomplete="off" aria-label="'+ZN[Z][i]+', '+l+' показники" aria-describedby="r-z">').join("")).join("")+'</div><span class="err" id="r-z" hidden></span></div>')+
       '<div class="calc" aria-live="polite"><div>Спожито<b id="cUse"></b></div>'+ZI.map(i=>'<div><span id="cL'+i+'">За тарифом '+fmt(T[i])+' '+c+'</span><b id="cT'+i+'"></b></div>').join("")+(s.delivery?'<div><span id="cDL">Доставка: '+fmt(s.delivery)+' '+c+' за 1 '+u+'</span><b id="cD"></b></div>':'')+'<div class="tot">До сплати<b id="cSum"></b></div></div>'+
@@ -703,6 +793,23 @@ window.applyTheme(window.THEME());
       const calc=()=>{const ps=ZI.map(part);if(ps.includes(null))return null;return{ps,use:useOf({z:ps}),sum:Math.round((ps.reduce((a,p)=>a+diff(p.prev,p.cur)*p.tariff,0)+useOf({z:ps})*(s.delivery||0))*100+1e-6)/100}};   /* доставка — за кожен спожитий кубометр */
       const draw=()=>{const r=calc();q("#cUse").textContent=r?fmt(r.use)+" "+u:"—";ZI.forEach(i=>{const p=part(i);q("#cT"+i).textContent=p?money(p.tar,c):"—";if(Z>1)q("#cL"+i).textContent=ZN[Z][i]+": "+(p?fmt(diff(p.prev,p.cur))+" × ":"")+fmt(s.tariff)+" × "+fmt(K[i])});q("#cSum").textContent=r?money(r.sum,c):"—";
         if(s.delivery){q("#cD").textContent=r?money(Math.round(r.use*s.delivery*100)/100,c):"—";q("#cDL").textContent="Доставка: "+(r?fmt(r.use)+" × ":"")+fmt(s.delivery)+" "+c+(r?"":" за 1 "+u)}};
+      /* фото: нове (blob) або те, що вже збережене до цих показників */
+      let phBlob=null,phKeep=old&&old.photo||null,phUrl=null,aiRun=0;
+      const phIn=q("#phIn"),msg=t=>{q("#phMsg").textContent=t};
+      const phShow=b=>{if(phUrl)URL.revokeObjectURL(phUrl);phUrl=b?URL.createObjectURL(b):null;q("#phImg").src=phUrl||"";q("#phOn").hidden=!b;q("#phAdd").hidden=!!b};
+      if(phKeep)PH.get(phKeep).then(b=>{if(b&&!phBlob){phShow(b);msg("Фото збережене з цими показниками")}}).catch(()=>{});
+      q("#phAdd").onclick=q("#phRe").onclick=()=>{phIn.value="";phIn.click()};
+      q("#phRm").onclick=()=>{phBlob=null;phKeep=null;aiRun++;phShow(null)};
+      phIn.onchange=async()=>{const file=phIn.files&&phIn.files[0];if(!file)return;const run=++aiRun;msg("Обробляю фото…");
+        const b=await shrink(file);if(run!==aiRun)return;phBlob=b;phKeep=null;phShow(b);
+        if(!aiOn()){msg("Фото збережеться разом із показниками");return}
+        msg("AI зчитує показники…");
+        try{const v=await aiRead(b,s);if(run!==aiRun)return;
+          if(!v){msg("AI не розібрав цифри — введи показники вручну");return}
+          ZI.forEach(i=>{F("c"+i).value=show2(v[i])});draw();if(tried)validate();
+          msg("AI зчитав: "+v.map(x=>fmt(x)).join(" / ")+" "+u+" — перевір цифри")}
+        catch(e){if(run===aiRun)msg(e&&e.code==="key"?"Google не прийняв ключ Gemini — перевір його в Налаштуваннях":e&&e.code==="rate"?"Ліміт Gemini на зараз вичерпано — введи показники вручну":e&&e.code==="not_granted"?"AI недоступний — введи показники вручну":"Не вдалося зчитати — введи показники вручну")}};
+      const lock=q("#aiLock");if(lock)lock.onclick=()=>aiSheet(()=>readSheet(s,many));
       let tried=false;
       /* повертає перше поле з помилкою; для зон помилка одна під таблицею */
       const validate=()=>{let first=null,text="";
@@ -715,7 +822,11 @@ window.applyTheme(window.THEME());
       f.addEventListener("input",()=>{draw();if(tried)validate()});
       f.addEventListener("submit",e=>{e.preventDefault();tried=true;const bad=validate();if(bad){bad.focus();return}
         const r=calc(),d={svcId:s.id,month:ym,date:new Date().toISOString(),prev:Z===1?r.ps[0].prev:null,cur:Z===1?r.ps[0].cur:null,z:Z===1?null:r.ps,tariff:T[0],delivery:s.delivery||0,sum:r.sum};
-        if(old)Object.assign(old,d);else reads.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),...d});
+        const rec=old||{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)},was=old&&old.photo||null;
+        d.photo=phBlob?rec.id+"-"+Date.now().toString(36):phKeep;   /* нове фото — новий id, старе прибираємо */
+        Object.assign(rec,d);if(!old)reads.push(rec);if(!d.photo)delete rec.photo;
+        if(phBlob)PH.put(d.photo,phBlob).catch(()=>{delete rec.photo;saveReads();renderSvcs();toast("Браузер не дає зберегти фото")});
+        if(was&&was!==d.photo)PH.del(was).catch(()=>{});
         const ok=saveReads();renderSvcs();close();try{history.replaceState(null,"","#meters")}catch(e){}show("meters");scrollTo(0,0);
         toast(ok?"Показники збережено":"Браузер не дає зберегти дані")});
       draw();if(many)back(meterPick);
@@ -742,7 +853,45 @@ window.applyTheme(window.THEME());
   /* мобільний: «Оператор · Абонент», нижче «Мобільний · сума» */
   const mobTitle=s=>s.type==="mob"?[s.operator,s.person||s.name].filter(Boolean).join(" · "):"";
   const svcName=s=>mobTitle(s)||s.name||(SVC[s.type]||SVC.other).n;
+  /* цифри лічильника — як одометр у CarLOG: кожна цифра в окремій «барабанній» клітинці, ведучі нулі тьмяніші */
+  const odoDigits=n=>{const t=String(Math.round(+n||0)).padStart(5,"0");let lead=true;return t.split("").map(d=>{if(d!=="0")lead=false;return '<span class="dg'+(lead?' lead':'')+'">'+d+'</span>'}).join("")};
   const svcInfo=(s,c)=>s.mode==="var"?((mobTitle(s)||s.type==="net"&&s.name?SVC[s.type].n+" · ":"")+"щомісяця різна сума"):s.mode==="meter"?fmt(s.tariff)+" "+c+" / "+((SVC[s.type]||SVC.other).unit||"од.")+zoneTxt(s)+(s.delivery?" · доставка "+fmt(s.delivery)+" "+c+" / "+((SVC[s.type]||SVC.other).unit||"од."):""):(mobTitle(s)||s.type==="net"&&s.name?SVC[s.type].n+" · ":"")+fmt(s.amount)+" "+c+" на місяць";
+  /* ---------- хмара (cloud.js у застосунку): дані з іншого пристрою чи від родини — перечитати й перемалювати ---------- */
+  window.HL_reload=()=>{if(!M.hidden){window.HL_pending=true;return}window.HL_pending=false;   /* відкрите вікно не чіпаємо — оновимо після закриття */
+    homes=readLS(HOMES_KEY,[]);if(!Array.isArray(homes))homes=[];svcs=readLS(SVC_KEY,[]);if(!Array.isArray(svcs))svcs=[];reads=readLS(READ_KEY,[]);if(!Array.isArray(reads))reads=[];
+    paidMap=readLS(PAID_KEY,{})||{};amtMap=readLS(AMT_KEY,{})||{};renderHomes()};
+  const GOOGLE_IC='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+  const CLOUD_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.6 4.5 4.5 0 0 0 7 18.5z"/></svg>';
+  const USERS_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.1 2.8-5 5.5-5s4.9 1.9 5.5 5"/><circle cx="16.8" cy="9.5" r="2.5"/><path d="M15.8 14.3c2.3-.3 4.2 1.4 4.7 4.2"/></svg>';
+  const syncTxt=c=>{const t=c.last?new Date(c.last).toLocaleString("uk-UA",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
+    return c.status==="sync"?"Синхронізую…":c.status==="offline"?"Офлайн: зміни збережені на пристрої й підуть, щойно з’явиться інтернет":c.status==="error"?"Помилка синхронізації: "+c.error:t?"Усе синхронізовано · "+t:"Готую синхронізацію…"};
+  let memCache=null;
+  function renderSync(){const box=document.getElementById("syncProf");if(!box)return;const C=window.HLCloud,c=C&&C.state();
+    let html='<h2>Синхронізація</h2>';
+    if(!C)html+='<section class="card sync-card"><div class="sync-row">'+CLOUD_IC+'<span><b>Хмара й доступ родини</b><small>Вхід через Google і спільний доступ працюють у застосунку HomeLOG. Тут дані зберігаються лише на цьому пристрої.</small></span></div></section>';
+    else if(!c.user)html+='<section class="card sync-card"><div class="sync-row">'+CLOUD_IC+'<span><b>Дані на всіх пристроях</b><small>Увійди через Google — показники, фото й оплати збережуться в хмарі й будуть однакові на телефоні, комп’ютері та в дружини.</small></span></div><button type="button" class="btn google" id="syncIn">'+GOOGLE_IC+'Увійти через Google</button></section>';
+    else{html+='<section class="card sync-card"><div class="sync-row">'+CLOUD_IC+'<span><b>'+esc(c.user.email)+'</b><small class="'+(c.status==="error"?"err":"")+'">'+esc(syncTxt(c))+'</small></span><button type="button" class="lnk" id="syncNow">Оновити</button></div>'+
+        '<button type="button" class="lnk sync-out" id="syncOut">Вийти з акаунта</button></section>';
+      if(c.home&&c.home.role==="owner"){const ms=memCache||[];
+        html+='<h2 class="sync-h">Доступ родини</h2><section class="card sync-card">'+(ms.length?ms.map(m=>'<div class="sync-row">'+USERS_IC+'<span><b>'+esc(m.email)+'</b><small>Бачить і змінює все</small></span><button type="button" class="lnk danger-t" data-unmem="'+esc(m.email)+'">Прибрати</button></div>').join(""):'<div class="sync-row">'+USERS_IC+'<span><b>Поки доступ лише в тебе</b><small>Додай Google-пошту дружини — вона увійде в HomeLOG і побачить те саме наживо.</small></span></div>')+
+          '<form class="f sync-add" id="memForm" novalidate><label>Google-пошта<input name="email" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name@gmail.com" aria-describedby="m-err"><span class="err" id="m-err" hidden></span></label><button type="submit" class="btn">Відкрити доступ</button></form></section>'}
+      else if(c.home)html+='<p class="sync-note">Ти в спільному домі: бачиш і змінюєш ті самі дані, що й власник.</p>'}
+    box.innerHTML=html;
+    const q=x=>box.querySelector(x);
+    if(q("#syncIn"))q("#syncIn").onclick=()=>C.signIn().catch(e=>toast("Не вдалося увійти: "+(e.message||e)));
+    if(q("#syncNow"))q("#syncNow").onclick=()=>C.syncNow();
+    if(q("#syncOut"))q("#syncOut").onclick=()=>sheet("Вийти з акаунта?",'<p class="del-t"><b>'+esc(c.user.email)+'</b><small>Дані лишаться на цьому пристрої, але більше не синхронізуватимуться, доки не увійдеш знову.</small></p><div class="actions del-a"><button type="button" class="btn ghost" data-x="cancel">Залишитись</button><button type="button" class="btn danger" id="outYes">Вийти</button></div>',el=>{
+      el.querySelector("#outYes").onclick=async()=>{await C.signOut();memCache=null;close();renderSync();toast("Ти вийшов з акаунта")}});
+    box.querySelectorAll("[data-unmem]").forEach(b=>b.onclick=async()=>{try{await C.removeMember(b.dataset.unmem);toast("Доступ прибрано");loadMem()}catch(e){toast("Не вдалося: "+(e.message||e))}});
+    const f=q("#memForm");if(f)f.addEventListener("submit",async e=>{e.preventDefault();const i=f.elements.email,er=f.querySelector("#m-err"),v=i.value.trim().toLowerCase();
+      if(!/^\S+@\S+\.\S+$/.test(v)){er.textContent="Впиши пошту повністю, наприклад name@gmail.com";er.hidden=false;i.setAttribute("aria-invalid","true");i.focus();return}
+      try{await C.addMember(v);toast("Доступ відкрито");loadMem()}catch(err){er.textContent="Не вдалося: "+(err.message||err);er.hidden=false}});
+  }
+  async function loadMem(){const C=window.HLCloud,c=C&&C.state();if(!c||!c.home||c.home.role!=="owner")return;try{memCache=await C.members()}catch(e){}renderSync()}
+  window.HL_syncUI=()=>{const C=window.HLCloud;if(!C)return;C.onChange(()=>{const box=document.getElementById("syncProf");
+      /* поле пошти не перемальовуємо, поки в ньому пишуть */if(box&&box.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;renderSync()});
+    C.ready.then(loadMem);renderSync()};
+  setTimeout(()=>{renderSync();if(window.HLCloud)window.HL_syncUI()},0);
   function renderSvcs(){
     const h=homes.find(x=>x.id===activeId),all=h?svcs.filter(s=>s.homeId===h.id):[],met=all.filter(s=>s.mode==="meter");
     /* на «Лічильниках» картка показує останні показники, натискання — ввести нові */
@@ -827,7 +976,29 @@ window.applyTheme(window.THEME());
   function readHist(all){const rows=[];
     all.filter(s=>s.mode==="meter").forEach(s=>readsOf(s).forEach(r=>rows.push({t:r.date||r.month,s,r})));
     if(!rows.length)return "";rows.sort((a,b)=>a.t<b.t?1:-1);
-    return '<h2 class="hist-h">Історія подач</h2><section class="card hist">'+rows.map(({s,r})=>'<div class="hist-r">'+svcIc(s.type)+'<span class="hist-n"><b>'+esc(svcName(s))+'</b><small>'+(r.date?dmy(r.date):monName(r.month))+' · '+partsOf(r).map((p,i,a)=>(a.length>1?ZN[a.length][i]+' ':'')+p.prev+' → '+p.cur).join(' · ')+'</small></span><span class="hist-v"><b>+'+fmt(useOf(r))+'</b><small>'+unitOf(s)+'</small></span></div>').join("")+'</section>'}
+    return '<h2 class="hist-h">Історія подач</h2><section class="card hist">'+rows.map(({s,r})=>'<button type="button" class="hist-r" data-rd="'+esc(r.id)+'">'+svcIc(s.type)+'<span class="hist-n"><b>'+esc(svcName(s))+(r.photo?'<i class="hist-ph" title="Є фото лічильника">'+CAM_IC+'</i>':'')+'</b><small>'+(r.date?dmy(r.date):monName(r.month))+' · '+partsOf(r).map((p,i,a)=>(a.length>1?ZN[a.length][i]+' ':'')+p.prev+' → '+p.cur).join(' · ')+'</small></span><span class="hist-v"><b>+'+fmt(useOf(r))+'</b><small>'+unitOf(s)+'</small></span></button>').join("")+'</section>'}
+  /* рядок «Історії подач» — показники з фото: подивитися, поділитися (напр. в управляючу компанію), додати фото */
+  document.getElementById("svcMeters").addEventListener("click",e=>{const b=e.target.closest("[data-rd]");if(!b)return;const r=reads.find(x=>x.id===b.dataset.rd),s=r&&svcs.find(x=>x.id===r.svcId);if(s)readView(s,r)});
+  function readView(s,r){const u=unitOf(s),line=partsOf(r).map((p,i,a)=>(a.length>1?ZN[a.length][i]+' ':'')+fmt(p.prev)+' → '+fmt(p.cur)).join(' · ')+' '+u;
+    const title=svcName(s)+' · '+monName(r.month);
+    sheet("Показники",'<div class="rv"><p class="del-t"><b>'+esc(title)+'</b>'+esc(line)+'<small>Подано '+(r.date?dmy(r.date):monName(r.month))+'</small></p>'+
+      '<div class="rv-ph" id="rvPh">'+(r.photo?'<small>Завантажую фото…</small>':'<small>Фото лічильника не додано</small>')+'</div>'+
+      '<input type="file" accept="image/*" id="rvIn" hidden><div class="actions rv-a">'+(r.photo?'<button type="button" class="btn" id="rvShare">Поділитися фото</button>':'')+'<button type="button" class="btn'+(r.photo?' ghost':'')+'" id="rvAdd">'+(r.photo?'Замінити фото':'Додати фото')+'</button></div></div>',el=>{
+      const box=el.querySelector("#rvPh"),inp=el.querySelector("#rvIn");let blob=null;
+      if(r.photo)PH.get(r.photo).then(b=>{if(!b){box.innerHTML='<small>Фото не знайдено на цьому пристрої</small>';return}blob=b;const url=URL.createObjectURL(b);
+        box.innerHTML='<a href="'+url+'" target="_blank" rel="noopener"><img alt="Фото лічильника: '+esc(title)+'" src="'+url+'"></a>'}).catch(()=>{box.innerHTML='<small>Не вдалося відкрити фото</small>'});
+      const sh=el.querySelector("#rvShare");
+      if(sh)sh.onclick=async()=>{if(!blob)return;const name=(svcName(s)+'-'+r.month).replace(/[^\wА-Яа-яІіЇїЄєҐґ-]+/g,'_')+'.jpg',file=new File([blob],name,{type:blob.type||"image/jpeg"}),text=title+': '+line;
+        try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}}catch(e){if(e&&e.name==="AbortError")return}
+        /* у claude.ai файл віддає лише capability downloads; в окремому застосунку — звичайне завантаження */
+        const dl=window.claude?await window.claude.use("downloads").catch(()=>null):null;
+        if(dl){try{await dl.save({filename:name,data:blob});toast("Фото збережено")}catch(e){if(!e||e.code!=="declined")toast("Не вдалося зберегти фото")}return}
+        const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();toast("Фото завантажено")};
+      el.querySelector("#rvAdd").onclick=()=>{inp.value="";inp.click()};
+      inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;const b=await shrink(f),id=r.id+"-"+Date.now().toString(36),was=r.photo;
+        try{await PH.put(id,b)}catch(e){toast("Браузер не дає зберегти фото");return}
+        r.photo=id;saveReads();if(was)PH.del(was).catch(()=>{});renderSvcs();readView(s,r);toast("Фото додано")};
+    })}
   /* натиснув на рядок історії — можна скасувати оплату, і позиція повернеться в «До сплати» */
   document.getElementById("svcHome").addEventListener("click",e=>{const b=e.target.closest("[data-hist]");if(!b)return;const [id,m]=b.dataset.hist.split("|"),s=svcs.find(x=>x.id===id);if(!s)return;
     sheet("Скасувати оплату?",'<p class="del-t"><b>'+esc(svcName(s))+' · '+monName(m)+'</b><small>Позиція повернеться в «До сплати» на «Домі».</small></p><div class="actions del-a"><button type="button" class="btn ghost" data-x="cancel">Залишити</button><button type="button" class="btn danger" id="unYes">Скасувати оплату</button></div>',el=>{
@@ -871,7 +1042,7 @@ window.applyTheme(window.THEME());
   function delReadSheet(s,r){
     const c=curOf(homes.find(x=>x.id===s.homeId)),ps=partsOf(r);
     sheet("Видалити показники?",'<p class="del-t"><b>'+esc(svcName(s))+' · '+monName(r.month)+'</b>'+ps.map(p=>fmt(p.prev)+' → '+fmt(p.cur)).join(" / ")+' '+unitOf(s)+' · '+money(r.sum,c)+'<small>Послуга знову чекатиме показників за цей місяць. Скасувати видалення не можна.</small></p><div class="actions del-a"><button type="button" class="btn ghost" data-x="cancel">Залишити</button><button type="button" class="btn danger" id="delYes">Видалити</button></div>',el=>{
-      el.querySelector("#delYes").onclick=()=>{reads=reads.filter(x=>x!==r);setPaid(s,r.month,false);setPaid({id:s.id+"~d"},r.month,false);const ok=saveReads();renderSvcs();close();toast(ok?"Показники видалено":"Браузер не дає зберегти зміни")}});
+      el.querySelector("#delYes").onclick=()=>{reads=reads.filter(x=>x!==r);if(r.photo)PH.del(r.photo).catch(()=>{});setPaid(s,r.month,false);setPaid({id:s.id+"~d"},r.month,false);const ok=saveReads();renderSvcs();close();toast(ok?"Показники видалено":"Браузер не дає зберегти зміни")}});
   }
   /* «Різна сума»: ввести суму за поточний місяць */
   function amtSheet(s){const h=homes.find(x=>x.id===s.homeId),c=curOf(h),ym=nowYm(),k=s.id+"|"+ym,old=amtVal(k),oldFor=amtFor(k)||prevYm(ym),pm=prevYm(ym);
@@ -1061,5 +1232,7 @@ window.applyTheme(window.THEME());
 }
 </script>
 <script src="pwa.js"></script>
+<script src="supabase.js"></script>
+<script src="cloud.js"></script>
 </body>
 </html>
