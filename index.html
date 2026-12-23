@@ -16,6 +16,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#F2F4F6;--surface:#FFFFFF;--ink:#17202A;--muted:#5C6773;--line:#D9DEE4;--accent:#1D4F7C;--brand:#1D4F7C;
   --body:"Inter",-apple-system,system-ui,"Segoe UI",sans-serif;color-scheme:light}
@@ -60,7 +61,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .set-card{padding:0;overflow:hidden}
 .set-row{font:inherit;color:var(--ink);display:flex;align-items:center;gap:10px;width:100%;padding:16px;background:none;border:0;text-align:left;cursor:pointer;min-height:52px}
 .set-row span{flex:1}
-.set-row b{font-weight:600;color:var(--muted)}
+.set-row b{font-weight:600;color:var(--muted);max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .set-row svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .set-card .set-row+.set-row{border-top:1px solid var(--line)}
 .cur-list{display:flex;flex-direction:column;gap:6px;margin:12px 0 4px}
@@ -181,15 +182,15 @@ main{max-width:620px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-rig
 /* послуги: картки й форма */
 .svcs{display:grid;gap:10px}
 #tarProf{margin-top:28px}
-#syncProf{margin-top:28px}#syncProf>h2,#syncProf .sync-h{grid-column:1/-1}.sync-h{margin-top:14px}
-.sync-card{grid-column:1/-1;max-width:620px;padding:4px 16px 14px;display:grid}
+.acc-box{display:grid;gap:10px}.sync-h{margin:8px 0 0;font-size:16px}
+.sync-card{padding:4px 16px 14px;display:grid;margin:0}
 .sync-row{display:flex;align-items:center;gap:12px;padding:12px 0}.sync-row+.sync-row{border-top:1px solid var(--line)}
 .sync-row>svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sync-row>span{flex:1;min-width:0;display:grid;gap:2px}.sync-row b{font-size:15.5px;overflow-wrap:anywhere}.sync-row small{font-size:13.5px;color:var(--muted);line-height:1.4}.sync-row small.err{color:var(--err)}
 .btn.google{background:var(--bg);color:var(--ink);border:1px solid var(--line);width:100%;margin-top:4px;gap:10px}.btn.google svg{width:20px;height:20px}
 .sync-out{justify-self:start;color:var(--err)!important;padding-top:6px}.danger-t{color:var(--err)!important}
 .sync-add{margin-top:6px;border-top:1px solid var(--line);padding-top:14px}.sync-add .btn{width:100%;margin:0}
-.sync-note{grid-column:1/-1;margin:4px 0 0;font-size:14px;color:var(--muted)}
+.sync-note{margin:0;font-size:14px;color:var(--muted)}
 .mo-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 4px}.mo-h h2{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.01em}.mo-h span{font-size:14px;color:var(--muted)}
 .mo{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 12px;min-height:76px}
 .mo-i{flex:none;padding:0;background:none;border:0;cursor:pointer;border-radius:12px}
@@ -462,7 +463,6 @@ window.applyTheme(window.THEME());
       <p>Керуй адресами, налаштовуй тарифи на комунальні послуги та зберігай важливу інформацію в одному місці.</p>
       <button type="button" class="btn" id="addAddress">+ Додати житло</button>
     </div>
-    <div class="svcs" id="syncProf"></div>
   </section>
 </main>
 <div id="modal" class="modal" hidden></div>
@@ -519,8 +519,9 @@ window.applyTheme(window.THEME());
     {code:"light",name:"Світла",ico:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'},
     {code:"dark",name:"Чорна",ico:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'}];
   /* Версія — як у CarLOG: 0.x.y, історія змін тут і в README.md */
-  const APP_VER="0.4.0";
+  const APP_VER="0.4.1";
   const CHANGELOG=[
+    {v:"0.4.1",d:"23 грудня 2026",items:["Вхід через Google переїхав у Налаштування → «Акаунт», як у CarLOG: там же стан синхронізації, вихід і «Доступ родини».","«Тест: 1-ше число» лишився тільки в тестовій версії на claude.ai — у застосунку його більше немає."]},
     {v:"0.4.0",d:"23 грудня 2026",items:["Синхронізація: вхід через Google — житло, послуги, показники, оплати й фото лічильників зберігаються в хмарі (Supabase) і однакові на всіх пристроях. Без входу все працює, як раніше, лише на пристрої.","Доступ родини: у «Профілі» додай Google-пошту — людина увійде в HomeLOG і бачитиме й змінюватиме ті самі дані наживо.","Фото лічильника у формі показників: фото прив’язується до переданих показників, його видно в «Історії подач» і ним можна поділитися, наприклад з управляючою компанією.","Розпізнавання фото, як у CarLOG: Google Gemini з власним безкоштовним ключем (Налаштування → «Розпізнавання фото») сам вписує поточні показники.","Вибір лічильника: «Останні передані показники» цифрами, як одометр у CarLOG."]},
     {v:"0.3.0",d:"23 грудня 2026",items:["Послуги: світло, газ, вода, опалення, інтернет, сміття, ЖКГ, мобільний, інше. Розрахунок за лічильником (одно-, дво-, тризонний), фіксована або щомісяця різна сума.","Мобільний та інтернет — завжди фіксована сума; ЖКГ — завжди різна сума з вибором, за який місяць рахунок (зазвичай попередній).","Газ: доставка рахується за кожен спожитий м³ і після внесення показників показується окремою позицією.","«Дім» → «Майбутні платежі»: нова послуга чекає 1-го числа наступного місяця; з 1-го — «Потрібні показники» / «Потрібна сума» або «До сплати» із сумою. Під назвою — попередній → поточний показник і формула розрахунку.","Кнопка «Оплатити <сума>» позначає оплаченим усе за місяць; оплачене йде в «Історію оплат» на «Домі» (там же можна скасувати оплату).","Вкладка «Лічильники» тепер «Послуги»: картки лічильників (попередній, поточний, спожито, «Подати»), «Інші послуги» та «Історія подач» — лише показники, без сум.","Внесені показники можна видалити; список місяця сам оновлюється, коли повертаєшся в застосунок або настає новий місяць.","«Профіль» → «Діючі тарифи»: тарифи послуг з лічильником і доставка газу, їх можна змінити.","«Аналітика»: підказка, що цифри з’являться після першої оплати.","Налаштування → «Тест: 1-ше число» — перевірити, як виглядатиме 1-ше число наступного місяця.","Дрібні правки верстки: кнопки у вікнах, однакова ширина блоків на широкому екрані."]},
     {v:"0.2.0",d:"22 грудня 2026",items:[
@@ -547,11 +548,12 @@ window.applyTheme(window.THEME());
   }
   const themeName=()=>({system:"Як у системі",light:"Світла",dark:"Чорна"})[window.THEME()];
   function settingsSheet(){
-    sheet("Налаштування",'<section class="card set-card"><button type="button" class="set-row" id="setTheme"><span>Тема</span><b>'+themeName()+'</b>'+CHEV+'</button><button type="button" class="set-row" id="setAi"><span>Розпізнавання фото</span><b>'+(gemKey()?"Увімкнено":"Вимкнено")+'</b>'+CHEV+'</button><button type="button" class="set-row" id="setAbout"><span>Про додаток</span><b></b>'+CHEV+'</button></section>'+
-      '<section class="card set-card" style="margin-top:14px"><button type="button" class="set-row" id="setTest"><span>Тест: 1-ше число</span><b>'+(localStorage.getItem("homelog.testDate")?"Увімкнено":"Вимкнено")+'</b>'+CHEV+'</button></section>',
+    sheet("Налаштування",'<section class="card set-card"><button type="button" class="set-row" id="setTheme"><span>Тема</span><b>'+themeName()+'</b>'+CHEV+'</button>'+(window.HLCloud?'<button type="button" class="set-row" id="setAcc"><span>Акаунт</span><b>'+esc(HLCloud.state().user?HLCloud.state().user.email:"Увійти")+'</b>'+CHEV+'</button>':'')+'<button type="button" class="set-row" id="setAi"><span>Розпізнавання фото</span><b>'+(gemKey()?"Увімкнено":"Вимкнено")+'</b>'+CHEV+'</button><button type="button" class="set-row" id="setAbout"><span>Про додаток</span><b></b>'+CHEV+'</button></section>'+
+      (PROD?'':'<section class="card set-card" style="margin-top:14px"><button type="button" class="set-row" id="setTest"><span>Тест: 1-ше число</span><b>'+(localStorage.getItem("homelog.testDate")?"Увімкнено":"Вимкнено")+'</b>'+CHEV+'</button></section>'),
       el=>{el.querySelector("#setTheme").onclick=()=>themeSheet();el.querySelector("#setAbout").onclick=()=>aboutSheet();el.querySelector("#setAi").onclick=()=>aiSheet(settingsSheet);
         /* тестовий режим: застосунок думає, що вже 1-ше число наступного місяця */
-        el.querySelector("#setTest").onclick=()=>{try{if(localStorage.getItem("homelog.testDate"))localStorage.removeItem("homelog.testDate");else{const d=new Date();localStorage.setItem("homelog.testDate",new Date(d.getFullYear(),d.getMonth()+1,1,9).toISOString())}}catch(e){}location.reload()}});
+        const acc=el.querySelector("#setAcc");if(acc)acc.onclick=accountSheet;
+        if(el.querySelector("#setTest"))el.querySelector("#setTest").onclick=()=>{try{if(localStorage.getItem("homelog.testDate"))localStorage.removeItem("homelog.testDate");else{const d=new Date();localStorage.setItem("homelog.testDate",new Date(d.getFullYear(),d.getMonth()+1,1,9).toISOString())}}catch(e){}location.reload()}});
   }
 
   /* ---------- Про додаток — як у CarLOG ---------- */
@@ -698,7 +700,10 @@ window.applyTheme(window.THEME());
   function saveReads(){try{localStorage.setItem(READ_KEY,JSON.stringify(reads));return true}catch(e){return false}}
   const dropReads=()=>{reads=reads.filter(r=>svcs.some(s=>s.id===r.svcId));saveReads()};
   const readsOf=s=>reads.filter(r=>r.svcId===s.id).sort((a,b)=>a.month<b.month?-1:1);
-  const TEST_DATE=(()=>{try{return localStorage.getItem("homelog.testDate")}catch(e){return null}})();
+  /* «Тест: 1-ше число» — лише в артефакті на claude.ai; у застосунку (GitHub Pages / на екрані «Додому») його немає */
+  const PROD=/\.github\.io$/i.test(location.hostname)||matchMedia("(display-mode: standalone)").matches;
+  if(PROD)try{localStorage.removeItem("homelog.testDate")}catch(e){}
+  const TEST_DATE=PROD?null:(()=>{try{return localStorage.getItem("homelog.testDate")}catch(e){return null}})();
   const nowYm=()=>{const d=TEST_DATE?new Date(TEST_DATE):new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
   const MON=["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"];
   const monName=ym=>MON[+ym.slice(5)-1]+" "+ym.slice(0,4);
@@ -866,32 +871,33 @@ window.applyTheme(window.THEME());
   const syncTxt=c=>{const t=c.last?new Date(c.last).toLocaleString("uk-UA",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
     return c.status==="sync"?"Синхронізую…":c.status==="offline"?"Офлайн: зміни збережені на пристрої й підуть, щойно з’явиться інтернет":c.status==="error"?"Помилка синхронізації: "+c.error:t?"Усе синхронізовано · "+t:"Готую синхронізацію…"};
   let memCache=null;
-  function renderSync(){const box=document.getElementById("syncProf");if(!box)return;const C=window.HLCloud,c=C&&C.state();
-    let html='<h2>Синхронізація</h2>';
-    if(!C)html+='<section class="card sync-card"><div class="sync-row">'+CLOUD_IC+'<span><b>Хмара й доступ родини</b><small>Вхід через Google і спільний доступ працюють у застосунку HomeLOG. Тут дані зберігаються лише на цьому пристрої.</small></span></div></section>';
-    else if(!c.user)html+='<section class="card sync-card"><div class="sync-row">'+CLOUD_IC+'<span><b>Дані на всіх пристроях</b><small>Увійди через Google — показники, фото й оплати збережуться в хмарі й будуть однакові на телефоні, комп’ютері та в дружини.</small></span></div><button type="button" class="btn google" id="syncIn">'+GOOGLE_IC+'Увійти через Google</button></section>';
+  /* Налаштування → «Акаунт», як у CarLOG: вхід через Google, стан синхронізації, доступ родини */
+  function accountSheet(){sheet("Акаунт",'<div id="accBox" class="acc-box"></div>',el=>{renderSync();back(settingsSheet)})}
+  function renderSync(){const box=document.getElementById("accBox");if(!box)return;const C=window.HLCloud,c=C&&C.state();if(!C)return;
+    let html='';
+    if(!c.user)html+='<section class="card sync-card"><div class="sync-row">'+CLOUD_IC+'<span><b>Дані на всіх пристроях</b><small>Увійди через Google — показники, фото й оплати збережуться в хмарі й будуть однакові на телефоні, комп’ютері та в дружини.</small></span></div><button type="button" class="btn google" id="syncIn">'+GOOGLE_IC+'Увійти через Google</button></section>';
     else{html+='<section class="card sync-card"><div class="sync-row">'+CLOUD_IC+'<span><b>'+esc(c.user.email)+'</b><small class="'+(c.status==="error"?"err":"")+'">'+esc(syncTxt(c))+'</small></span><button type="button" class="lnk" id="syncNow">Оновити</button></div>'+
         '<button type="button" class="lnk sync-out" id="syncOut">Вийти з акаунта</button></section>';
       if(c.home&&c.home.role==="owner"){const ms=memCache||[];
-        html+='<h2 class="sync-h">Доступ родини</h2><section class="card sync-card">'+(ms.length?ms.map(m=>'<div class="sync-row">'+USERS_IC+'<span><b>'+esc(m.email)+'</b><small>Бачить і змінює все</small></span><button type="button" class="lnk danger-t" data-unmem="'+esc(m.email)+'">Прибрати</button></div>').join(""):'<div class="sync-row">'+USERS_IC+'<span><b>Поки доступ лише в тебе</b><small>Додай Google-пошту дружини — вона увійде в HomeLOG і побачить те саме наживо.</small></span></div>')+
+        html+='<h4 class="sync-h">Доступ родини</h4><section class="card sync-card">'+(ms.length?ms.map(m=>'<div class="sync-row">'+USERS_IC+'<span><b>'+esc(m.email)+'</b><small>Бачить і змінює все</small></span><button type="button" class="lnk danger-t" data-unmem="'+esc(m.email)+'">Прибрати</button></div>').join(""):'<div class="sync-row">'+USERS_IC+'<span><b>Поки доступ лише в тебе</b><small>Додай Google-пошту дружини — вона увійде в HomeLOG і побачить те саме наживо.</small></span></div>')+
           '<form class="f sync-add" id="memForm" novalidate><label>Google-пошта<input name="email" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name@gmail.com" aria-describedby="m-err"><span class="err" id="m-err" hidden></span></label><button type="submit" class="btn">Відкрити доступ</button></form></section>'}
       else if(c.home)html+='<p class="sync-note">Ти в спільному домі: бачиш і змінюєш ті самі дані, що й власник.</p>'}
     box.innerHTML=html;
     const q=x=>box.querySelector(x);
     if(q("#syncIn"))q("#syncIn").onclick=()=>C.signIn().catch(e=>toast("Не вдалося увійти: "+(e.message||e)));
     if(q("#syncNow"))q("#syncNow").onclick=()=>C.syncNow();
-    if(q("#syncOut"))q("#syncOut").onclick=()=>sheet("Вийти з акаунта?",'<p class="del-t"><b>'+esc(c.user.email)+'</b><small>Дані лишаться на цьому пристрої, але більше не синхронізуватимуться, доки не увійдеш знову.</small></p><div class="actions del-a"><button type="button" class="btn ghost" data-x="cancel">Залишитись</button><button type="button" class="btn danger" id="outYes">Вийти</button></div>',el=>{
-      el.querySelector("#outYes").onclick=async()=>{await C.signOut();memCache=null;close();renderSync();toast("Ти вийшов з акаунта")}});
+    if(q("#syncOut"))q("#syncOut").onclick=()=>{sheet("Вийти з акаунта?",'<p class="del-t"><b>'+esc(c.user.email)+'</b><small>Дані лишаться на цьому пристрої, але більше не синхронізуватимуться, доки не увійдеш знову.</small></p><div class="actions del-a"><button type="button" class="btn ghost" data-x="cancel">Залишитись</button><button type="button" class="btn danger" id="outYes">Вийти</button></div>',el=>{
+      el.querySelector("#outYes").onclick=async()=>{await C.signOut();memCache=null;close();toast("Ти вийшов з акаунта")}});back(accountSheet)}
     box.querySelectorAll("[data-unmem]").forEach(b=>b.onclick=async()=>{try{await C.removeMember(b.dataset.unmem);toast("Доступ прибрано");loadMem()}catch(e){toast("Не вдалося: "+(e.message||e))}});
     const f=q("#memForm");if(f)f.addEventListener("submit",async e=>{e.preventDefault();const i=f.elements.email,er=f.querySelector("#m-err"),v=i.value.trim().toLowerCase();
       if(!/^\S+@\S+\.\S+$/.test(v)){er.textContent="Впиши пошту повністю, наприклад name@gmail.com";er.hidden=false;i.setAttribute("aria-invalid","true");i.focus();return}
       try{await C.addMember(v);toast("Доступ відкрито");loadMem()}catch(err){er.textContent="Не вдалося: "+(err.message||err);er.hidden=false}});
   }
   async function loadMem(){const C=window.HLCloud,c=C&&C.state();if(!c||!c.home||c.home.role!=="owner")return;try{memCache=await C.members()}catch(e){}renderSync()}
-  window.HL_syncUI=()=>{const C=window.HLCloud;if(!C)return;C.onChange(()=>{const box=document.getElementById("syncProf");
+  window.HL_syncUI=()=>{const C=window.HLCloud;if(!C)return;C.onChange(()=>{const box=document.getElementById("accBox");
       /* поле пошти не перемальовуємо, поки в ньому пишуть */if(box&&box.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;renderSync()});
     C.ready.then(loadMem);renderSync()};
-  setTimeout(()=>{renderSync();if(window.HLCloud)window.HL_syncUI()},0);
+  setTimeout(()=>{if(window.HLCloud)window.HL_syncUI()},0);
   function renderSvcs(){
     const h=homes.find(x=>x.id===activeId),all=h?svcs.filter(s=>s.homeId===h.id):[],met=all.filter(s=>s.mode==="meter");
     /* на «Лічильниках» картка показує останні показники, натискання — ввести нові */
