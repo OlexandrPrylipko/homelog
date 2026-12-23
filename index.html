@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#F2F4F6;--surface:#FFFFFF;--ink:#17202A;--muted:#5C6773;--line:#D9DEE4;--accent:#1D4F7C;--brand:#1D4F7C;
   --body:"Inter",-apple-system,system-ui,"Segoe UI",sans-serif;color-scheme:light}
@@ -253,6 +254,7 @@ main{max-width:620px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-rig
 .hist-h,.sv-h{margin-top:18px!important}.sv-h:first-child{margin-top:0!important}
 .hist{padding:2px 16px;display:grid}
 div.hist-r{cursor:default}.hist-r[data-rd]{cursor:pointer}
+div.hist-r{cursor:default}
 .hist-r{font:inherit;color:var(--ink);display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;background:none;border:0;text-align:left;cursor:pointer}
 .hist-r+.hist-r{border-top:1px solid var(--line)}
 .hist-ph{display:inline-flex;vertical-align:-2px;margin-left:6px}.hist-ph svg{width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linejoin:round}
@@ -277,8 +279,62 @@ div.hist-r{cursor:default}.hist-r[data-rd]{cursor:pointer}
 .rv-a{display:flex;flex-direction:column;gap:8px}.rv-a .btn{width:100%;margin:0}
 .hist-r>svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hist-n{flex:1;min-width:0}.hist-n b{display:block;font-size:16px;font-weight:600}.hist-n small{display:block;margin-top:2px;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hist-n .hist-rd{margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo-z{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mo-z>span{font-weight:600;color:var(--ink)}
 .hist-v{flex:none;display:grid;justify-items:end;gap:2px}.hist-v b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.hist-v small{font-size:13px;color:var(--muted);white-space:nowrap}
+/* «Аналітика» */
+.an{display:grid;gap:12px;padding-bottom:8px}.an>h2{margin:0;font-size:20px}.an .an-h2{margin:10px 0 0;font-size:18px}
+.an-kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}.an-kpi .an-main{grid-column:1/-1}.an-main b{font-size:24px!important}
+.an-bar.cur i{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent) 30%,transparent) 0 4px,transparent 4px 8px);outline:1px dashed color-mix(in srgb,var(--accent) 50%,transparent)}
+.an-note{font-size:12.5px;color:var(--muted);margin-top:-4px}
+.an-mh .svc-i svg{width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.an-kpi .card{padding:12px;display:grid;gap:4px;min-width:0;margin:0}.an-kpi small{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.an-kpi b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}.an-d{font-size:12px;color:var(--muted)}
+.an-d.up{color:light-dark(#B3261E,#FF8A80)}.an-d.down{color:light-dark(#18794E,#5BD39A)}
+.an-card{padding:14px 16px;margin:0;display:grid;gap:12px}.an-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}.an-h b{font-size:16px}.an-h small{font-size:13px;color:var(--muted)}
+.an-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;height:170px;align-items:end}
+.an-bar{font:inherit;height:100%;display:grid;grid-template-rows:auto 1fr auto;align-items:end;justify-items:center;gap:4px;padding:0;background:none;border:0;cursor:pointer;color:var(--muted)}
+.an-bar:disabled{cursor:default}
+.an-bar i{display:block;width:100%;max-width:38px;border-radius:8px 8px 3px 3px;background:color-mix(in srgb,var(--accent) 28%,transparent);align-self:end;transition:background .15s}
+.an-bar.on i{background:var(--accent)}.an-bar em{font-style:normal;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums}.an-bar.on em,.an-bar.on small{color:var(--ink);font-weight:700}
+.an-bar small{font-size:12px}.an-bar:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.an-bar{grid-template-rows:16px minmax(0,1fr) 16px}
+.an-cat{display:flex;align-items:center;gap:12px}.an-ci{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.an-ci svg{width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.an-cn{flex:1;min-width:0;display:grid;gap:6px}.an-cn>span:first-child{display:flex;justify-content:space-between;gap:8px}.an-cn b{font-size:15px;font-weight:600}.an-cn em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.an-track{height:6px;border-radius:99px;background:var(--line);overflow:hidden}.an-track i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.an-cat>small{flex:none;width:38px;text-align:right;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.an-mh{display:flex;align-items:center;gap:12px}.an-mh .svc-i{width:40px;height:40px}.an-mh>span:last-child{display:grid;gap:2px}.an-mh b{font-size:16px}.an-mh small{font-size:13px;color:var(--muted)}
+.an-spark{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;height:84px;align-items:end}
+.an-sb{height:100%;display:grid;grid-template-rows:minmax(0,1fr) 16px;justify-items:center;align-items:end;gap:4px}
+.an-sb i{display:block;width:100%;max-width:30px;border-radius:6px 6px 2px 2px;background:color-mix(in srgb,var(--accent) 28%,transparent)}.an-sb.on i{background:var(--accent)}
+.an-sb small{font-size:11.5px;color:var(--muted)}
+
+.hist-m{padding:0 16px}.hm+.hm{border-top:1px solid var(--line)}
+.hm-h{font:inherit;color:var(--ink);display:flex;align-items:center;gap:12px;width:100%;padding:14px 0;background:none;border:0;text-align:left;cursor:pointer}
+.hm-h .hist-n b{font-size:16.5px;font-weight:700}
+.hm-sum{flex:none;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hm-chev{width:20px;height:20px;flex:none;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.hm-h[aria-expanded=true] .hm-chev{transform:rotate(180deg)}
+.hm-list{margin:0 0 6px;padding:0 12px;border-radius:12px;background:var(--bg)}
+.hm-list .hist-r{padding:11px 0}.hm-list .hist-r+.hist-r{border-top:1px dashed var(--line)}
+.hm-list .hist-n b,.hm-list .hist-v b{font-size:15px}
 .mo-payall{min-height:52px;font-size:16px;border-radius:14px}
+/* «Майбутні платежі» як квитанція */
+.rcpt{position:relative;background:var(--surface);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;padding:0 0 14px;
+  -webkit-mask:radial-gradient(circle 7px at 50% 100%,#0000 96%,#000) 50% 100%/18px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,#0000 96%,#000) 50% 100%/18px 100% repeat-x}
+.rc-head{position:relative;display:grid;gap:2px;padding:16px 18px 16px;border-bottom:2px dashed var(--line)}
+.rc-head::before,.rc-head::after{content:"";position:absolute;bottom:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.rc-head::before{left:-11px}.rc-head::after{right:-11px}
+.rc-k{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rc-head b{font-size:20px;line-height:1.25}.rc-head small{font-size:13.5px;color:var(--muted)}
+.rc-body{padding:4px 4px 0}
+.rcpt .mo.card{background:none;border:0;border-radius:12px}
+.rcpt .mo.card+.mo.card{border-top:1px dashed var(--line);border-radius:0}
+.rcpt .mo-tap:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.rc-foot{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:12px;row-gap:4px;margin:4px 18px 0;padding:14px 0 10px;border-top:2px dashed var(--line)}
+.rc-foot span{font-size:15px;font-weight:600}.rc-foot b{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.rc-foot small{grid-column:1/-1;font-size:13px;color:var(--muted)}
 .mo.mo-fx{grid-template-columns:auto minmax(0,1fr) auto auto}
 .mo-fx>.mo-a{grid-row:1/3;grid-column:3;align-self:start;justify-items:end;gap:6px;margin-top:-2px}
 .mo-fx>.mo-pay{grid-row:1/3;grid-column:4;align-self:center}
@@ -467,6 +523,7 @@ window.applyTheme(window.THEME());
     </div>
   </section>
   <section id="view-analytics" data-view="analytics" hidden>
+    <div class="an" id="anBox" hidden></div>
     <div class="empty">
       <img class="empty-img wi-l" src="img/analytics-light.jpg" alt="" width="900" height="742">
       <img class="empty-img wi-d" src="img/analytics-dark.jpg" alt="" width="900" height="742">
@@ -541,14 +598,15 @@ window.applyTheme(window.THEME());
     {code:"light",name:"Світла",ico:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'},
     {code:"dark",name:"Чорна",ico:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'}];
   /* Версія — як у CarLOG: 0.x.y, історія змін тут і в README.md */
-  const APP_VER="0.4.4";
+  const APP_VER="0.5.0";
   const CHANGELOG=[
+    {v:"0.5.0",d:"23 грудня 2026",items:["Аналітика: підсумки за останній завершений місяць із порівнянням, середнє за місяць і сума за рік; витрати по місяцях стовпчиками (натисни — побачиш структуру місяця); споживання за кожним лічильником.","«Майбутні платежі» у вигляді квитанції: шапка з місяцем і адресою, позиції через пунктир, «Разом до сплати» внизу.","Історія оплат по місяцях: місяць із кількістю оплат і сумою розгортається списком; оплати за лічильником відкривають показники й фото, «Скасувати оплату» прибрано.","«Історія подач» тепер «Історія показників»; дата й показники — окремими рядками, у дво- і тризонних лічильників кожна зона окремим рядком."]},
     {v:"0.4.4",d:"23 грудня 2026",items:["«Акаунт»: стан синхронізації тепер у картці з фото й поштою; «Оновити» — іконкою з круговими стрілками (крутиться під час синхронізації).","«Доступ родини»: «+» біля заголовка відкриває поле для пошти з кнопкою «Відкрити доступ»; «Прибрати» — іконкою кошика."]},
     {v:"0.4.3",d:"23 грудня 2026",items:["«Доступ родини»: біля кожної пошти статус — «Запрошено, ще не входили» або «Підключено» з датою першого входу.","Налаштування → «Акаунт» показує короткий статус («Синхронізовано», «Офлайн», «Помилка», «Увійти») замість обрізаної пошти."]},
     {v:"0.4.2",d:"23 грудня 2026",items:["Вікно «Акаунт» як у CarLOG: аватарка й ім’я з Google, стан синхронізації з кольоровою позначкою, доступ родини окремими рядками, «Вийти з акаунта» внизу.","Виправлено помилку першого входу «new row violates row-level security policy» під час створення дому в хмарі."]},
     {v:"0.4.1",d:"23 грудня 2026",items:["Вхід через Google переїхав у Налаштування → «Акаунт», як у CarLOG: там же стан синхронізації, вихід і «Доступ родини».","«Тест: 1-ше число» лишився тільки в тестовій версії на claude.ai — у застосунку його більше немає."]},
-    {v:"0.4.0",d:"23 грудня 2026",items:["Синхронізація: вхід через Google — житло, послуги, показники, оплати й фото лічильників зберігаються в хмарі (Supabase) і однакові на всіх пристроях. Без входу все працює, як раніше, лише на пристрої.","Доступ родини: у «Профілі» додай Google-пошту — людина увійде в HomeLOG і бачитиме й змінюватиме ті самі дані наживо.","Фото лічильника у формі показників: фото прив’язується до переданих показників, його видно в «Історії подач» і ним можна поділитися, наприклад з управляючою компанією.","Розпізнавання фото, як у CarLOG: Google Gemini з власним безкоштовним ключем (Налаштування → «Розпізнавання фото») сам вписує поточні показники.","Вибір лічильника: «Останні передані показники» цифрами, як одометр у CarLOG."]},
-    {v:"0.3.0",d:"23 грудня 2026",items:["Послуги: світло, газ, вода, опалення, інтернет, сміття, ЖКГ, мобільний, інше. Розрахунок за лічильником (одно-, дво-, тризонний), фіксована або щомісяця різна сума.","Мобільний та інтернет — завжди фіксована сума; ЖКГ — завжди різна сума з вибором, за який місяць рахунок (зазвичай попередній).","Газ: доставка рахується за кожен спожитий м³ і після внесення показників показується окремою позицією.","«Дім» → «Майбутні платежі»: нова послуга чекає 1-го числа наступного місяця; з 1-го — «Потрібні показники» / «Потрібна сума» або «До сплати» із сумою. Під назвою — попередній → поточний показник і формула розрахунку.","Кнопка «Оплатити <сума>» позначає оплаченим усе за місяць; оплачене йде в «Історію оплат» на «Домі» (там же можна скасувати оплату).","Вкладка «Лічильники» тепер «Послуги»: картки лічильників (попередній, поточний, спожито, «Подати»), «Інші послуги» та «Історія подач» — лише показники, без сум.","Внесені показники можна видалити; список місяця сам оновлюється, коли повертаєшся в застосунок або настає новий місяць.","«Профіль» → «Діючі тарифи»: тарифи послуг з лічильником і доставка газу, їх можна змінити.","«Аналітика»: підказка, що цифри з’являться після першої оплати.","Налаштування → «Тест: 1-ше число» — перевірити, як виглядатиме 1-ше число наступного місяця.","Дрібні правки верстки: кнопки у вікнах, однакова ширина блоків на широкому екрані."]},
+    {v:"0.4.0",d:"23 грудня 2026",items:["Синхронізація: вхід через Google — житло, послуги, показники, оплати й фото лічильників зберігаються в хмарі (Supabase) і однакові на всіх пристроях. Без входу все працює, як раніше, лише на пристрої.","Доступ родини: у «Профілі» додай Google-пошту — людина увійде в HomeLOG і бачитиме й змінюватиме ті самі дані наживо.","Фото лічильника у формі показників: фото прив’язується до переданих показників, його видно в «Історії показників» і ним можна поділитися, наприклад з управляючою компанією.","Розпізнавання фото, як у CarLOG: Google Gemini з власним безкоштовним ключем (Налаштування → «Розпізнавання фото») сам вписує поточні показники.","Вибір лічильника: «Останні передані показники» цифрами, як одометр у CarLOG."]},
+    {v:"0.3.0",d:"23 грудня 2026",items:["Послуги: світло, газ, вода, опалення, інтернет, сміття, ЖКГ, мобільний, інше. Розрахунок за лічильником (одно-, дво-, тризонний), фіксована або щомісяця різна сума.","Мобільний та інтернет — завжди фіксована сума; ЖКГ — завжди різна сума з вибором, за який місяць рахунок (зазвичай попередній).","Газ: доставка рахується за кожен спожитий м³ і після внесення показників показується окремою позицією.","«Дім» → «Майбутні платежі»: нова послуга чекає 1-го числа наступного місяця; з 1-го — «Потрібні показники» / «Потрібна сума» або «До сплати» із сумою. Під назвою — попередній → поточний показник і формула розрахунку.","Кнопка «Оплатити <сума>» позначає оплаченим усе за місяць; оплачене йде в «Історію оплат» на «Домі» (там же можна скасувати оплату).","Вкладка «Лічильники» тепер «Послуги»: картки лічильників (попередній, поточний, спожито, «Подати»), «Інші послуги» та «Історія показників» — лише показники, без сум.","Внесені показники можна видалити; список місяця сам оновлюється, коли повертаєшся в застосунок або настає новий місяць.","«Профіль» → «Діючі тарифи»: тарифи послуг з лічильником і доставка газу, їх можна змінити.","«Аналітика»: підказка, що цифри з’являться після першої оплати.","Налаштування → «Тест: 1-ше число» — перевірити, як виглядатиме 1-ше число наступного місяця.","Дрібні правки верстки: кнопки у вікнах, однакова ширина блоків на широкому екрані."]},
     {v:"0.2.0",d:"22 грудня 2026",items:[
       "Додавання житла: країна, місто або село, вулиця й номер будинку, квартира (необов’язково). Адреси поки зберігаються лише на цьому пристрої.",
       "«Дім»: список «Моє житло». Нова адреса одразу активна й показується в хедері; щоб перемкнутися, натисніть на іншу картку.",
@@ -572,12 +630,56 @@ window.applyTheme(window.THEME());
     sheet("Що нового",'<div class="clog">'+CHANGELOG.map(r=>'<section><h4>'+r.v+' <span>— '+r.d+'</span></h4><ul>'+r.items.map(i=>'<li>'+esc(i)+'</li>').join("")+'</ul></section>').join("")+'</div>');
   }
   const themeName=()=>({system:"Як у системі",light:"Світла",dark:"Чорна"})[window.THEME()];
+  /* ---- «Тестові дані» (лише в артефакті): приклад з усіма статусами; власні дані відкладаються й повертаються ---- */
+  const DEMO_BAK="homelog.demoBackup",DEMO_KEYS=["homelog.homes","homelog.activeHome","homelog.services","homelog.readings","homelog.paid","homelog.amounts","homelog.testDate"];
+  function demoData(){const d=new Date(),y=d.getFullYear(),m=d.getMonth(),Y=(yy,mm)=>yy+"-"+String(mm+1).padStart(2,"0");
+    const nx=new Date(y,m+1,1),cur=Y(nx.getFullYear(),nx.getMonth()),pv=Y(y,m),pp=Y(new Date(y,m-1,1).getFullYear(),new Date(y,m-1,1).getMonth());   /* «сьогодні» = 2-ге наступного місяця */
+    const old=Date.parse(new Date(y,m-7,1).toISOString()).toString(36),fresh=new Date(nx.getFullYear(),nx.getMonth(),2,9).getTime().toString(36),id=k=>old+k;
+    const hist=[5,4,3,2,1,0].map(k=>{const t=new Date(y,m-k,1);return Y(t.getFullYear(),t.getMonth())});   /* півроку історії */
+    const LU=[205,190,198,226,244,232],GU=[16,14,21,46,94,102],HS=[1380,1395,1410,1440,1468.54,1468.54],heat=ym=>[10,11,12,1,2,3,4].includes(+ym.slice(5));
+    const S=[{id:id("mob1"),homeId:"dh",type:"mob",mode:"fixed",amount:450,operator:"Lifecell",person:"Інна, Ілля, Слава"},
+      {id:id("net1"),homeId:"dh",type:"net",mode:"fixed",amount:250,operator:"Кристал"},
+      {id:id("lgt1"),homeId:"dh",type:"light",mode:"meter",zones:1,tariff:4.32,start:16200},
+      {id:id("gas1"),homeId:"dh",type:"gas",mode:"meter",tariff:7.96,delivery:1.788,start:33200},
+      {id:id("hou1"),homeId:"dh",type:"house",mode:"var",operator:"ОСББ «Миру 10»"},
+      {id:id("hea1"),homeId:"dh",type:"heat",mode:"var",operator:"Теплоенерго"},
+      {id:id("trs1"),homeId:"dh",type:"trash",mode:"fixed",amount:85,operator:"Комунсервіс"},
+      {id:fresh+"wat1",homeId:"dh",type:"water",mode:"meter",tariff:30.5,start:412},
+      {id:id("lz21"),homeId:"dh",type:"light",name:"Світло 2 зони",mode:"meter",zones:2,zk:[1,.5],tariff:4.32,zs:[8200,4100]},
+      {id:id("lz31"),homeId:"dh",type:"light",name:"Світло 3 зони",mode:"meter",zones:3,zk:[1.5,1,.4],tariff:4.32,zs:[3100,5200,4300]}];
+    const R=[],P={},A={},r2=v=>Math.round(v*100)/100;let lc=16200,gc=33200;
+    /* багатозонні: показники кожної зони й тариф зони = базовий × коефіцієнт */
+    const Z2=[[150,80],[140,75],[145,78],[165,90],[180,100],[172,96]],Z3=[[58,92,70],[52,88,66],[55,90,68],[64,101,79],[71,112,88],[68,107,84]];
+    let z2=[8200,4100],z3=[3100,5200,4300];
+    const zRead=(rid,svc,ym,date,c,us,k)=>{const z=c.map((v,j)=>({prev:v,cur:v+us[j],tariff:r2(4.32*k[j])}));R.push({id:rid,svcId:svc,month:ym,date,z,sum:r2(z.reduce((a,p)=>a+(p.cur-p.prev)*p.tariff,0))});return z.map(p=>p.cur)};
+    hist.forEach((ym,i)=>{const lu=LU[i],gu=GU[i];
+      z2=zRead("dz2"+i,id("lz21"),ym,ym+"-01T10:10:00Z",z2,Z2[i],[1,.5]);z3=zRead("dz3"+i,id("lz31"),ym,ym+"-01T10:15:00Z",z3,Z3[i],[1.5,1,.4]);
+      P[id("lz21")+"|"+ym]=P[id("lz31")+"|"+ym]=ym+"-10T12:00:00Z";
+      R.push({id:"dl"+i,svcId:id("lgt1"),month:ym,date:ym+"-01T10:00:00Z",prev:lc,cur:lc+lu,tariff:4.32,delivery:0,sum:r2(lu*4.32)});lc+=lu;
+      R.push({id:"dg"+i,svcId:id("gas1"),month:ym,date:ym+"-01T10:05:00Z",prev:gc,cur:gc+gu,tariff:7.96,delivery:1.788,sum:r2(gu*(7.96+1.788))});gc+=gu;
+      const pd=ym+"-10T12:00:00Z";for(const k of ["mob1","net1","lgt1","gas1","hou1","trs1"])P[id(k)+"|"+ym]=pd;P[id("gas1")+"~d|"+ym]=pd;
+      A[id("hou1")+"|"+ym]={sum:HS[i],for:ym};if(heat(ym)){P[id("hea1")+"|"+ym]=pd;A[id("hea1")+"|"+ym]={sum:2310,for:ym}}});
+    zRead("dz39",id("lz31"),cur,cur+"-02T08:35:00Z",z3,[66,104,81],[1.5,1,.4]);   /* 3 зони: показники вже є — «До сплати»; 2 зони — «Потрібні показники» */
+    R.push({id:"dg9",svcId:id("gas1"),month:cur,date:cur+"-02T08:30:00Z",prev:gc,cur:gc+108,tariff:7.96,delivery:1.788,sum:r2(108*(7.96+1.788))});
+    P[id("net1")+"|"+cur]=cur+"-02T08:00:00Z";P[id("trs1")+"|"+cur]=cur+"-02T08:00:00Z";   /* уже оплачено цього місяця */
+    A[id("hea1")+"|"+cur]={sum:2475.6,for:pv};   /* опалення: суму внесено — «До сплати»; ЖКГ — «Потрібна сума» */
+    return{"homelog.homes":[{id:"dh",country:"Україна",city:"Борова",street:"Миру 10",apt:"21"}],"homelog.activeHome":"dh","homelog.services":S,"homelog.readings":R,"homelog.paid":P,"homelog.amounts":A,
+      "homelog.testDate":new Date(nx.getFullYear(),nx.getMonth(),2,9).toISOString()}}
+  function demoSheet(){const on=!!localStorage.getItem(DEMO_BAK);
+    sheet("Тестові дані",'<p class="del-t"><b>'+(on?'Зараз показано приклад':'Приклад з усіма статусами')+'</b><small>'+(on?'Твої дані відкладені й чекають. «Повернути мої дані» поставить їх назад, а приклад зникне.':'«Майбутні платежі» на 2-ге число наступного місяця: «Потрібні показники», «Потрібна сума», «До сплати» (фіксовані, газ із доставкою, опалення з внесеною сумою), уже оплачені й нова послуга, плюс історія за два місяці. Твої дані відкладуться й повернуться однією кнопкою.')+'</small></p>'+
+      '<div class="actions del-a"><button type="button" class="btn ghost" data-x="cancel">Закрити</button><button type="button" class="btn" id="demoGo">'+(on?'Повернути мої дані':'Показати приклад')+'</button></div>',el=>{
+      el.querySelector("#demoGo").onclick=()=>{try{
+        if(on){const b=JSON.parse(localStorage.getItem(DEMO_BAK));DEMO_KEYS.forEach(k=>{if(b[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,b[k])});localStorage.removeItem(DEMO_BAK)}
+        else{const b={};DEMO_KEYS.forEach(k=>b[k]=localStorage.getItem(k));localStorage.setItem(DEMO_BAK,JSON.stringify(b));const d=demoData();
+          DEMO_KEYS.forEach(k=>localStorage.setItem(k,k==="homelog.testDate"?d[k]:JSON.stringify(d[k])))}
+      }catch(e){toast("Не вдалося: "+(e.message||e));return}location.reload()}});back(settingsSheet)}
   function settingsSheet(){
     sheet("Налаштування",'<section class="card set-card"><button type="button" class="set-row" id="setTheme"><span>Тема</span><b>'+themeName()+'</b>'+CHEV+'</button>'+(window.HLCloud?'<button type="button" class="set-row" id="setAcc"><span>Акаунт</span><b>'+(()=>{const c=HLCloud.state();return !c.user?"Увійти":c.status==="error"?"Помилка":c.status==="offline"?"Офлайн":"Синхронізовано"})()+'</b>'+CHEV+'</button>':'')+'<button type="button" class="set-row" id="setAi"><span>Розпізнавання фото</span><b>'+(gemKey()?"Увімкнено":"Вимкнено")+'</b>'+CHEV+'</button><button type="button" class="set-row" id="setAbout"><span>Про додаток</span><b></b>'+CHEV+'</button></section>'+
-      (PROD?'':'<section class="card set-card" style="margin-top:14px"><button type="button" class="set-row" id="setTest"><span>Тест: 1-ше число</span><b>'+(localStorage.getItem("homelog.testDate")?"Увімкнено":"Вимкнено")+'</b>'+CHEV+'</button></section>'),
+      (PROD?'':'<section class="card set-card" style="margin-top:14px"><button type="button" class="set-row" id="setTest"><span>Тест: 1-ше число</span><b>'+(localStorage.getItem("homelog.testDate")?"Увімкнено":"Вимкнено")+'</b>'+CHEV+'</button><button type="button" class="set-row" id="setDemo"><span>Тестові дані</span><b>'+(localStorage.getItem(DEMO_BAK)?"Увімкнено":"Вимкнено")+'</b>'+CHEV+'</button></section>'),
       el=>{el.querySelector("#setTheme").onclick=()=>themeSheet();el.querySelector("#setAbout").onclick=()=>aboutSheet();el.querySelector("#setAi").onclick=()=>aiSheet(settingsSheet);
         /* тестовий режим: застосунок думає, що вже 1-ше число наступного місяця */
         const acc=el.querySelector("#setAcc");if(acc)acc.onclick=accountSheet;
+        if(el.querySelector("#setDemo"))el.querySelector("#setDemo").onclick=demoSheet;
         if(el.querySelector("#setTest"))el.querySelector("#setTest").onclick=()=>{try{if(localStorage.getItem("homelog.testDate"))localStorage.removeItem("homelog.testDate");else{const d=new Date();localStorage.setItem("homelog.testDate",new Date(d.getFullYear(),d.getMonth()+1,1,9).toISOString())}}catch(e){}location.reload()}});
   }
 
@@ -926,6 +1028,39 @@ window.applyTheme(window.THEME());
       /* поле пошти не перемальовуємо, поки в ньому пишуть */if(box&&box.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;renderSync()});
     C.ready.then(loadMem);renderSync()};
   setTimeout(()=>{if(window.HLCloud)window.HL_syncUI()},0);
+  /* ---------- «Аналітика»: витрати по місяцях, структура за місяць, споживання за лічильниками ---------- */
+  let anSel=null;
+  const addYm=(ym,k)=>{const d=new Date(+ym.slice(0,4),+ym.slice(5)-1+k,1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+  const MON_S=["січ","лют","бер","кві","тра","чер","лип","сер","вер","жов","лис","гру"];
+  function renderAnalytics(h,all){const box=document.getElementById("anBox"),empty=document.querySelector("#view-analytics .empty");
+    const rows=h?payRows(all):[];box.hidden=!rows.length;empty.hidden=!!rows.length;if(!rows.length){box.innerHTML="";return}
+    const c=curOf(h),M=v=>Number(v).toLocaleString("uk-UA",{maximumFractionDigits:0})+" "+c,M2=v=>Number(v).toLocaleString("uk-UA",{maximumFractionDigits:2})+" "+c;
+    const by={};rows.forEach(x=>{by[x.key]=(by[x.key]||0)+Number(x.sum||0)});
+    /* поточний місяць ще не закритий — підсумки й порівняння рахуємо за останнім завершеним */
+    const allK=Object.keys(by).sort(),now=nowYm(),done=allK.filter(k=>k<now),keys=done.length?done:allK,last=keys[keys.length-1],top=allK[allK.length-1],months=[];for(let k=5;k>=0;k--)months.push(addYm(top,-k));
+    if(!anSel||!by[anSel])anSel=last;
+    const prev=by[addYm(last,-1)],dl=prev?Math.round((by[last]-prev)/prev*100):null,avg=keys.reduce((a,k)=>a+by[k],0)/keys.length,yr=last.slice(0,4),ytot=keys.filter(k=>k.startsWith(yr)).reduce((a,k)=>a+by[k],0);
+    const max=Math.max(...months.map(m=>by[m]||0),1);
+    /* структура вибраного місяця за типом послуги (газ разом із доставкою) */
+    const cat={};rows.filter(x=>x.key===anSel).forEach(x=>{const n=(SVC[x.s.type]||SVC.other).n;cat[n]=cat[n]||{n,t:x.s.type,v:0};cat[n].v+=Number(x.sum||0)});
+    const cats=Object.values(cat).sort((a,b)=>b.v-a.v),ctot=cats.reduce((a,x)=>a+x.v,0)||1;
+    /* споживання: лічильники з показниками — останні 6 місяців */
+    const meters=all.filter(s=>s.mode==="meter"&&readsOf(s).length);
+    const meterCard=s=>{const rs=readsOf(s),use={};rs.forEach(r=>use[r.month]=useOf(r));const lm=rs[rs.length-1].month,ms=[];for(let k=5;k>=0;k--)ms.push(addYm(lm,-k));
+      const mx=Math.max(...ms.map(m=>use[m]||0),1),vals=Object.values(use),av=vals.reduce((a,v)=>a+v,0)/vals.length,u=unitOf(s);
+      return '<section class="card an-card an-meter"><div class="an-mh"><span class="svc-i">'+svcIc(s.type)+'</span><span><b>'+esc(svcName(s))+'</b><small>'+monName(lm)+': '+fmt(use[lm])+' '+u+' · середнє '+fmt(Math.round(av*10)/10)+' '+u+'</small></span></div>'+
+        '<div class="an-spark" role="img" aria-label="Споживання '+esc(svcName(s))+' за 6 місяців">'+ms.map(m=>'<span class="an-sb'+(m===lm?' on':'')+'"><i style="height:'+Math.max(use[m]?6:0,Math.round((use[m]||0)/mx*100))+'%"></i><small>'+MON_S[+m.slice(5)-1]+'</small></span>').join("")+'</div></section>'};
+    box.innerHTML='<h2>Аналітика</h2>'+
+      '<div class="an-kpi"><section class="card an-main"><small>'+monName(last)+'</small><b>'+M(by[last])+'</b>'+(dl!=null?(dl===0?'<span class="an-d">≈ як у '+MON_S[+addYm(last,-1).slice(5)-1]+'</span>':'<span class="an-d '+(dl>0?'up':'down')+'">'+(dl>0?'▲ +':'▼ ')+dl+'% до '+MON_S[+addYm(last,-1).slice(5)-1]+'</span>'):'<span class="an-d">перший місяць</span>')+'</section>'+
+        '<section class="card"><small>Середнє за місяць</small><b>'+M(avg)+'</b><span class="an-d">за '+keys.length+' міс.</span></section>'+
+        '<section class="card"><small>За '+yr+' рік</small><b>'+M(ytot)+'</b><span class="an-d">'+keys.filter(k=>k.startsWith(yr)).length+' міс. з оплатами</span></section></div>'+
+      '<section class="card an-card"><div class="an-h"><b>Витрати по місяцях</b><small>Натисни на місяць — нижче його структура</small></div><div class="an-bars">'+
+        months.map(m=>'<button type="button" class="an-bar'+(m===anSel?' on':'')+(m>=now?' cur':'')+'" data-anm="'+m+'"'+(by[m]?'':' disabled')+' aria-pressed="'+(m===anSel)+'" aria-label="'+monName(m)+': '+(by[m]?M2(by[m]):'немає оплат')+'"><em>'+(by[m]?(Math.round(by[m]/100)/10).toLocaleString("uk-UA")+'к':'')+'</em><i style="height:'+Math.max(by[m]?4:0,Math.round((by[m]||0)/max*100))+'%"></i><small>'+MON_S[+m.slice(5)-1]+'</small></button>').join("")+'</div>'+(top>=now?'<small class="an-note">'+MON_S[+top.slice(5)-1]+' — поточний місяць, ще не всі рахунки оплачені</small>':'')+'</section>'+
+      '<section class="card an-card"><div class="an-h"><b>Структура · '+monName(anSel)+'</b><small>'+M2(by[anSel])+'</small></div>'+
+        cats.map(x=>'<div class="an-cat"><span class="an-ci">'+svcIc(x.t)+'</span><span class="an-cn"><span><b>'+esc(x.n)+'</b><em>'+M2(x.v)+'</em></span><span class="an-track"><i style="width:'+Math.max(2,Math.round(x.v/ctot*100))+'%"></i></span></span><small>'+Math.round(x.v/ctot*100)+'%</small></div>').join("")+'</section>'+
+      (meters.length?'<h2 class="an-h2">Споживання</h2>'+meters.map(meterCard).join(""):'');
+    box.querySelectorAll("[data-anm]").forEach(b=>b.onclick=()=>{anSel=b.dataset.anm;renderAnalytics(h,all)});
+  }
   function renderSvcs(){
     const h=homes.find(x=>x.id===activeId),all=h?svcs.filter(s=>s.homeId===h.id):[],met=all.filter(s=>s.mode==="meter");
     /* на «Лічильниках» картка показує останні показники, натискання — ввести нові */
@@ -939,10 +1074,10 @@ window.applyTheme(window.THEME());
       const word=m10===1&&m100!==11?"послуга":m10>=2&&m10<=4&&(m100<12||m100>14)?"послуги":"послуг";
       const sumTxt=v=>Number(v).toLocaleString("uk-UA",{maximumFractionDigits:2})+" "+c;
       const dues=[];   /* неоплачені суми цього місяця — для кнопки «Оплатити» */
-      hb.innerHTML='<div class="mo-h"><h2>Майбутні платежі</h2><span>'+n+' '+word+'</span></div>'+all.map(s=>{
+      const items=all.map(s=>{
         const meter=s.mode==="meter",fresh=(addedYm(s)||"0")>=ym;
         /* картка «Рахунок сформується 1 <наступного місяця>» — для нових послуг і для вже оплачених цього місяця */
-        const nextCard=()=>{const nx=+ym.slice(5)%12;return '<div class="card mo mo-top"><button type="button" class="mo-i" data-svc="'+esc(s.id)+'" aria-label="Редагувати: '+esc(svcName(s))+'"><span class="svc-i">'+svcIc(s.type)+'</span></button><div class="mo-t"><b>'+esc((SVC[s.type]||SVC.other).n)+'</b></div>'+'<small class="mo-n mo-full">'+((mobTitle(s)||s.name)?esc(mobTitle(s)||s.name)+'<br>':'')+'Рахунок сформується 1 '+MON_GEN[nx]+(meter?' після внесення показників':s.mode==="var"?' після внесення суми':'')+'</small></div>'}
+        const nextCard=()=>{const nx=+ym.slice(5)%12;return '<div class="card mo mo-top mo-next"><button type="button" class="mo-i" data-svc="'+esc(s.id)+'" aria-label="Редагувати: '+esc(svcName(s))+'"><span class="svc-i">'+svcIc(s.type)+'</span></button><div class="mo-t"><b>'+esc((SVC[s.type]||SVC.other).n)+'</b></div>'+'<small class="mo-n mo-full">'+((mobTitle(s)||s.name)?esc(mobTitle(s)||s.name)+'<br>':'')+'Рахунок сформується 1 '+MON_GEN[nx]+(meter?' після внесення показників':s.mode==="var"?' після внесення суми':'')+'</small></div>'}
         if(fresh)return nextCard();
         const vr=s.mode==="var",va=vr?amtVal(s.id+"|"+ym):null,r=meter?readsOf(s).find(x=>x.month===ym):null,need=(meter&&!r)||(vr&&va==null),amt=meter?(r?r.sum:null):vr?va:s.amount,paid=!need&&isPaid(s,ym);
         /* формула з тарифами, збереженими разом із показниками */
@@ -961,20 +1096,28 @@ window.applyTheme(window.THEME());
         if(fx&&s.type==="gas"&&r.delivery){const use=useOf(r),ds=Math.round(use*r.delivery*100)/100,gs=Math.round((r.sum-ds)*100)/100,dId=s.id+"~d",n0=(SVC.gas.n);
           if(paid&&paidMap[dId+"|"+ym])return nextCard();
           return fxCard(s.id,n0,rdTxt+fmt(use)+" "+unitOf(s)+" × "+fmt(partsOf(r)[0].tariff)+" "+c,gs,paid)+fxCard(dId,n0+" доставка",rdTxt+fmt(use)+" "+unitOf(s)+" × "+fmt(r.delivery)+" "+c,ds,!!paidMap[dId+"|"+ym])}
-        if(paid)return nextCard();   /* оплачене — в «Історію подач», а тут знову чекаємо 1-го числа */
-        if(fx)return fxCard(s.id,(SVC[s.type]||SVC.other).n,rdTxt+fx,amt,paid);
+        if(paid)return nextCard();   /* оплачене — в «Історію показників», а тут знову чекаємо 1-го числа */
+        /* багатозонний: кожна зона окремим рядком — «День 3468 → 3534» (саме їх вводять у банкінгу) */
+        if(fx&&partsOf(r).length>1){const ps=partsOf(r);return fxCard(s.id,s.name||(SVC[s.type]||SVC.other).n,ps.map((p,i)=>'<span class="mo-z"><span>'+ZN[ps.length][i]+'</span> '+String(p.prev)+' → '+String(p.cur)+'</span>').join(""),amt,paid)}
+        if(fx)return fxCard(s.id,s.name||(SVC[s.type]||SVC.other).n,rdTxt+fx,amt,paid);
         /* фіксована плата — так само: «До сплати» праворуч у рядку з назвою, сума під нею, провайдер під назвою; без галочок */
         if(!need&&amt!=null)return fxCard(s.id,(SVC[s.type]||SVC.other).n,vr?(sub?esc(sub)+'<br>':'')+'Рахунок за '+monName(amtFor(s.id+"|"+ym)||ym).toLowerCase():esc(sub),amt,false,vr);
         return '<div class="card mo'+(need?' mo-top mo-tap" '+(vr?'data-amt':'data-read')+'="'+esc(s.id)+'" role="button" tabindex="0" aria-label="'+(vr?'Внести суму':'Внести показники')+': '+esc(svcName(s))+'':'')+'"><button type="button" class="mo-i" data-svc="'+esc(s.id)+'" aria-label="Редагувати: '+esc(svcName(s))+'"><span class="svc-i">'+svcIc(s.type)+'</span></button><div class="mo-t"><b>'+esc((SVC[s.type]||SVC.other).n)+'</b>'+st+'</div><div class="mo-a">'+(need?'<button type="button" class="mo-st warn mo-need" '+(vr?'data-amt':'data-read')+'="'+esc(s.id)+'" aria-label="'+(vr?'Внести суму':'Внести показники')+': '+esc(svcName(s))+'">'+(vr?'Потрібна сума':'Потрібні показники')+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>':amt!=null?'<b>'+sumTxt(amt)+'</b>':'')+(sub&&!need?'<small>'+esc(sub)+'</small>':'')+'</div>'+act+(need?'<small class="mo-n mo-full">'+(sub?esc(sub)+'<br>':'')+'Рахунок сформується після внесення '+(vr?'суми':'показників')+'</small>':'')+'</div>'}).join("");
+      /* квитанція: шапка з місяцем і адресою, позиції через пунктир, унизу «Разом до сплати» і перфорація */
+      hb.innerHTML='<div class="mo-h"><h2>Майбутні платежі</h2><span>'+n+' '+word+'</span></div>'+
+        (()=>{const allNext=!/class="card mo(?![^"]*mo-next)/.test(items),rm=allNext?(+ym.slice(5)===12?(+ym.slice(0,4)+1)+'-01':ym.slice(0,5)+String(+ym.slice(5)+1).padStart(2,"0")):ym;   /* усе ще чекає 1-го — квитанція вже на наступний місяць */
+          return '<section class="rcpt" aria-label="Квитанція: '+monName(rm)+'"><div class="rc-head"><span class="rc-k">Квитанція</span><b>'+monName(rm)+'</b><small>'+esc([h.city,h.street].filter(Boolean).join(", ")+(h.apt?", кв. "+h.apt:""))+'</small></div><div class="rc-body">'+items+'</div><div class="rc-foot"></div></section>'})();
+;
       /* лічильник у заголовку — скільки карток-позицій (газ і доставка — дві) */
       {const k=hb.querySelectorAll(".mo").length,k10=k%10,k100=k%100;hb.querySelector(".mo-h span").textContent=k?k+" "+(k10===1&&k100!==11?"послуга":k10>=2&&k10<=4&&(k100<12||k100>14)?"послуги":"послуг"):"";}
-      const due=Math.round(dues.reduce((a,d)=>a+d.sum,0)*100)/100;
+      const due=Math.round(dues.reduce((a,d)=>a+d.sum,0)*100)/100,wait=hb.querySelectorAll(".mo-need").length;
+      hb.querySelector(".rc-foot").innerHTML='<span>Разом до сплати</span><b>'+(dues.length?sumTxt(due):"—")+'</b>'+(wait?'<small>Ще '+wait+' '+(wait===1?'позиція чекає':wait<5?'позиції чекають':'позицій чекають')+' на показники чи суму</small>':!dues.length?'<small>Нові рахунки — 1 '+MON_GEN[+ym.slice(5)%12]+'</small>':'');
       /* є що оплатити — внизу «Оплатити»; усе оплачено або сум ще немає — «Додати послугу» */
       hb.insertAdjacentHTML("beforeend",dues.length?'<button type="button" class="btn mo-payall" data-payall="'+esc(dues.map(d=>d.pid).join(","))+'">Оплатити '+sumTxt(due)+'</button>':'<button type="button" class="btn ghost" data-addsvc>+ Додати послугу</button>');
       hb.insertAdjacentHTML("beforeend",histHtml(h,all))}
     else hb.innerHTML="";
     /* «Лічильники»: картка з датою останніх показників, кнопкою «Подати» і трьома плитками — попередній, поточний, спожито */
-    /* вкладка «Послуги»: «Послуги з лічильниками», «Інші послуги» (фіксована плата), «Історія подач» */
+    /* вкладка «Послуги»: «Послуги з лічильниками», «Інші послуги» (фіксована плата), «Історія показників» */
     const mb=document.getElementById("svcMeters"),fix=all.filter(s=>s.mode!=="meter");mb.hidden=!all.length;
     const fixHtml=fix.length?'<h2 class="sv-h">Інші послуги</h2><section class="card hist">'+fix.map(s=>'<button type="button" class="hist-r" data-svc="'+esc(s.id)+'" aria-label="Редагувати: '+esc(svcName(s))+'">'+svcIc(s.type)+'<span class="hist-n"><b>'+esc((SVC[s.type]||SVC.other).n)+'</b>'+((mobTitle(s)||s.name)?'<small>'+esc(mobTitle(s)||s.name)+'</small>':'')+'</span><span class="hist-v">'+(s.mode==="var"?'<b>Різна</b><small>щомісяця</small>':'<b>'+Number(s.amount).toLocaleString("uk-UA",{maximumFractionDigits:2})+' '+curOf(h)+'</b><small>на місяць</small>')+'</span></button>').join("")+'</section>':'';
     mb.innerHTML=!all.length?"":(met.length?'<h2>Послуги з лічильниками</h2>':'')+met.map(s=>{const r=readsOf(s).pop(),u=unitOf(s),ps=r?partsOf(r):null,j=a=>a.map(fmt).join(" / ");
@@ -987,7 +1130,8 @@ window.applyTheme(window.THEME());
     document.querySelector("#view-meters .empty").hidden=!!all.length;
     /* «Аналітика»: послуги вже є — підказка, що цифри з’являться після першої оплати; кнопку ховаємо */
     {const ap=document.getElementById("anP"),ab=document.getElementById("goExpenses");ap.dataset.t??=ap.textContent;
-      ap.textContent=all.length?"Статистика, графіки та порівняння витрат з’являться після першої оплати послуг.":ap.dataset.t;ab.hidden=!!all.length}
+      ap.textContent=all.length?"Статистика, графіки та порівняння витрат з’являться після першої оплати послуг.":ap.dataset.t;ab.hidden=!!all.length;
+      renderAnalytics(h,all)}
     /* «Профіль» → «Діючі тарифи»: лише послуги з лічильником активного житла; немає таких — блоку немає */
     const tp=document.getElementById("tarProf");tp.hidden=!met.length;
     const c=h?curOf(h):"",extra=s=>zonesOf(s)>1?(zonesOf(s)===2?"двозонний":"тризонний"):"";
@@ -998,20 +1142,34 @@ window.applyTheme(window.THEME());
   if(TEST_DATE){const d=new Date(TEST_DATE),b=document.createElement("div");b.className="test-bar";
     b.innerHTML='<span>Тест: '+d.getDate()+' '+MON_GEN[d.getMonth()]+' '+d.getFullYear()+'</span><button type="button">Вимкнути</button>';
     b.querySelector("button").onclick=()=>{try{localStorage.removeItem("homelog.testDate")}catch(e){}location.reload()};document.querySelector("main").prepend(b)}
-  /* «Історія подач»: оплачені показники (газ — коли оплачені і газ, і доставка) та оплати фіксованих послуг, нові зверху */
+  /* «Історія показників»: оплачені показники (газ — коли оплачені і газ, і доставка) та оплати фіксованих послуг, нові зверху */
   const dmy=iso=>new Date(iso).toLocaleDateString("uk-UA",{day:"2-digit",month:"2-digit",year:"numeric"});
-  function histHtml(h,all){const c=curOf(h),rows=[];
+  /* усі оплати житла: лічильник — коли оплачено (газ — разом із доставкою), решта — з мапи оплат; key — місяць рахунку */
+  function payRows(all){const rows=[];
     all.forEach(s=>{if(s.mode==="meter")readsOf(s).forEach(r=>{if(!isPaid(s,r.month)||(s.type==="gas"&&r.delivery&&!paidMap[s.id+"~d|"+r.month]))return;
-        rows.push({t:r.date||r.month,s,key:r.month,sum:r.sum,sub:(r.date?dmy(r.date):monName(r.month))+" · "+partsOf(r).map(p=>p.prev+" → "+p.cur).join(" / "),use:"+"+fmt(useOf(r))+" "+unitOf(s)})});
-      else Object.keys(paidMap).forEach(k=>{const [id,m]=k.split("|");if(id===s.id)rows.push({t:paidMap[k],s,key:m,sum:s.mode==="var"?(amtVal(k)??0):s.amount,sub:dmy(paidMap[k])+" · за "+monName((s.mode==="var"&&amtFor(k))||m).toLowerCase(),use:""})})});
+        rows.push({t:r.date||r.month,s,r,key:r.month,sum:r.sum,sub:(r.date?dmy(r.date):monName(r.month)),rd:partsOf(r).map((p,i,a)=>(a.length>1?ZN[a.length][i]+" ":"")+p.prev+" → "+p.cur),use:"+"+fmt(useOf(r))+" "+unitOf(s)})});
+      else Object.keys(paidMap).forEach(k=>{const [id,m]=k.split("|");if(id===s.id)rows.push({t:paidMap[k],s,key:m,sum:s.mode==="var"?(amtVal(k)??0):s.amount,sub:dmy(paidMap[k])+(((s.mode==="var"&&amtFor(k))||m)!==m?" · за "+monName(amtFor(k)).toLowerCase():""),use:""})})});
+    return rows}
+  function histHtml(h,all){const c=curOf(h),rows=payRows(all);
     if(!rows.length)return "";rows.sort((a,b)=>a.t<b.t?1:-1);
-    return '<h2 class="hist-h">Історія оплат</h2><section class="card hist">'+rows.map(x=>'<button type="button" class="hist-r" data-hist="'+esc(x.s.id)+'|'+esc(x.key)+'">'+svcIc(x.s.type)+'<span class="hist-n"><b>'+esc(svcName(x.s))+'</b><small>'+esc(x.sub)+'</small></span><span class="hist-v"><b>'+Number(x.sum).toLocaleString("uk-UA",{maximumFractionDigits:2})+' '+c+'</b>'+(x.use?'<small>'+x.use+'</small>':'')+'</span></button>').join("")+'</section>'}
-  /* «Послуги» → «Історія подач»: усі внесені показники, без сум — дата, попередній → поточний, спожито */
+    /* по місяцях рахунку: заголовок місяця з кількістю й сумою розгортає список; найновіший — відкритий */
+    const months=[...new Set(rows.map(x=>x.key))].sort().reverse();if(!histOpen)histOpen=new Set([months[0]]);
+    /* оплата за лічильником відкриває показники з фото (подивитися, поділитися з управляючою компанією); решта — просто рядок */
+    const row=x=>(x.r?'<button type="button" class="hist-r" data-rd="'+esc(x.r.id)+'" aria-label="Показники й фото: '+esc(svcName(x.s))+'">':'<div class="hist-r">')+svcIc(x.s.type)+'<span class="hist-n"><b>'+esc(svcName(x.s))+(x.r&&x.r.photo?'<i class="hist-ph" title="Є фото лічильника">'+CAM_IC+'</i>':'')+'</b><small>'+esc(x.sub)+'</small>'+(x.rd?x.rd.map(t=>'<small class="hist-rd">'+esc(t)+'</small>').join(""):'')+'</span><span class="hist-v"><b>'+Number(x.sum).toLocaleString("uk-UA",{maximumFractionDigits:2})+' '+c+'</b>'+(x.use?'<small>'+x.use+'</small>':'')+'</span>'+(x.r?'</button>':'</div>');
+    const word=n=>{const a=n%10,b=n%100;return a===1&&b!==11?"оплата":a>=2&&a<=4&&(b<12||b>14)?"оплати":"оплат"};
+    return '<h2 class="hist-h">Історія оплат</h2><section class="card hist hist-m">'+months.map(m=>{const rs=rows.filter(x=>x.key===m),tot=Math.round(rs.reduce((a,x)=>a+Number(x.sum||0),0)*100)/100,op=histOpen.has(m);
+      return '<div class="hm"><button type="button" class="hm-h" data-hm="'+esc(m)+'" aria-expanded="'+op+'" aria-controls="hm-'+esc(m)+'"><span class="hist-n"><b>'+monName(m)+'</b><small>'+rs.length+' '+word(rs.length)+'</small></span><span class="hm-sum">'+tot.toLocaleString("uk-UA",{maximumFractionDigits:2})+' '+c+'</span><svg class="hm-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+
+        '<div class="hm-list" id="hm-'+esc(m)+'"'+(op?'':' hidden')+'>'+rs.map(row).join("")+'</div></div>'}).join("")+'</section>'}
+  let histOpen=null;
+  document.getElementById("svcHome").addEventListener("click",e=>{const b=e.target.closest("[data-rd]");if(!b)return;const r=reads.find(x=>x.id===b.dataset.rd),s=r&&svcs.find(x=>x.id===r.svcId);if(s)readView(s,r)});
+  document.getElementById("svcHome").addEventListener("click",e=>{const b=e.target.closest("[data-hm]");if(!b)return;const m=b.dataset.hm,op=b.getAttribute("aria-expanded")!=="true";
+    b.setAttribute("aria-expanded",op);b.nextElementSibling.hidden=!op;if(op)histOpen.add(m);else histOpen.delete(m)});
+  /* «Послуги» → «Історія показників»: усі внесені показники, без сум — дата, попередній → поточний, спожито */
   function readHist(all){const rows=[];
     all.filter(s=>s.mode==="meter").forEach(s=>readsOf(s).forEach(r=>rows.push({t:r.date||r.month,s,r})));
     if(!rows.length)return "";rows.sort((a,b)=>a.t<b.t?1:-1);
-    return '<h2 class="hist-h">Історія подач</h2><section class="card hist">'+rows.map(({s,r})=>'<button type="button" class="hist-r" data-rd="'+esc(r.id)+'">'+svcIc(s.type)+'<span class="hist-n"><b>'+esc(svcName(s))+(r.photo?'<i class="hist-ph" title="Є фото лічильника">'+CAM_IC+'</i>':'')+'</b><small>'+(r.date?dmy(r.date):monName(r.month))+' · '+partsOf(r).map((p,i,a)=>(a.length>1?ZN[a.length][i]+' ':'')+p.prev+' → '+p.cur).join(' · ')+'</small></span><span class="hist-v"><b>+'+fmt(useOf(r))+'</b><small>'+unitOf(s)+'</small></span></button>').join("")+'</section>'}
-  /* рядок «Історії подач» — показники з фото: подивитися, поділитися (напр. в управляючу компанію), додати фото */
+    return '<h2 class="hist-h">Історія показників</h2><section class="card hist">'+rows.map(({s,r})=>'<button type="button" class="hist-r" data-rd="'+esc(r.id)+'">'+svcIc(s.type)+'<span class="hist-n"><b>'+esc(svcName(s))+(r.photo?'<i class="hist-ph" title="Є фото лічильника">'+CAM_IC+'</i>':'')+'</b><small>'+(r.date?dmy(r.date):monName(r.month))+'</small>'+partsOf(r).map((p,i,a)=>'<small class="hist-rd">'+(a.length>1?ZN[a.length][i]+' ':'')+p.prev+' → '+p.cur+'</small>').join("")+'</span><span class="hist-v"><b>+'+fmt(useOf(r))+'</b><small>'+unitOf(s)+'</small></span></button>').join("")+'</section>'}
+  /* рядок «Історії показників» — показники з фото: подивитися, поділитися (напр. в управляючу компанію), додати фото */
   document.getElementById("svcMeters").addEventListener("click",e=>{const b=e.target.closest("[data-rd]");if(!b)return;const r=reads.find(x=>x.id===b.dataset.rd),s=r&&svcs.find(x=>x.id===r.svcId);if(s)readView(s,r)});
   function readView(s,r){const u=unitOf(s),line=partsOf(r).map((p,i,a)=>(a.length>1?ZN[a.length][i]+' ':'')+fmt(p.prev)+' → '+fmt(p.cur)).join(' · ')+' '+u;
     const title=svcName(s)+' · '+monName(r.month);
@@ -1034,9 +1192,6 @@ window.applyTheme(window.THEME());
         r.photo=id;saveReads();if(was)PH.del(was).catch(()=>{});renderSvcs();readView(s,r);toast("Фото додано")};
     })}
   /* натиснув на рядок історії — можна скасувати оплату, і позиція повернеться в «До сплати» */
-  document.getElementById("svcHome").addEventListener("click",e=>{const b=e.target.closest("[data-hist]");if(!b)return;const [id,m]=b.dataset.hist.split("|"),s=svcs.find(x=>x.id===id);if(!s)return;
-    sheet("Скасувати оплату?",'<p class="del-t"><b>'+esc(svcName(s))+' · '+monName(m)+'</b><small>Позиція повернеться в «До сплати» на «Домі».</small></p><div class="actions del-a"><button type="button" class="btn ghost" data-x="cancel">Залишити</button><button type="button" class="btn danger" id="unYes">Скасувати оплату</button></div>',el=>{
-      el.querySelector("#unYes").onclick=()=>{setPaid(s,m,false);setPaid({id:s.id+"~d"},m,false);renderSvcs();close();toast("Оплату скасовано")}})});
   /* повернення в застосунок або новий день — перерахувати «Послуги за місяць» (настало 1-ше — нові статуси) */
   {let seenYm=nowYm();const refresh=()=>{if(document.hidden)return;if(M.hidden)renderSvcs();seenYm=nowYm()};
     document.addEventListener("visibilitychange",refresh);addEventListener("focus",refresh);
