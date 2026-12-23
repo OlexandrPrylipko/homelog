@@ -72,7 +72,8 @@
       hh = { id, owner: user.id, name: 'Дім' }; }
     const prev = home && home.uid === user.id ? home.id : null;
     home = { id: hh.id, owner: hh.owner, role: hh.owner === user.id ? 'owner' : 'editor', uid: user.id, email: user.email || '' };
-    if (prev !== home.id) { ls.del(BK); ls.del(SK); ls.del(UK); }   // інший дім — зливаємо дані пристрою з ним заново
+    if (prev !== home.id) { ls.del(BK); ls.del(SK); ls.del(UK); }
+    sb.rpc('homelog_join').then(() => {}, () => {});   // позначка «увійшла» для власника (якщо мене запросили)   // інший дім — зливаємо дані пристрою з ним заново
     ls.set(HK, home); return home;
   }
 
@@ -191,7 +192,10 @@
     /* вихід: дані лишаються на пристрої, зв'язок із хмарою скидається */
     async signOut() { await sb.auth.signOut().catch(() => {}); user = null; home = null; [HK, BK, SK, UK, LK].forEach(ls.del); st.last = null; setSt('idle'); },
     syncNow: () => sync(),
-    async members() { if (!home) return []; const { data, error } = await sb.from('homelog_members').select('email,role').eq('household_id', home.id).order('added_at'); if (error) throw error; return data || []; },
+    async members() { if (!home) return [];
+      let r = await sb.from('homelog_members').select('email,role,joined_at').eq('household_id', home.id).order('added_at');
+      if (r.error) r = await sb.from('homelog_members').select('email,role').eq('household_id', home.id).order('added_at');   // SQL зі статусом ще не запущено
+      if (r.error) throw r.error; return r.data || []; },
     async addMember(email) { const { error } = await sb.from('homelog_members').upsert({ household_id: home.id, email: email.toLowerCase(), role: 'editor' }); if (error) throw error; },
     async removeMember(email) { const { error } = await sb.from('homelog_members').delete().eq('household_id', home.id).eq('email', email); if (error) throw error; }
   };

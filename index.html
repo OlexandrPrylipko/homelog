@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#F2F4F6;--surface:#FFFFFF;--ink:#17202A;--muted:#5C6773;--line:#D9DEE4;--accent:#1D4F7C;--brand:#1D4F7C;
   --body:"Inter",-apple-system,system-ui,"Segoe UI",sans-serif;color-scheme:light}
@@ -192,6 +193,7 @@ main{max-width:620px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-rig
 .acc-who{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
 .acc-who b{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acc-who span{color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .acc-mem .acc-who b{font-size:15px}
+.mem-st{display:flex;align-items:center;gap:7px}.mem-st i{width:8px;height:8px;border-radius:50%;flex:none;background:#3fb27f}.mem-st[data-k=wait] i{background:#e0a43a}
 .acc-sync{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:14.5px}
 .acc-sync>span{flex:1;min-width:0}.acc-sync .lnk{flex:none}
 .acc-sync i{width:10px;height:10px;border-radius:50%;flex:none;background:#3fb27f;box-shadow:0 0 0 4px color-mix(in srgb,#3fb27f 22%,transparent)}
@@ -529,8 +531,9 @@ window.applyTheme(window.THEME());
     {code:"light",name:"Світла",ico:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'},
     {code:"dark",name:"Чорна",ico:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'}];
   /* Версія — як у CarLOG: 0.x.y, історія змін тут і в README.md */
-  const APP_VER="0.4.2";
+  const APP_VER="0.4.3";
   const CHANGELOG=[
+    {v:"0.4.3",d:"23 грудня 2026",items:["«Доступ родини»: біля кожної пошти статус — «Запрошено, ще не входили» або «Підключено» з датою першого входу.","Налаштування → «Акаунт» показує короткий статус («Синхронізовано», «Офлайн», «Помилка», «Увійти») замість обрізаної пошти."]},
     {v:"0.4.2",d:"23 грудня 2026",items:["Вікно «Акаунт» як у CarLOG: аватарка й ім’я з Google, стан синхронізації з кольоровою позначкою, доступ родини окремими рядками, «Вийти з акаунта» внизу.","Виправлено помилку першого входу «new row violates row-level security policy» під час створення дому в хмарі."]},
     {v:"0.4.1",d:"23 грудня 2026",items:["Вхід через Google переїхав у Налаштування → «Акаунт», як у CarLOG: там же стан синхронізації, вихід і «Доступ родини».","«Тест: 1-ше число» лишився тільки в тестовій версії на claude.ai — у застосунку його більше немає."]},
     {v:"0.4.0",d:"23 грудня 2026",items:["Синхронізація: вхід через Google — житло, послуги, показники, оплати й фото лічильників зберігаються в хмарі (Supabase) і однакові на всіх пристроях. Без входу все працює, як раніше, лише на пристрої.","Доступ родини: у «Профілі» додай Google-пошту — людина увійде в HomeLOG і бачитиме й змінюватиме ті самі дані наживо.","Фото лічильника у формі показників: фото прив’язується до переданих показників, його видно в «Історії подач» і ним можна поділитися, наприклад з управляючою компанією.","Розпізнавання фото, як у CarLOG: Google Gemini з власним безкоштовним ключем (Налаштування → «Розпізнавання фото») сам вписує поточні показники.","Вибір лічильника: «Останні передані показники» цифрами, як одометр у CarLOG."]},
@@ -559,7 +562,7 @@ window.applyTheme(window.THEME());
   }
   const themeName=()=>({system:"Як у системі",light:"Світла",dark:"Чорна"})[window.THEME()];
   function settingsSheet(){
-    sheet("Налаштування",'<section class="card set-card"><button type="button" class="set-row" id="setTheme"><span>Тема</span><b>'+themeName()+'</b>'+CHEV+'</button>'+(window.HLCloud?'<button type="button" class="set-row" id="setAcc"><span>Акаунт</span><b>'+esc(HLCloud.state().user?HLCloud.state().user.email:"Увійти")+'</b>'+CHEV+'</button>':'')+'<button type="button" class="set-row" id="setAi"><span>Розпізнавання фото</span><b>'+(gemKey()?"Увімкнено":"Вимкнено")+'</b>'+CHEV+'</button><button type="button" class="set-row" id="setAbout"><span>Про додаток</span><b></b>'+CHEV+'</button></section>'+
+    sheet("Налаштування",'<section class="card set-card"><button type="button" class="set-row" id="setTheme"><span>Тема</span><b>'+themeName()+'</b>'+CHEV+'</button>'+(window.HLCloud?'<button type="button" class="set-row" id="setAcc"><span>Акаунт</span><b>'+(()=>{const c=HLCloud.state();return !c.user?"Увійти":c.status==="error"?"Помилка":c.status==="offline"?"Офлайн":"Синхронізовано"})()+'</b>'+CHEV+'</button>':'')+'<button type="button" class="set-row" id="setAi"><span>Розпізнавання фото</span><b>'+(gemKey()?"Увімкнено":"Вимкнено")+'</b>'+CHEV+'</button><button type="button" class="set-row" id="setAbout"><span>Про додаток</span><b></b>'+CHEV+'</button></section>'+
       (PROD?'':'<section class="card set-card" style="margin-top:14px"><button type="button" class="set-row" id="setTest"><span>Тест: 1-ше число</span><b>'+(localStorage.getItem("homelog.testDate")?"Увімкнено":"Вимкнено")+'</b>'+CHEV+'</button></section>'),
       el=>{el.querySelector("#setTheme").onclick=()=>themeSheet();el.querySelector("#setAbout").onclick=()=>aboutSheet();el.querySelector("#setAi").onclick=()=>aiSheet(settingsSheet);
         /* тестовий режим: застосунок думає, що вже 1-ше число наступного місяця */
@@ -883,7 +886,7 @@ window.applyTheme(window.THEME());
     return c.status==="sync"?"Синхронізую…":c.status==="offline"?"Немає мережі — зміни відправляться пізніше":c.status==="error"?"Не вдалося синхронізувати: "+c.error:t?"Усе збережено в хмарі · "+t:"Готую синхронізацію…"};
   let memCache=null;
   /* Налаштування → «Акаунт», як у CarLOG: вхід через Google, стан синхронізації, доступ родини */
-  function accountSheet(){sheet("Акаунт",'<div id="accBox" class="acc-box"></div>',el=>{renderSync();back(settingsSheet)})}
+  function accountSheet(){sheet("Акаунт",'<div id="accBox" class="acc-box"></div>',el=>{renderSync();back(settingsSheet);loadMem()})}   /* список родини — свіжий при кожному відкритті */
   function renderSync(){const box=document.getElementById("accBox");if(!box)return;const C=window.HLCloud,c=C&&C.state();if(!C)return;
     let html='';
     if(!c.user)html='<p class="acc-p">Увійди, щоб показники, фото й оплати зберігались у хмарі й були однакові на телефоні, комп’ютері та в родини. Усе, що вже є на цьому пристрої, перенесеться автоматично.</p><button type="button" class="btn google" id="syncIn">'+GOOGLE_IC+'<span>Увійти через Google</span></button>';
@@ -892,7 +895,7 @@ window.applyTheme(window.THEME());
         '<div class="acc-who">'+(nm?'<b>'+esc(nm)+'</b>':'')+'<span>'+esc(u.email)+'</span></div></div>'+
         '<div class="acc-sync" data-k="'+k+'"><i></i><span>'+esc(syncTxt(c))+'</span><button type="button" class="lnk" id="syncNow">Оновити</button></div>';
       if(c.home&&c.home.role==="owner"){const ms=memCache||[];
-        html+='<h4 class="sync-h">Доступ родини</h4>'+(ms.length?'<div class="acc-list">'+ms.map(m=>'<div class="acc-mem"><span class="acc-av acc-ini sm">'+esc(m.email[0].toUpperCase())+'</span><span class="acc-who"><b>'+esc(m.email)+'</b><span>Бачить і змінює все</span></span><button type="button" class="lnk danger-t" data-unmem="'+esc(m.email)+'">Прибрати</button></div>').join("")+'</div>':'<p class="acc-p">Додай Google-пошту дружини — вона увійде в HomeLOG і побачить те саме наживо.</p>')+
+        html+='<h4 class="sync-h">Доступ родини</h4>'+(ms.length?'<div class="acc-list">'+ms.map(m=>'<div class="acc-mem"><span class="acc-av acc-ini sm">'+esc(m.email[0].toUpperCase())+'</span><span class="acc-who"><b>'+esc(m.email)+'</b><span class="mem-st" data-k="'+(m.joined_at?'ok':'wait')+'"><i></i>'+(m.joined_at?'Підключено · '+new Date(m.joined_at).toLocaleString("uk-UA",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):'Запрошено, ще не входили')+'</span></span><button type="button" class="lnk danger-t" data-unmem="'+esc(m.email)+'">Прибрати</button></div>').join("")+'</div>':'<p class="acc-p">Додай Google-пошту дружини — вона увійде в HomeLOG і побачить те саме наживо.</p>')+
           '<form class="f sync-add" id="memForm" novalidate><label>Google-пошта<input name="email" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="name@gmail.com" aria-describedby="m-err"><span class="err" id="m-err" hidden></span></label><button type="submit" class="btn">Відкрити доступ</button></form>'}
       else if(c.home)html+='<p class="acc-p">Ти в спільному домі: бачиш і змінюєш ті самі дані, що й власник.</p>';
       html+='<p class="acc-p">Дані зберігаються в хмарі й оновлюються на всіх пристроях, де ти увійшов цим акаунтом. Фото лічильників також синхронізуються.</p><button type="button" class="btn del" id="syncOut">Вийти з акаунта</button>'}

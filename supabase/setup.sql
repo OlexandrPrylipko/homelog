@@ -109,3 +109,13 @@ create policy "homelog files update" on storage.objects for update to authentica
   using (bucket_id = 'homelog' and public.homelog_can_write(public.homelog_path_home(name)));
 create policy "homelog files delete" on storage.objects for delete to authenticated
   using (bucket_id = 'homelog' and public.homelog_can_write(public.homelog_path_home(name)));
+
+-- 5. Статус доступу родини: коли людина вперше увійшла в HomeLOG (видно власнику в «Доступі родини»)
+alter table public.homelog_members add column if not exists joined_at timestamptz;
+create or replace function public.homelog_join() returns void
+language sql security definer set search_path = public as $$
+  update homelog_members set joined_at = now()
+   where joined_at is null and lower(email) = lower(auth.jwt() ->> 'email');
+$$;
+revoke all on function public.homelog_join() from public;
+grant execute on function public.homelog_join() to authenticated;
